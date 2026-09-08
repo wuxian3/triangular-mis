@@ -1,0 +1,15 @@
+Triangular MIS
+Copyright 2026 Triangular MIS contributors.
+
+This project includes infrastructure adapted from QudeLeap/QudeAnalog,
+licensed under the Apache License, Version 2.0.
+Source: https://github.com/QudeLeap/QudeAnalog
+Source revision: 1adc28a12e69117c1b08d81990d9fbc1f23b5c6d
+
+Adaptations remove dual-species and weighted-selector assumptions and add
+independent unit-weight graph validation, fixed-boundary solving and CLI output.
+See UPSTREAM.md and docs/upstream-manifest.json for file-level provenance.
+
+The reference manuscript under docs/references is user-supplied private research
+material. Its original authors retain their rights; the code license does not
+grant a license to redistribute or relicense the manuscript.

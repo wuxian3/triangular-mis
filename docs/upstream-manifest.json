@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/QudeLeap/QudeAnalog",
+  "source_commit": "1adc28a12e69117c1b08d81990d9fbc1f23b5c6d",
+  "sources": [
+    {
+      "path": "experiments/scheme_b_dual_species_mvp/mis_selector/m5_ab_mis_layout.py",
+      "blob": "bb8e7c8c9e71521c89855d60bb43fe3afe6c36be",
+      "sha256": "e0f55d0b6f1315af376ebe8ac89b0bc7b77c1e8a639669e7aa95fc2a70a923d9",
+      "symbols": [
+        "_normalize_nodes",
+        "_normalize_edges",
+        "_stable_node_id"
+      ],
+      "target": "src/triangular_mis/graph.py"
+    },
+    {
+      "path": "experiments/scheme_b_dual_species_mvp/planar_boolean/triangular_cross_gadget.py",
+      "blob": "238e7ce3ea65bdcf8380054c47baaf5078ae1658",
+      "sha256": "f29b6466f67d276d7167aafbebc70cf405bbddb6e9a6668c360e4cbba16e99a6",
+      "symbols": [
+        "TRIANGULAR_DIRECTIONS",
+        "triangular_adjacency_edges"
+      ],
+      "target": "src/triangular_mis/lattice.py"
+    },
+    {
+      "path": "experiments/scheme_b_dual_species_mvp/planar_boolean/triangular_gadget_footprints.py",
+      "blob": "999e0dba7bec1fe4e2d907e1408c301a1af2501d",
+      "sha256": "8c6b9a42a21b0150a94e06ad773345225417505aa8057c36bcc1ea7bb84068f0",
+      "symbols": [
+        "_rotate_axial"
+      ],
+      "target": "src/triangular_mis/lattice.py"
+    },
+    {
+      "path": "experiments/scheme_b_dual_species_mvp/mis_selector/mis_selector_grid.py",
+      "blob": "2535302d5a8b851ab17690aabac4a925ace3bfeb",
+      "sha256": "8fded806a5c24d674239044a75fdc5b3c620108700741e48548f3c49d46a8b85",
+      "symbols": [
+        "_build_component_mwis_solver",
+        "_choose_mwis_branch_vertex",
+        "_selection_tie_key"
+      ],
+      "target": "src/triangular_mis/solver.py"
+    },
+    {
+      "path": "experiments/scheme_b_dual_species_mvp/common/triangular_layout_svg.py",
+      "blob": "35caff2c0aa89a8e20deeee29978b5362f16b0b8",
+      "sha256": "5a96d85d198acbc4f6e38b57a4aa94abdc05e746c96e4906b5ecd1137a9abb1b",
+      "symbols": [
+        "render_triangular_atom_layout_svg"
+      ],
+      "target": "src/triangular_mis/render.py"
+    }
+  ],
+  "targets": [
+    {
+      "path": "LICENSE",
+      "text": true,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "docs/references/unweighted_triangular.pdf",
+      "text": false,
+      "sha256": "b78a9ae5683edd68f2a7e2d2a5b40d7aad46d54a1d26ae18c425edfb12fb89c5"
+    },
+    {
+      "path": "src/triangular_mis/graph.py",
+      "text": true,
+      "sha256": "8bed169c720938a6f74eb97bc13d0e2843bda03b25575de40d3925b908144793"
+    },
+    {
+      "path": "src/triangular_mis/lattice.py",
+      "text": true,
+      "sha256": "dc1d249414d973aa08569bab0a4e7d7b42503b26d7c56254b65c28328cbda559"
+    },
+    {
+      "path": "src/triangular_mis/render.py",
+      "text": true,
+      "sha256": "d34be078a204e036341487ca84a677f92c2bf5eac29eb0366c5966d239938b2d"
+    },
+    {
+      "path": "src/triangular_mis/solver.py",
+      "text": true,
+      "sha256": "bcd3ba4a729babeb97653ec0d478b458caadbab8b02584df03f2a26a3f820acc"
+    }
+  ]
+}

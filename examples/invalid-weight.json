@@ -1,0 +1,5 @@
+{
+  "problem_kind": "mis",
+  "graph": {"nodes": ["a"], "edges": []},
+  "weights": {"a": 2}
+}

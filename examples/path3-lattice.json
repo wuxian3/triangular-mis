@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "atoms": [
+    {"id": "a", "q": 0, "r": 0, "weight": 1},
+    {"id": "b", "q": 1, "r": 0, "weight": 1},
+    {"id": "c", "q": 2, "r": 0, "weight": 1}
+  ]
+}
