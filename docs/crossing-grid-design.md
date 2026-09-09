@@ -79,6 +79,9 @@ chains, not from an extension heuristic:
   on the supplied physical selection being maximum; decoding does not pretend
   to certify unknown global optimality. Unsupported nonoptimal inputs fail with
   an explanatory error rather than returning a fabricated optimum.
+- `decode(..., with_trace=True)` and CLI `decode --trace` additionally record the
+  actual local rewrites and per-chain occupancy decisions. Trace records are
+  immutable and carry no independent global-optimality claim.
 - `compile INPUT --out DIR` writes physical graph/layout, SVG and a versioned
   mapping record. `encode MAPPING SELECTION` and `decode MAPPING SELECTION` allow
   the whole loop to run through the CLI. Existing commands keep their behavior.
@@ -106,6 +109,14 @@ validation also uses an independent exact optimization implementation on complet
 physical instances, and exhausts small logical MIS including defective chain
 patterns. Large graph correctness relies on the explicit local certificates and
 the general chain proof, not on a few solved examples.
+
+The reproducible certifier and regression suites now live in the repository:
+see [gadget certification](gadget-certification.md) and the
+[complete any-optimum partition and bounded replay](any-optimum-certificate.md).
+The independent verification oracle is separate from the runtime solver; tests
+directly solve the six small complete compact physical graphs and inject routing
+and metadata faults. Generated evidence can be recreated from a clean source
+checkout, without the original local research directories.
 
 Only unit weights and induced triangular adjacency are supported. No upstream
 Julia/QudeAnalog installation, network access or account is required at runtime.

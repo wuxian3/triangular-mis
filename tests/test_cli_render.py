@@ -151,3 +151,30 @@ def test_cli_rejects_malformed_selection(tmp_path):
         invalid.write_text(json.dumps(payload))
         result = run_cli("encode", out / "mapping.json", invalid)
         assert result.returncode == 2 and "Traceback" not in result.stderr
+
+
+def test_cli_decode_optional_trace_contains_actual_chain_counts(tmp_path):
+    out = tmp_path / "compiled"
+    compiled = run_cli("compile", "examples/path3.json", "--out", out)
+    assert compiled.returncode == 0, compiled.stderr
+    source = tmp_path / "chosen.json"
+    source.write_text(json.dumps({"selected": ["a", "c"]}))
+    physical = tmp_path / "physical.json"
+    encoded = run_cli("encode", out / "mapping.json", source, "--out", physical)
+    assert encoded.returncode == 0, encoded.stderr
+    plain = run_cli("decode", out / "mapping.json", physical)
+    assert plain.returncode == 0, plain.stderr
+    traced = run_cli("decode", out / "mapping.json", physical, "--trace")
+    assert traced.returncode == 0, traced.stderr
+    decoded = json.loads(traced.stdout)
+    trace = decoded.pop("trace")
+    assert decoded == json.loads(plain.stdout)
+    assert trace["schema_version"] == 1 and trace["profile"] == "compact"
+    assert trace["logical_size"] == 47
+    assert len(trace["rewrites"]) == 3
+    assert [(row["source"], row["baseline"], row["selected_count"]) for row in trace["chains"]] == [
+        ("a", 12, 13),
+        ("b", 20, 20),
+        ("c", 13, 14),
+    ]
+    assert "optimal" not in decoded

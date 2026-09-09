@@ -124,6 +124,31 @@ external physical optimizer or experiment, supply it directly to `decode`.
 The result contains `selected`, `size`, `physical_size` and `offset`; maximum
 cardinality is guaranteed conditional on maximum cardinality of the physical input.
 
+### Optional extraction trace
+
+```bash
+python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json --trace --out output/recovered-with-trace.json
+```
+
+The Python equivalent is `decode(compiled, physical, with_trace=True)`. Its
+`result.trace` contains frozen `CoreRewrite` and `ChainCount` records generated
+inside the actual decoding loop. Without this option the existing four-field
+JSON remains `selected`, `size`, `physical_size`, and `offset`.
+
+With the option, an additional `trace` object has `schema_version: 1`, the layout
+`profile`, `rewrites`, `chains`, and the final `logical_size`. Each rewrite records
+the cell, kind, selected physical/logical vertex IDs, occupied pins before/after,
+the two counts and the core offset. Every ID is global to the mapping. Each chain
+records its source ID, full length, baseline, selected logical IDs in path order,
+selected count, and the source selection decision. The mapping supplies the full
+chain ordering and both graphs needed to replay these steps.
+
+For a physical path-3 MIS the trace has logical size 47 after removing core offset
+9. Its a/b/c chains have lengths 25/41/27, baselines 12/20/13, and occupancies
+13/20/14. Thus `56 - (45 + 9) = 2`, selecting a and c. A trace explains recovery;
+it does not certify the supplied sample's global optimality. Supported nonoptimal
+samples can also produce a trace, while rejected inputs return no partial trace.
+
 Mapping files are tied to an algorithm version and exact cell-data bytes. Loading
 rebuilds the deterministic layout and compares all fields, rejecting modified
 offsets, chains and other metadata. To reproduce the old 66-step layout, use
@@ -138,6 +163,21 @@ reference solver's default 80-vertex cap; compilation and decoding themselves
 have no such limit. Use an external exact optimizer for larger physical graphs.
 
 ## Verification
+
+The repository includes the previously local independent checks. They require no
+research files from `output/`, upstream checkout, original screenshot or SciPy:
+
+```bash
+python tools/certify_gadgets.py --out output/certification.json
+python -m pytest -q tests/test_certification.py tests/test_routing_accounting.py tests/test_any_optimum_decode.py tests/test_decode_trace.py
+```
+
+See [gadget certification](gadget-certification.md) for raw/reduced/allowed
+boundary definitions and exact G1-G4 geometry, and
+[any-optimum certificates](any-optimum-certificate.md) for complete symbolic
+classes and bounded replay on real compiled fixtures. The tools are source-tree
+verification utilities included in the sdist; the runtime wheel stays dependency
+free. Generated JSON belongs under `output/` and can be regenerated.
 
 ```bash
 python -m pytest

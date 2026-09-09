@@ -93,7 +93,7 @@
     {
       "path": "docs/gadget-provenance.json",
       "text": true,
-      "sha256": "ebe9217f1b105dd132bfff6d73620745fd1148fc96be04116b1be11d5676d22e"
+      "sha256": "f1d0e3d585706d3bd12852a7973adc1d688ec9c1ad7a8838636bda19de2fa47f"
     },
     {
       "path": "src/triangular_mis/data/cells-compact.json",

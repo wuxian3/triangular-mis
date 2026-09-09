@@ -66,7 +66,13 @@
     "commit": "86cb5f0e0963d0fb8af2a269b0da160c8a7fb056",
     "reuse": "Architecture reference only; no implementation source copied."
   },
-  "checks": "tests/test_gadgets.py verifies exact core envelopes and simultaneous-arm induced adjacency; tests/test_compiler.py and tests/test_decode.py check complete layout, ledger and recovery.",
+  "checks": "tools/certify_gadgets.py independently recomputes all 16 raw/reduced/allowed-envelope entries and exact G1-G4 core-ray certificates. tests/test_routing_accounting.py solves complete induced physical fixtures with an independent oracle. tests/test_any_optimum_decode.py exhausts local classes and replays the symbolic any-optimum certificate, including actual extraction traces. Existing gadget/compiler/decode tests retain layout, ledger and compatibility coverage.",
+  "certification": {
+    "command": "python tools/certify_gadgets.py --out output/certification.json",
+    "definitions": "docs/gadget-certification.md",
+    "ray_authority": "Deterministic lexicographic search over six unit directions per pin, followed by exact infinite-ray checks; not original author ray records and not the routed cell arms.",
+    "any_optimum_certificate": "docs/any-optimum-certificate.md"
+  },
   "private_media_distributed": false,
   "default_profile": "compact",
   "profiles": {

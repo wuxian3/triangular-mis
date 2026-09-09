@@ -34,6 +34,7 @@ python -m pip install -e ".[dev]"
 python -m pytest
 python -m ruff check .
 python -m ruff format --check .
+python tools/certify_gadgets.py --out output/certification.json
 python -m build
 python -m triangular_mis demo --out output/demo
 ```
