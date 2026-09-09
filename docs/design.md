@@ -2,7 +2,10 @@
 
 Status update, 2026-09-09: the user authorized gadget digitization, the gadget and
 composition checks passed, and the user authorized the complete compiler. See
-[crossing-grid-design.md](crossing-grid-design.md) for the implemented baseline.
+[crossing-grid-design.md](crossing-grid-design.md) for the implemented compact
+and baseline profiles. Reproducible [core certificates](gadget-certification.md)
+and the [any-optimum proof and trace replay](any-optimum-certificate.md) now
+accompany the compiler and its independent full-physical-graph regression tests.
 The following records the original foundation scope; future-work statements below
 are historical.
 

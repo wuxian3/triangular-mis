@@ -78,6 +78,35 @@ def main() -> None:
                 "offset": optimum - 1,
             }:
                 raise SystemExit(f"FAIL installed {profile} compiler/decoder round trip")
+            subprocess.run(
+                [
+                    str(interpreter),
+                    "-I",
+                    "-m",
+                    "triangular_mis",
+                    "decode",
+                    "compiled/mapping.json",
+                    "physical.json",
+                    "--trace",
+                    "--out",
+                    "traced.json",
+                ],
+                check=True,
+                cwd=work,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            traced = json.loads((work / "traced.json").read_text())
+            trace = traced.pop("trace")
+            if (
+                traced != recovered
+                or trace["profile"] != profile
+                or len(trace["rewrites"]) != 1
+                or trace["logical_size"] != optimum - 1
+                or [c["source"] for c in trace["chains"] if c["decoded_selected"]] != ["a"]
+            ):
+                raise SystemExit(f"FAIL installed {profile} extraction trace")
         location = subprocess.check_output(
             [str(interpreter), "-I", "-c", "import triangular_mis; print(triangular_mis.__file__)"],
             cwd=work,
@@ -89,6 +118,7 @@ def main() -> None:
         print(result.stdout.strip())
         print("PASS wheel installation outside source tree; no runtime dependencies")
         print("PASS installed compile/encode/decode and packaged cell data")
+        print("PASS installed optional extraction traces for both profiles")
 
 
 if __name__ == "__main__":

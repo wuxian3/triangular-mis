@@ -60,6 +60,12 @@ def main(argv: list[str] | None = None) -> int:
         transform.add_argument("mapping", type=Path)
         transform.add_argument("selection", type=Path)
         transform.add_argument("--out", type=Path)
+        if command == "decode":
+            transform.add_argument(
+                "--trace",
+                action="store_true",
+                help="include core rewrites and full-chain decisions",
+            )
     args = parser.parse_args(argv)
     try:
         if args.command == "solve":
@@ -97,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
                     "offset": result.offset,
                 }
             else:
-                payload = decode(result, selected).to_dict()
+                payload = decode(result, selected, with_trace=args.trace).to_dict()
             text = _json_text(payload)
             if args.out:
                 _write(args.out, text)

@@ -1,0 +1,63 @@
+{
+  "profile": "compact",
+  "algorithm": "crossing-grid-v2",
+  "cell_data_sha256": "34a835517b1006cbfbe8a456937c8b37906475465fddaaf1a276867ffb7dea86",
+  "coverage": "complete symbolic partition with bounded physical replay; not enumeration of all physical optima",
+  "fixtures": [
+    {
+      "name": "empty",
+      "nodes": [],
+      "edges": [],
+      "physical_atoms": 0,
+      "physical_edges": 0,
+      "offset": 0,
+      "chain_lengths": {},
+      "source_alpha": 0,
+      "source_optima": [[]]
+    },
+    {
+      "name": "singleton",
+      "nodes": ["only"],
+      "edges": [],
+      "physical_atoms": 1,
+      "physical_edges": 0,
+      "offset": 0,
+      "chain_lengths": {"only": 1},
+      "source_alpha": 1,
+      "source_optima": [["only"]]
+    },
+    {
+      "name": "K2",
+      "nodes": ["a", "b"],
+      "edges": [["a", "b"]],
+      "physical_atoms": 31,
+      "physical_edges": 35,
+      "offset": 14,
+      "chain_lengths": {"a": 13, "b": 15},
+      "source_alpha": 1,
+      "source_optima": [["a"], ["b"]]
+    },
+    {
+      "name": "P3",
+      "nodes": ["a", "b", "c"],
+      "edges": [["a", "b"], ["b", "c"]],
+      "physical_atoms": 118,
+      "physical_edges": 145,
+      "offset": 54,
+      "chain_lengths": {"a": 25, "b": 41, "c": 27},
+      "source_alpha": 2,
+      "source_optima": [["a", "c"]]
+    },
+    {
+      "name": "K3",
+      "nodes": ["a", "b", "c"],
+      "edges": [["a", "b"], ["a", "c"], ["b", "c"]],
+      "physical_atoms": 108,
+      "physical_edges": 123,
+      "offset": 51,
+      "chain_lengths": {"a": 27, "b": 41, "c": 31},
+      "source_alpha": 1,
+      "source_optima": [["a"], ["b"], ["c"]]
+    }
+  ]
+}

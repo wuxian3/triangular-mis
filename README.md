@@ -67,6 +67,24 @@ Path-3 and larger outputs exceed the small reference solver's default 80-vertex
 cap. Use an external optimizer for those complete physical examples. Compilation
 and decoding have no such cap and runtime remains dependency free.
 
+Add `--trace` to `decode` to inspect every core replacement and complete-chain
+decision. The trace accompanies the normal recovered result and does not assert
+global optimality of an unverified input.
+
+## Reproduce certification
+
+```bash
+python tools/certify_gadgets.py --out output/certification.json
+python -m pytest -q tests/test_certification.py tests/test_routing_accounting.py tests/test_any_optimum_decode.py tests/test_decode_trace.py
+```
+
+These checks use repository inputs and an independent standard-library oracle.
+They replay all core boundary values and exact ray geometry, directly solve six
+complete compact physical fixtures, and verify the documented complete symbolic
+partition underlying any-optimum recovery. Read the
+[gadget certificates](docs/gadget-certification.md) and
+[any-optimum proof and replay](docs/any-optimum-certificate.md) for scope and bounds.
+
 ## License
 
 Code: Apache-2.0; see [LICENSE](LICENSE), [NOTICE](NOTICE) and
