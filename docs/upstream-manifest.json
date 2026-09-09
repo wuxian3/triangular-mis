@@ -78,12 +78,27 @@
     {
       "path": "src/triangular_mis/render.py",
       "text": true,
-      "sha256": "d34be078a204e036341487ca84a677f92c2bf5eac29eb0366c5966d239938b2d"
+      "sha256": "d47daacde972666fe2d50c155edc9ced7bbbad260c27d5014a98f79bb2a44fa1"
     },
     {
       "path": "src/triangular_mis/solver.py",
       "text": true,
       "sha256": "bcd3ba4a729babeb97653ec0d478b458caadbab8b02584df03f2a26a3f820acc"
+    },
+    {
+      "path": "src/triangular_mis/data/cells.json",
+      "text": true,
+      "sha256": "c644dc490b62c466ff9053a3aeb1bf1c617cc0fe933f2d2aaa369b65d5499a22"
+    },
+    {
+      "path": "docs/gadget-provenance.json",
+      "text": true,
+      "sha256": "ebe9217f1b105dd132bfff6d73620745fd1148fc96be04116b1be11d5676d22e"
+    },
+    {
+      "path": "src/triangular_mis/data/cells-compact.json",
+      "text": true,
+      "sha256": "34a835517b1006cbfbe8a456937c8b37906475465fddaaf1a276867ffb7dea86"
     }
   ]
 }

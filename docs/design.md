@@ -1,5 +1,11 @@
 # Unit-weight triangular MIS: foundation and research boundary
 
+Status update, 2026-09-09: the user authorized gadget digitization, the gadget and
+composition checks passed, and the user authorized the complete compiler. See
+[crossing-grid-design.md](crossing-grid-design.md) for the implemented baseline.
+The following records the original foundation scope; future-work statements below
+are historical.
+
 Accepted by the user on 2026-09-08. Repository: `wuxian3/triangular-mis` (private).
 The source package and its Git history are independent of QudeLeap/QudeAnalog.
 

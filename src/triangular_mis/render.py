@@ -32,6 +32,7 @@ def render_svg(
     *,
     selected: Iterable[str] = (),
     title: str = "Unit-weight triangular lattice",
+    show_labels: bool = True,
 ) -> str:
     sites = validate_coordinates(coordinates)
     for text in (title, *sites):
@@ -102,7 +103,7 @@ def render_svg(
         )
     for atom, p in sites.items():
         x, y = point(p)
-        ET.SubElement(
+        circle = ET.SubElement(
             root,
             tag("circle"),
             {
@@ -115,17 +116,20 @@ def render_svg(
                 "stroke-width": "2",
             },
         )
-        ET.SubElement(
-            root,
-            tag("text"),
-            {
-                "x": f"{x:.2f}",
-                "y": f"{y + 26:.2f}",
-                "text-anchor": "middle",
-                "font-family": "sans-serif",
-                "font-size": "13",
-            },
-        ).text = atom
+        if show_labels:
+            ET.SubElement(
+                root,
+                tag("text"),
+                {
+                    "x": f"{x:.2f}",
+                    "y": f"{y + 26:.2f}",
+                    "text-anchor": "middle",
+                    "font-family": "sans-serif",
+                    "font-size": "13",
+                },
+            ).text = atom
+        else:
+            ET.SubElement(circle, tag("title")).text = atom
     ET.SubElement(
         root,
         tag("text"),

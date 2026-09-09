@@ -80,3 +80,74 @@ def test_cli_bad_weight_malformed_json_and_missing_file(tmp_path):
     for bad_path in [path, tmp_path / "missing.json"]:
         bad = run_cli("solve", bad_path)
         assert bad.returncode == 2 and "Traceback" not in bad.stderr
+
+
+def test_compiled_svg_can_hide_dense_labels_and_retain_hover_ids():
+    root = ElementTree.fromstring(render_svg({"a": (0, 0)}, show_labels=False))
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    assert len(root.findall("s:text", ns)) == 1  # summary only
+    assert root.find("s:circle[@class='atom']/s:title", ns).text == "a"
+
+
+@pytest.mark.parametrize(
+    "profile,atoms,offset,alpha", [("compact", 118, 54, 56), ("baseline", 490, 240, 242)]
+)
+def test_cli_compile_encode_decode_round_trip_and_mapping_guard(
+    tmp_path, profile, atoms, offset, alpha
+):
+    source = tmp_path / "source.json"
+    source.write_text(
+        json.dumps(
+            {
+                "problem_kind": "mis",
+                "graph": {"nodes": ["a", "b", "c"], "edges": [["a", "b"], ["b", "c"]]},
+            }
+        )
+    )
+    out = tmp_path / "compiled"
+    profile_args = ["--profile", profile] if profile == "baseline" else []
+    compiled = run_cli("compile", source, "--out", out, *profile_args)
+    assert compiled.returncode == 0, compiled.stderr
+    assert f"atoms={atoms}" in compiled.stdout and f"offset={offset}" in compiled.stdout
+    for filename in [
+        "graph.json",
+        "layout.json",
+        "logical-graph.json",
+        "mapping.json",
+        "layout.svg",
+    ]:
+        assert (out / filename).is_file()
+    ElementTree.parse(out / "layout.svg")
+    solved = run_cli("solve", source, "--out", tmp_path / "source-solution.json")
+    assert solved.returncode == 0, solved.stderr
+    encoded = run_cli(
+        "encode",
+        out / "mapping.json",
+        tmp_path / "source-solution.json",
+        "--out",
+        tmp_path / "physical.json",
+    )
+    assert encoded.returncode == 0, encoded.stderr
+    physical = json.loads((tmp_path / "physical.json").read_text())
+    assert physical["size"] == alpha and "optimal" not in physical
+    decoded = run_cli("decode", out / "mapping.json", tmp_path / "physical.json")
+    assert decoded.returncode == 0, decoded.stderr
+    result = json.loads(decoded.stdout)
+    assert result["selected"] == ["a", "c"] and result["size"] == 2
+    assert "optimal" not in result
+    bad = json.loads((out / "mapping.json").read_text())
+    bad["offset"] += 1
+    (out / "mapping.json").write_text(json.dumps(bad))
+    rejected = run_cli("decode", out / "mapping.json", tmp_path / "physical.json")
+    assert rejected.returncode == 2 and "mapping" in rejected.stderr
+    assert "Traceback" not in rejected.stderr
+
+
+def test_cli_rejects_malformed_selection(tmp_path):
+    out = tmp_path / "compiled"
+    assert run_cli("compile", "examples/path3.json", "--out", out).returncode == 0
+    invalid = tmp_path / "invalid.json"
+    for payload in [{}, {"selected": "a"}, {"selected": [None]}, {"selected": [["a"]]}]:
+        invalid.write_text(json.dumps(payload))
+        result = run_cli("encode", out / "mapping.json", invalid)
+        assert result.returncode == 2 and "Traceback" not in result.stderr

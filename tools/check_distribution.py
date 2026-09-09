@@ -50,6 +50,34 @@ def main() -> None:
         if solution != {"size": 2, "selected": ["a", "c"], "optimal": True}:
             raise SystemExit("FAIL installed wheel returned the wrong MIS")
         ElementTree.parse(work / "demo/layout.svg")
+        # Exercise packaged cells and installed mapping commands outside the
+        # checkout, without globally solving a graph larger than the default cap.
+        source = {"problem_kind": "mis", "graph": {"nodes": ["a", "b"], "edges": [["a", "b"]]}}
+        (work / "source.json").write_text(json.dumps(source), encoding="utf-8")
+        (work / "chosen.json").write_text(json.dumps({"selected": ["a"]}), encoding="utf-8")
+        for profile, optimum in [("compact", 15), ("baseline", 67)]:
+            for arguments in [
+                ["compile", "source.json", "--profile", profile, "--out", "compiled"],
+                ["encode", "compiled/mapping.json", "chosen.json", "--out", "physical.json"],
+                ["decode", "compiled/mapping.json", "physical.json", "--out", "recovered.json"],
+            ]:
+                subprocess.run(
+                    [str(interpreter), "-I", "-m", "triangular_mis", *arguments],
+                    check=True,
+                    cwd=work,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                )
+            physical = json.loads((work / "physical.json").read_text())
+            recovered = json.loads((work / "recovered.json").read_text())
+            if physical["size"] != optimum or recovered != {
+                "selected": ["a"],
+                "size": 1,
+                "physical_size": optimum,
+                "offset": optimum - 1,
+            }:
+                raise SystemExit(f"FAIL installed {profile} compiler/decoder round trip")
         location = subprocess.check_output(
             [str(interpreter), "-I", "-c", "import triangular_mis; print(triangular_mis.__file__)"],
             cwd=work,
@@ -60,6 +88,7 @@ def main() -> None:
             raise SystemExit("FAIL package imported from outside isolated environment")
         print(result.stdout.strip())
         print("PASS wheel installation outside source tree; no runtime dependencies")
+        print("PASS installed compile/encode/decode and packaged cell data")
 
 
 if __name__ == "__main__":
