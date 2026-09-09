@@ -25,6 +25,9 @@ Issues = "https://github.com/wuxian3/triangular-mis/issues"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+triangular_mis = ["data/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"

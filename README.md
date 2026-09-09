@@ -1,11 +1,14 @@
 # Triangular MIS
 
-Independent research infrastructure for maximum independent set (MIS) on
-unit-weight triangular-lattice graphs. The first release provides validated graph
-input, integer lattice geometry, exact small-graph solving and SVG/JSON output.
+Compile a finite simple graph's maximum independent set (MIS) problem into an
+induced triangular-lattice graph with every atom weight equal to one. The fixed
+crossing grid provides coordinates, a complete offset ledger, lifting
+and recovery of a source MIS from any physical MIS.
 
-The arbitrary-graph gadget compiler is future work; see [paper gaps](docs/paper-gaps.md).
-Read [usage and schemas](docs/usage.md) or the [accepted design](docs/design.md).
+The compiler uses the certified 23-atom CROSS with two interface atoms, and the
+9-atom CROSS+EDGE. Read [usage and schemas](docs/usage.md), the
+[construction and proof](docs/crossing-grid-design.md), and
+[remaining research questions](docs/paper-gaps.md).
 
 ## Setup
 
@@ -38,6 +41,31 @@ python tools/check_distribution.py
 The source graph example has an MIS of size 2: `a,c`. Exact solving is intended for
 small validation cases and defaults to an 80-vertex cap. Empty graphs and fixed
 boundary occupancies are supported by the Python API.
+
+## Compile and recover
+
+```bash
+python -m triangular_mis compile examples/triangle.json --out output/triangle
+python -m triangular_mis solve examples/triangle.json --out output/source-solution.json
+python -m triangular_mis encode output/triangle/mapping.json output/source-solution.json --out output/physical-selection.json
+python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json
+```
+
+The triangle compiles to 108 atoms with offset 51; its physical MIS has size 52
+and decodes to one source vertex. `compile` emits physical/logical graphs, layout
+JSON/SVG and a versioned mapping record. The commands above demonstrate a known
+source solution round trip. Supply an external solver's physical selection
+directly to `decode` when solving the compiled instance instead.
+
+Compilation does not solve either graph. Decoding guarantees optimal recovery
+when its input is a physical MIS; it does not certify supplied global optimality.
+The default compact layout uses a 14-step cell pitch and O(n²) output atoms.
+Path-3 compiles to 118 atoms (2 CE + 1 CROSS), offset 54 and physical MIS size 56,
+which decodes to `a,c`. The previous 66-step layout remains available via
+`compile --profile baseline`; existing v1 mapping files still load and decode.
+Path-3 and larger outputs exceed the small reference solver's default 80-vertex
+cap. Use an external optimizer for those complete physical examples. Compilation
+and decoding have no such cap and runtime remains dependency free.
 
 ## License
 

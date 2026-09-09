@@ -6,13 +6,23 @@ triangular-lattice graphs. Import the Python package as `triangular_mis`.
 ## Scope
 
 - The foundation provides graph validation, lattice geometry, exact small-graph MIS,
-  SVG/JSON output and a CLI. It does not yet compile arbitrary graphs into gadgets.
+  SVG/JSON output and a CLI. The crossing-grid baseline additionally compiles
+  arbitrary simple graphs and decodes any physical optimum; see
+  docs/crossing-grid-design.md for the precise proof and scope.
 - Every vertex weight is implicitly one. Reject non-unit input weights; never
   silently ignore weights or reinstate the upstream A/B detuning assumptions.
 - Reconstruct physical adjacency from integer axial coordinates. A drawn edge is
   not evidence of physical adjacency.
-- The 37-site CROSS and 9-site CROSS+EDGE are paper claims pending supplied records
-  and independent certification. See docs/paper-gaps.md. Do not invent their data.
+- The user authorized digitization of Figure 5 and a new 23-site CROSS image on
+  2026-09-09. Those layouts, the 25-site interface and 9-site CE are independently
+  certified. Packaged cell data has provenance in docs/gadget-provenance.json;
+  do not mislabel digitized coordinates as author-supplied machine records.
+- Count the full logical odd-path baseline plus core offsets 7/1. Cell offsets
+  (compact 15/12; baseline 71/64) already include arms and must not be counted again.
+- Default compact cells use L=6/pitch=14. Preserve the original cells.json bytes
+  and crossing-grid-v1 mapping compatibility; baseline uses L=32/pitch=66.
+- Decode by local subset-pin rewrites and full chain counts, never one endpoint.
+  Do not mark an external selection optimal without solving/certification.
 - This repository must install, test and run without a QudeLeap checkout or account.
 
 ## Development

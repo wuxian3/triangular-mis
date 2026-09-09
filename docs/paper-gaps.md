@@ -1,5 +1,32 @@
 # Paper data and research follow-ups
 
+## Current status — 2026-09-09
+
+The user subsequently authorized digitizing Figure 5 and the new CROSS image,
+then approved gadget certification and the full compiler. The reconstructed
+37/23-point CROSS, 25-point interface and 9-point CE have been independently
+checked. The packaged data is described in [gadget-provenance.json](gadget-provenance.json).
+It is figure-derived evidence, not the author's missing original machine records.
+
+The fixed-cell compiler now implements exact induced routing, complete copy-path
+and core offset accounting, and arbitrary-physical-optimum recovery. See
+[crossing-grid-design.md](crossing-grid-design.md). Original tracking issues below
+have not been administratively closed by this local change.
+
+Remaining manuscript questions: Table I's CE raw/reduced labels disagree with
+equal-value subset domination; the concrete parity/ledger placeholder is unedited;
+supplement links and minimum-size claims remain unaudited. The baseline uses odd
+**vertex** counts per copy path and even **edge** counts on connectors. Its offset
+is `sum((len(W_i)-1)//2)+7*N_X25+N_CE9`; the 7/1 core constants alone are insufficient.
+
+The default pitch is now compressed from 66 to 14 with unchanged cores, even
+arms and exact induced adjacency. Path-3 shrinks from 490 to 118 atoms. The old
+layout remains available as `baseline`. Minimum area, reordered/pathwidth layouts
+and hardware performance remain research tasks. The following section preserves
+the historical foundation gaps.
+
+## Original foundation follow-ups
+
 The user approved the independent foundation and explicitly deferred missing
 paper data. These gaps do not block basic installation, geometry, solving or
 visualization. They do block claims of gadget certification or a complete compiler.

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "data_file": "src/triangular_mis/data/cells.json",
+  "data_sha256": "c644dc490b62c466ff9053a3aeb1bf1c617cc0fe933f2d2aaa369b65d5499a22",
+  "authority": "User-authorized figure digitization and independent computation; not original author machine records.",
+  "paper": {
+    "local_reference": "docs/references/unweighted_triangular.pdf",
+    "figure": "5(b), page 9, CE9",
+    "sha256": "b78a9ae5683edd68f2a7e2d2a5b40d7aad46d54a1d26ae18c425edfb12fb89c5"
+  },
+  "image": {
+    "description": "User-supplied 23-atom CROSS image, 2026-09-09",
+    "sha256": "67b171b005cd6f10ef7ec0a07482457ae7a3b7d62d8ad63f1546ad966fc8e898"
+  },
+  "adaptation": "CROSS23 gets new p3/p4 lead atoms, then an integer translation. CE9 receives a lattice rotation and translation. Even-length induced arms and turn are independent constructions.",
+  "logical_targets": {
+    "X25": {
+      "edges": [
+        [
+          "p1",
+          "a"
+        ],
+        [
+          "a",
+          "p3"
+        ],
+        [
+          "p2",
+          "b"
+        ],
+        [
+          "b",
+          "p4"
+        ]
+      ],
+      "core_offset": 7
+    },
+    "CE9": {
+      "edges": [
+        [
+          "p1",
+          "a"
+        ],
+        [
+          "a",
+          "p3"
+        ],
+        [
+          "p2",
+          "b"
+        ],
+        [
+          "b",
+          "p4"
+        ],
+        [
+          "p1",
+          "p4"
+        ]
+      ],
+      "core_offset": 1
+    }
+  },
+  "reference_implementation": {
+    "repository": "https://github.com/QuEraComputing/UnitDiskMapping.jl",
+    "commit": "86cb5f0e0963d0fb8af2a269b0da160c8a7fb056",
+    "reuse": "Architecture reference only; no implementation source copied."
+  },
+  "checks": "tests/test_gadgets.py verifies exact core envelopes and simultaneous-arm induced adjacency; tests/test_compiler.py and tests/test_decode.py check complete layout, ledger and recovery.",
+  "private_media_distributed": false,
+  "default_profile": "compact",
+  "profiles": {
+    "baseline": {
+      "algorithm": "crossing-grid-v1",
+      "data_file": "src/triangular_mis/data/cells.json",
+      "data_sha256": "c644dc490b62c466ff9053a3aeb1bf1c617cc0fe933f2d2aaa369b65d5499a22",
+      "L": 32,
+      "pitch": 66
+    },
+    "compact": {
+      "algorithm": "crossing-grid-v2",
+      "data_file": "src/triangular_mis/data/cells-compact.json",
+      "data_sha256": "34a835517b1006cbfbe8a456937c8b37906475465fddaaf1a276867ffb7dea86",
+      "L": 6,
+      "pitch": 14,
+      "adaptation": "Exact baseline core coordinates, IDs, edges and pins retained. Four even induced arms shortened/rerouted; diagonal turn shortened. Independently verified induced neighbor and bridge geometry; no minimum-area claim."
+    }
+  }
+}

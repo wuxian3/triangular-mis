@@ -4,6 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
+from .compiler import compilation_from_dict, compile_graph
+from .decode import decode, encode
+from .gadgets import DEFAULT_PROFILE, PROFILES
 from .graph import Graph
 from .lattice import induced_graph, layout_to_dict, parse_layout
 from .render import render_svg
@@ -23,6 +26,17 @@ def _load(path: Path) -> object:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def _selection(path: Path) -> list[str]:
+    payload = _load(path)
+    if (
+        not isinstance(payload, dict)
+        or not isinstance(payload.get("selected"), list)
+        or any(not isinstance(atom, str) or not atom for atom in payload["selected"])
+    ):
+        raise ValueError("selection must contain a selected array of nonempty atom IDs")
+    return payload["selected"]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Unit-weight triangular MIS infrastructure")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -35,6 +49,17 @@ def main(argv: list[str] | None = None) -> int:
     render.add_argument("--out", type=Path, required=True)
     demo = commands.add_parser("demo", help="solve and draw a native three-site path")
     demo.add_argument("--out", type=Path, required=True)
+    compile_cmd = commands.add_parser(
+        "compile", help="compile a source MIS graph to the crossing grid"
+    )
+    compile_cmd.add_argument("input", type=Path)
+    compile_cmd.add_argument("--out", type=Path, required=True)
+    compile_cmd.add_argument("--profile", choices=PROFILES, default=DEFAULT_PROFILE)
+    for command in ("encode", "decode"):
+        transform = commands.add_parser(command, help=f"{command} an independent-set selection")
+        transform.add_argument("mapping", type=Path)
+        transform.add_argument("selection", type=Path)
+        transform.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "solve":
@@ -49,6 +74,35 @@ def main(argv: list[str] | None = None) -> int:
             coordinates = parse_layout(_load(args.input))
             _write(args.out, render_svg(coordinates))
             print(f"PASS render atoms={len(coordinates)}")
+        elif args.command == "compile":
+            result = compile_graph(Graph.from_dict(_load(args.input)), profile=args.profile)
+            outputs = {
+                "graph.json": _json_text(result.graph.to_dict()),
+                "logical-graph.json": _json_text(result.logical_graph.to_dict()),
+                "layout.json": _json_text(layout_to_dict(result.coordinates)),
+                "mapping.json": _json_text(result.to_dict()),
+                "layout.svg": render_svg(result.coordinates, show_labels=False),
+            }
+            for name, text in outputs.items():
+                _write(args.out / name, text)
+            print(f"PASS compiled atoms={len(result.graph.nodes)} offset={result.offset}")
+        elif args.command in ("encode", "decode"):
+            result = compilation_from_dict(_load(args.mapping))
+            selected = _selection(args.selection)
+            if args.command == "encode":
+                physical = encode(result, selected)
+                payload = {
+                    "selected": list(physical),
+                    "size": len(physical),
+                    "offset": result.offset,
+                }
+            else:
+                payload = decode(result, selected).to_dict()
+            text = _json_text(payload)
+            if args.out:
+                _write(args.out, text)
+            else:
+                print(text, end="")
         else:
             coordinates = {"a": (0, 0), "b": (1, 0), "c": (2, 0)}
             graph = induced_graph(coordinates)

@@ -40,4 +40,23 @@ a substitute for source review or proof of legal ownership.
 The user-supplied draft is archived in `docs/references/unweighted_triangular.pdf`
 for private research continuity. Its SHA256 is in the manifest. It is reference
 material, not licensed as project code and not included in package distributions.
-No supplemental records are fabricated from its figures.
+Following the user's explicit authorization on 2026-09-09, Figure 5 and the
+user's new CROSS image were digitized and independently certified. These derived
+coordinates are labeled as such in `docs/gadget-provenance.json`; no missing
+supplemental artifact is claimed to have been recovered. Private media is still
+excluded from distributions.
+
+The crossing compiler also references Nguyen et al., PRX Quantum 4, 010316 and
+QuEraComputing/UnitDiskMapping.jl at commit
+`86cb5f0e0963d0fb8af2a269b0da160c8a7fb056` for crossing-lattice architecture and
+unweighted reverse-rewrite/copy-line counting. No Julia implementation code is
+copied, and no Julia or upstream checkout is required. `compiler.py`, `gadgets.py`
+and `decode.py` are independently implemented for the certified triangular cells.
+The adapted SVG renderer now optionally hides dense labels while retaining atom
+IDs as hover titles; the default rendering behavior is preserved.
+
+Compact L=6/pitch=14 cells retain the exact core coordinates and IDs from the
+baseline; their shorter induced arms and turn are independent constructions.
+`cells-compact.json` drives new v2 mappings, while the unchanged `cells.json`
+continues to drive v1 mappings. The profile hashes and construction scope are
+recorded in `docs/gadget-provenance.json`.

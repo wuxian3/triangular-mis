@@ -1,4 +1,4 @@
-# Using the foundation
+# Using Triangular MIS
 
 Run commands from the repository after `python -m pip install -e ".[dev]"`.
 The installed `triangular-mis` command is equivalent to `python -m triangular_mis`.
@@ -46,7 +46,7 @@ list: adjacency is derived from the six nearest-neighbor steps.
 
 The demo writes `graph.json`, `layout.json`, `solution.json` and `layout.svg`, then
 prints `PASS native-lattice demo atoms=3 alpha=2`. It is a native three-site path,
-not a run of the future arbitrary-graph compiler. Green sites mark the exact MIS.
+not a run of the arbitrary-graph compiler. Green sites mark the exact MIS.
 Output commands overwrite their explicitly named result files when repeated.
 
 ## Python API
@@ -66,6 +66,76 @@ assert translate((0, 0), (2, -1)) == (2, -1)
 
 Infeasible boundary constraints return `None`; malformed boundary values or unknown
 IDs raise `ValueError`. Boundary occupancies must be integer 0/1, not booleans.
+
+## Crossing-grid compilation
+
+```bash
+python -m triangular_mis compile examples/triangle.json --out output/triangle
+```
+
+Outputs: `graph.json` (the physical induced graph), `layout.json`, `layout.svg`,
+`logical-graph.json` (the intermediate odd paths and source conflicts), and
+`mapping.json` (source, placements, chains, geometry hashes and split offset).
+Atom IDs in the compiled SVG are available on hover.
+
+Default cells expose ports at `(0,6),(-6,0),(0,-6),(6,0)`, relative to centers
+`(14*j,-14*i)` for `i<j`. Every source pair appears once in canonical source order.
+Every physical edge is generated from coordinates and checked against the
+expected cell/arm/turn/bridge union.
+
+For n≥2, let X be the number of nonedge pairs and E the number of edges. This
+compact geometry has `43*X+33*E+11*n-24` atoms and offset
+`19*X+16*E+5*n-12`. The implementation computes the ledger from actual logical
+chains. Empty/singleton graphs produce zero/one atom with zero offset.
+
+```python
+from triangular_mis.compiler import compile_graph, compilation_from_dict
+from triangular_mis.decode import encode, decode
+from triangular_mis.graph import Graph
+
+source = Graph(("a", "b", "c"), (("a", "b"), ("a", "c"), ("b", "c")))
+compiled = compile_graph(source)
+assert len(compiled.graph.nodes) == 108
+assert compiled.chain_baseline == 48
+assert compiled.gadget_offset == 3 and compiled.offset == 51
+physical = encode(compiled, ("a",))
+assert len(physical) == 52
+assert decode(compiled, physical).selected == ("a",)
+reloaded = compilation_from_dict(compiled.to_dict())
+```
+
+`compile_graph` does not solve the source or physical graph. `encode` lifts any
+source independent set and adds exactly the offset. `decode` applies inverse core
+witnesses and counts complete logical chains. Every physical MIS is supported;
+nonoptimal inputs may be supported or rejected if a local witness or chain-count
+requirement fails. Successfully decoding does not itself certify optimality.
+
+The CLI selection format is an object with `selected`, an array of string IDs.
+Additional solver metadata is ignored, including any claimed `optimal` flag.
+
+```bash
+python -m triangular_mis solve examples/triangle.json --out output/source-solution.json
+python -m triangular_mis encode output/triangle/mapping.json output/source-solution.json --out output/physical-selection.json
+python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json --out output/recovered.json
+```
+
+The `encode` step uses a known source selection. For a selection returned by an
+external physical optimizer or experiment, supply it directly to `decode`.
+The result contains `selected`, `size`, `physical_size` and `offset`; maximum
+cardinality is guaranteed conditional on maximum cardinality of the physical input.
+
+Mapping files are tied to an algorithm version and exact cell-data bytes. Loading
+rebuilds the deterministic layout and compares all fields, rejecting modified
+offsets, chains and other metadata. To reproduce the old 66-step layout, use
+`compile --profile baseline` or `compile_graph(source, profile="baseline")`.
+Previously saved `crossing-grid-v1` mappings continue to load with the unchanged
+baseline data. New default mappings use `crossing-grid-v2`.
+
+Path-3 has 118 atoms, offset 54 and physical MIS size 56, recovering `a,c`.
+The compact two-vertex edge/nonedge instances have 31/41 atoms. Output size is
+O(n²); canonical sorting adds logarithmic runtime factors. Path-3 exceeds the
+reference solver's default 80-vertex cap; compilation and decoding themselves
+have no such limit. Use an external exact optimizer for larger physical graphs.
 
 ## Verification
 
