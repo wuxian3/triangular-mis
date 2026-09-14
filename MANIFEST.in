@@ -1,6 +1,6 @@
 include UPSTREAM.md NOTICE AGENTS.md CLAUDE.md Makefile
 recursive-include docs *.md *.json
-recursive-include examples *.json
+recursive-include examples *.json *.py
 recursive-include tools *.py
 recursive-include tests *.py *.json
 exclude docs/references/*.pdf

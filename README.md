@@ -42,6 +42,52 @@ The source graph example has an MIS of size 2: `a,c`. Exact solving is intended 
 small validation cases and defaults to an 80-vertex cap. Empty graphs and fixed
 boundary occupancies are supported by the Python API.
 
+## Visual Path-3 demo
+
+Run the complete compile → physical MIS solve → decode example and open its
+interactive visualization:
+
+```bash
+python examples/run_path3_demo.py --open
+```
+
+For the Windows checkout used in this project:
+
+```powershell
+cd D:\github\triangular-mis
+.\.venv\Scripts\python.exe examples\run_path3_demo.py --open
+```
+
+**[Open the visualization on this Windows machine](D:/github/triangular-mis/output/path3-demo/index.html)**
+· [Generated page relative to this checkout](output/path3-demo/index.html)
+· [Example source](examples/run_path3_demo.py)
+
+The script reads `examples/path3.json`, compiles the source path `a-b-c`, and
+independently solves the complete physical graph before decoding. Expected result:
+**118 atoms, 145 induced edges, physical MIS 56, offset 54, recovered source MIS
+`{a,c}` of size 2**. The physical solve receives neither a source solution nor an
+encoder witness. This bounded example uses the repository's independent
+standard-library verification oracle and needs no extra runtime dependencies.
+
+The offline page provides:
+
+- Source and physical graphs, with switchable MIS highlighting and physical edges.
+- Zoom/reset controls; click an atom to inspect its ID, axial coordinates and
+  selection status, then zoom around that atom.
+- Full chain counts, the equation `56 - 54 = 2`, and expandable decoding traces.
+- Links to the generated source, mapping, layout, graph, physical MIS and decoded
+  JSON files, plus the selected-atom SVG.
+
+Omit `--open` to generate files without launching a browser. Use
+`--out DIRECTORY` to select another output directory. Re-running recomputes the
+result and overwrites the named demo files. The default output is
+`output/path3-demo/`; open `index.html` directly for later offline demonstrations,
+or copy the entire directory to retain the linked JSON/SVG evidence.
+
+The visualization links point to locally generated files. Run the command first
+on a new checkout; `output/` is ignored by Git and the HTML is not hosted on GitHub.
+See [usage details](docs/usage.md#one-command-visual-demonstration).
+
 ## Compile and recover
 
 ```bash
@@ -64,8 +110,9 @@ Path-3 compiles to 118 atoms (2 CE + 1 CROSS), offset 54 and physical MIS size 5
 which decodes to `a,c`. The previous 66-step layout remains available via
 `compile --profile baseline`; existing v1 mapping files still load and decode.
 Path-3 and larger outputs exceed the small reference solver's default 80-vertex
-cap. Use an external optimizer for those complete physical examples. Compilation
-and decoding have no such cap and runtime remains dependency free.
+cap. The Path-3 demo above uses an independent verification oracle for that bounded
+case; use an external optimizer for larger physical problems. Compilation and
+decoding have no such cap and runtime remains dependency free.
 
 Add `--trace` to `decode` to inspect every core replacement and complete-chain
 decision. The trace accompanies the normal recovered result and does not assert
