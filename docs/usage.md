@@ -3,6 +3,25 @@
 Run commands from the repository after `python -m pip install -e ".[dev]"`.
 The installed `triangular-mis` command is equivalent to `python -m triangular_mis`.
 
+## One-command visual demonstration
+
+From a source checkout, run:
+
+```bash
+python examples/run_path3_demo.py --open
+```
+
+On Windows, use `.venv\Scripts\python.exe` in place of `python` if preferred.
+The script also works with a plain Python 3.11+ interpreter: it loads the local
+package and independent verification oracle directly, without extra dependencies.
+It compiles Path-3, independently solves the entire 118-atom physical graph,
+decodes its 56-atom MIS to `{a,c}`, and opens `output/path3-demo/index.html`.
+The offline page shows the source and physical graphs, MIS highlighting, zoom,
+clickable atom coordinates and complete chain counts. JSON evidence and SVG are
+saved alongside the HTML. Omit `--open` to generate only; use `--out DIRECTORY`
+to change the destination. Repeated runs overwrite the named demo output files.
+This example is deliberately bounded to Path-3, not a general large-graph solver.
+
 ## Input graphs and exact solving
 
 ```bash
