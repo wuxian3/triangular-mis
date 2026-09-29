@@ -4,9 +4,9 @@
   "data_sha256": "c644dc490b62c466ff9053a3aeb1bf1c617cc0fe933f2d2aaa369b65d5499a22",
   "authority": "User-authorized figure digitization and independent computation; not original author machine records.",
   "paper": {
-    "local_reference": "docs/references/unweighted_triangular.pdf",
     "figure": "5(b), page 9, CE9",
-    "sha256": "b78a9ae5683edd68f2a7e2d2a5b40d7aad46d54a1d26ae18c425edfb12fb89c5"
+    "sha256": "b78a9ae5683edd68f2a7e2d2a5b40d7aad46d54a1d26ae18c425edfb12fb89c5",
+    "description": "Private reference manuscript; source media is not required or distributed."
   },
   "image": {
     "description": "User-supplied 23-atom CROSS image, 2026-09-09",

@@ -61,11 +61,6 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
-      "path": "docs/references/unweighted_triangular.pdf",
-      "text": false,
-      "sha256": "b78a9ae5683edd68f2a7e2d2a5b40d7aad46d54a1d26ae18c425edfb12fb89c5"
-    },
-    {
       "path": "src/triangular_mis/graph.py",
       "text": true,
       "sha256": "8bed169c720938a6f74eb97bc13d0e2843bda03b25575de40d3925b908144793"
@@ -93,7 +88,7 @@
     {
       "path": "docs/gadget-provenance.json",
       "text": true,
-      "sha256": "f1d0e3d585706d3bd12852a7973adc1d688ec9c1ad7a8838636bda19de2fa47f"
+      "sha256": "70ad7f4f6345a631ad1a7243eb4c3e19e1bb779257cc6db56d1bfa5408f5b3ec"
     },
     {
       "path": "src/triangular_mis/data/cells-compact.json",

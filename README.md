@@ -6,9 +6,8 @@ crossing grid provides coordinates, a complete offset ledger, lifting
 and recovery of a source MIS from any physical MIS.
 
 The compiler uses the certified 23-atom CROSS with two interface atoms, and the
-9-atom CROSS+EDGE. Read [usage and schemas](docs/usage.md), the
-[construction and proof](docs/crossing-grid-design.md), and
-[remaining research questions](docs/paper-gaps.md).
+9-atom CROSS+EDGE. Read [usage and schemas](docs/usage.md) and the
+[construction and proof](docs/crossing-grid-design.md).
 
 ## Setup
 
@@ -19,8 +18,7 @@ git clone https://github.com/wuxian3/triangular-mis.git
 cd triangular-mis
 python -m venv .venv
 # Activate the environment, then:
-python -m pip install -e ".[dev]"
-python -m pytest
+python -m pip install .
 python -m triangular_mis demo --out output/demo
 ```
 
@@ -31,12 +29,11 @@ path and its two selected endpoints.
 ```bash
 python -m triangular_mis solve examples/path3.json
 python -m triangular_mis render examples/path3-lattice.json --out output/path.svg
-python -m ruff check .
-python -m ruff format --check .
-python tools/check_provenance.py
-python -m build
-python tools/check_distribution.py
 ```
+
+The installed `triangular-mis` command also works outside the checkout, using
+your own input files. No account, upstream checkout, or private reference file is
+needed. The examples and certification tools are included in the source checkout.
 
 The source graph example has an MIS of size 2: `a,c`. Exact solving is intended for
 small validation cases and defaults to an 80-vertex cap. Empty graphs and fixed
@@ -51,41 +48,20 @@ interactive visualization:
 python examples/run_path3_demo.py --open
 ```
 
-For the Windows checkout used in this project:
+On Windows, from the repository directory:
 
 ```powershell
-cd D:\github\triangular-mis
 .\.venv\Scripts\python.exe examples\run_path3_demo.py --open
 ```
 
-**[Open the visualization on this Windows machine](D:/github/triangular-mis/output/path3-demo/index.html)**
-· [Generated page relative to this checkout](output/path3-demo/index.html)
-· [Example source](examples/run_path3_demo.py)
+Open the generated `output/path3-demo/index.html` in a browser.
+See the [example source](examples/run_path3_demo.py).
 
-The script reads `examples/path3.json`, compiles the source path `a-b-c`, and
-independently solves the complete physical graph before decoding. Expected result:
-**118 atoms, 145 induced edges, physical MIS 56, offset 54, recovered source MIS
-`{a,c}` of size 2**. The physical solve receives neither a source solution nor an
-encoder witness. This bounded example uses the repository's independent
-standard-library verification oracle and needs no extra runtime dependencies.
-
-The offline page provides:
-
-- Source and physical graphs, with switchable MIS highlighting and physical edges.
-- Zoom/reset controls; click an atom to inspect its ID, axial coordinates and
-  selection status, then zoom around that atom.
-- Full chain counts, the equation `56 - 54 = 2`, and expandable decoding traces.
-- Links to the generated source, mapping, layout, graph, physical MIS and decoded
-  JSON files, plus the selected-atom SVG.
-
-Omit `--open` to generate files without launching a browser. Use
-`--out DIRECTORY` to select another output directory. Re-running recomputes the
-result and overwrites the named demo files. The default output is
-`output/path3-demo/`; open `index.html` directly for later offline demonstrations,
-or copy the entire directory to retain the linked JSON/SVG evidence.
-
-The visualization links point to locally generated files. Run the command first
-on a new checkout; `output/` is ignored by Git and the HTML is not hosted on GitHub.
+The demo independently solves the complete physical graph and decodes its MIS:
+**118 atoms, physical MIS 56, offset 54, recovered source MIS `{a,c}`**.
+The offline page shows both graphs, selected atoms and decoding traces. It uses
+only the standard library. Omit `--open` to generate files without a browser;
+`--out DIRECTORY` changes the output directory.
 See [usage details](docs/usage.md#one-command-visual-demonstration).
 
 ## Compile and recover
@@ -98,10 +74,10 @@ python -m triangular_mis decode output/triangle/mapped.json output/physical-sele
 ```
 
 The triangle compiles to 108 atoms with offset 51; its physical MIS has size 52
-and decodes to one source vertex. `compile` emits only `source.json` and `mapped.json`. The latter contains the
-physical graph, axial atom coordinates, and a versioned decoding record; no
-figure is generated. The commands above demonstrate a known
-source solution round trip. Supply an external solver's physical selection
+and decodes to one source vertex. `compile` emits only `source.json` and
+`mapped.json`. The latter contains the physical graph, axial atom coordinates,
+and a versioned decoding record; no figure is generated. The commands above
+demonstrate a known source solution round trip. Supply an external solver's physical selection
 directly to `decode` when solving the compiled instance instead.
 
 Compilation does not solve either graph. Decoding guarantees optimal recovery
@@ -137,6 +113,8 @@ retained, but no optimal layout or improved worst-case coefficient is claimed.
 
 ## Reproduce certification
 
+Install the development dependencies below before running the test commands.
+
 ```bash
 python tools/certify_gadgets.py --out output/certification.json
 python -m pytest -q tests/test_certification.py tests/test_routing_accounting.py tests/test_any_optimum_decode.py tests/test_decode_trace.py
@@ -148,6 +126,23 @@ complete compact physical fixtures, and verify the documented complete symbolic
 partition underlying any-optimum recovery. Read the
 [gadget certificates](docs/gadget-certification.md) and
 [any-optimum proof and replay](docs/any-optimum-certificate.md) for scope and bounds.
+
+## Development
+
+From an activated virtual environment in the source checkout:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+python -m ruff check .
+python -m ruff format --check .
+python tools/check_provenance.py
+python -m build
+python tools/check_distribution.py
+```
+
+The distribution check installs the built wheel into a temporary environment and
+exercises the CLI outside the checkout.
 
 ## License
 

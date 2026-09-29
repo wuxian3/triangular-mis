@@ -10,6 +10,6 @@ Adaptations remove dual-species and weighted-selector assumptions and add
 independent unit-weight graph validation, fixed-boundary solving and CLI output.
 See UPSTREAM.md and docs/upstream-manifest.json for file-level provenance.
 
-The reference manuscript under docs/references is user-supplied private research
-material. Its original authors retain their rights; the code license does not
-grant a license to redistribute or relicense the manuscript.
+The reference manuscript is user-supplied private research material and is not
+distributed with this package. Its original authors retain their rights; the code
+license does not grant a license to redistribute or relicense the manuscript.

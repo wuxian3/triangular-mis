@@ -37,9 +37,9 @@ When a derived file changes, preserve its source attribution and update its targ
 hash in the manifest after review. This check detects unrecorded drift; it is not
 a substitute for source review or proof of legal ownership.
 
-The user-supplied draft is archived in `docs/references/unweighted_triangular.pdf`
-for private research continuity. Its SHA256 is in the manifest. It is reference
-material, not licensed as project code and not included in package distributions.
+The private reference manuscript is not included in the source tree or package
+distributions. Its SHA256 is retained in `docs/gadget-provenance.json`; neither
+installation nor verification requires the manuscript.
 Following the user's explicit authorization on 2026-09-09, Figure 5 and the
 user's new CROSS image were digitized and independently certified. These derived
 coordinates are labeled as such in `docs/gadget-provenance.json`; no missing

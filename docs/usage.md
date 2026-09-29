@@ -1,7 +1,8 @@
 # Using Triangular MIS
 
-Run commands from the repository after `python -m pip install -e ".[dev]"`.
+Install with `python -m pip install .` from a source checkout.
 The installed `triangular-mis` command is equivalent to `python -m triangular_mis`.
+Both work from any directory. Commands using `examples/` assume a source checkout.
 
 ## One-command visual demonstration
 
@@ -95,6 +96,12 @@ python -m triangular_mis compile examples/triangle.json --out output/triangle
 Outputs: `source.json` (the source graph) and `mapped.json` (the physical induced
 graph, axial atom coordinates, and the nested `mapping` decoding record).
 Compilation does not draw a figure.
+
+Add `--optimize` to reduce a compact layout, or call
+`triangular_mis.optimization.optimize(source)` in Python. Optimized records use
+`crossing-grid-optimized` and support the same solve, encode, and decode commands.
+Optimization is unavailable with `--profile baseline`. Existing standalone mapping
+records remain accepted by encode and decode.
 
 Default cells expose ports at `(0,6),(-6,0),(0,-6),(6,0)`, relative to centers
 `(14*j,-14*i)` for `i<j`. Every source pair appears once in canonical source order.
