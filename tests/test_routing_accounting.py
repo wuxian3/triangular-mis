@@ -165,7 +165,7 @@ def test_router_rejects_a_ledger_increased_by_one(profile):
         compilation_from_dict(payload)
 
 
-def test_p3_cli_emits_a_deterministic_coordinates_ledger_svg_package(tmp_path):
+def test_p3_cli_emits_two_deterministic_graph_records(tmp_path):
     source = tmp_path / "source.json"
     source.write_text(json.dumps(path3().to_dict()), encoding="utf-8")
     destinations = [tmp_path / "first", tmp_path / "second"]
@@ -186,17 +186,11 @@ def test_p3_cli_emits_a_deterministic_coordinates_ledger_svg_package(tmp_path):
             check=False,
         )
         assert completed.returncode == 0, completed.stderr
-    expected_files = {
-        "graph.json",
-        "logical-graph.json",
-        "layout.json",
-        "mapping.json",
-        "layout.svg",
-    }
+    expected_files = {"source.json", "mapped.json"}
     for destination in destinations:
         assert {path.name for path in destination.iterdir()} == expected_files
     for name in expected_files:
         assert (destinations[0] / name).read_bytes() == (destinations[1] / name).read_bytes()
-    mapping = json.loads((destinations[0] / "mapping.json").read_text())
+    mapping = json.loads((destinations[0] / "mapped.json").read_text())["mapping"]
     assert mapping["physical_atoms"] == 118
     assert mapping["offset"] == 54 == mapping["chain_baseline"] + mapping["gadget_offset"]

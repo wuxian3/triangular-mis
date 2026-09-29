@@ -93,13 +93,14 @@ See [usage details](docs/usage.md#one-command-visual-demonstration).
 ```bash
 python -m triangular_mis compile examples/triangle.json --out output/triangle
 python -m triangular_mis solve examples/triangle.json --out output/source-solution.json
-python -m triangular_mis encode output/triangle/mapping.json output/source-solution.json --out output/physical-selection.json
-python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json
+python -m triangular_mis encode output/triangle/mapped.json output/source-solution.json --out output/physical-selection.json
+python -m triangular_mis decode output/triangle/mapped.json output/physical-selection.json
 ```
 
 The triangle compiles to 108 atoms with offset 51; its physical MIS has size 52
-and decodes to one source vertex. `compile` emits physical/logical graphs, layout
-JSON/SVG and a versioned mapping record. The commands above demonstrate a known
+and decodes to one source vertex. `compile` emits only `source.json` and `mapped.json`. The latter contains the
+physical graph, axial atom coordinates, and a versioned decoding record; no
+figure is generated. The commands above demonstrate a known
 source solution round trip. Supply an external solver's physical selection
 directly to `decode` when solving the compiled instance instead.
 
@@ -117,6 +118,22 @@ decoding have no such cap and runtime remains dependency free.
 Add `--trace` to `decode` to inspect every core replacement and complete-chain
 decision. The trace accompanies the normal recovered result and does not assert
 global optimality of an unverified input.
+
+### Optional crossing-grid optimization
+
+Use `compile INPUT --optimize --out DIRECTORY` to reduce the compact layout;
+the default compiler and the baseline profile are unchanged. Optimized records
+support the same `encode` and `decode` commands.
+
+The optimizer truncates each COPY path to its required interactions and tries
+fixed rows and reusable rows. Reuse keeps L-shaped paths: a new row must lie below
+all earlier neighbors and cannot overlap a live row. Vertex ordering uses one
+deterministic insertion sweep scored by the constructed atom count. Even-width
+strip contraction preserves gadget cores and COPY parity; terminal CE cells
+use boundary-equivalent induced subgraphs, followed by another strip sweep.
+The smaller certified result is returned. These are finite passes, not a solver
+or a convergence search; the compact compiler's quadratic atom upper bound is
+retained, but no optimal layout or improved worst-case coefficient is claimed.
 
 ## Reproduce certification
 

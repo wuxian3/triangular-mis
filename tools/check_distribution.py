@@ -58,8 +58,8 @@ def main() -> None:
         for profile, optimum in [("compact", 15), ("baseline", 67)]:
             for arguments in [
                 ["compile", "source.json", "--profile", profile, "--out", "compiled"],
-                ["encode", "compiled/mapping.json", "chosen.json", "--out", "physical.json"],
-                ["decode", "compiled/mapping.json", "physical.json", "--out", "recovered.json"],
+                ["encode", "compiled/mapped.json", "chosen.json", "--out", "physical.json"],
+                ["decode", "compiled/mapped.json", "physical.json", "--out", "recovered.json"],
             ]:
                 subprocess.run(
                     [str(interpreter), "-I", "-m", "triangular_mis", *arguments],
@@ -85,7 +85,7 @@ def main() -> None:
                     "-m",
                     "triangular_mis",
                     "decode",
-                    "compiled/mapping.json",
+                    "compiled/mapped.json",
                     "physical.json",
                     "--trace",
                     "--out",

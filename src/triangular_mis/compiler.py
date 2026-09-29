@@ -45,6 +45,7 @@ class Compilation:
     chain_baseline: int
     gadget_offset: int
     profile: str = gadgets.DEFAULT_PROFILE
+    optimized: bool = False
 
     @property
     def offset(self) -> int:
@@ -55,7 +56,11 @@ class Compilation:
         return {
             "schema_version": 1,
             "kind": "triangular-mis-crossing-grid",
-            "algorithm": gadgets.profile_algorithm(self.profile),
+            "algorithm": (
+                "crossing-grid-optimized"
+                if self.optimized
+                else gadgets.profile_algorithm(self.profile)
+            ),
             "source": self.source.to_dict(),
             "cell_data_sha256": gadgets.data_hash(profile=self.profile),
             "layout_sha256": hashlib.sha256(
@@ -90,10 +95,21 @@ def compilation_from_dict(payload: object) -> Compilation:
     ):
         raise ValueError("mapping schema, algorithm or cell data is unsupported")
     try:
-        profile = gadgets.algorithm_profile(payload.get("algorithm"))
+        optimized = payload.get("algorithm") == "crossing-grid-optimized"
+        profile = (
+            gadgets.DEFAULT_PROFILE
+            if optimized
+            else gadgets.algorithm_profile(payload.get("algorithm"))
+        )
         if payload.get("cell_data_sha256") != gadgets.data_hash(profile=profile):
             raise ValueError("mapping cell data is unsupported")
-        result = compile_graph(Graph.from_dict(payload.get("source")), profile=profile)
+        source = Graph.from_dict(payload.get("source"))
+        if optimized:
+            from .optimization import optimize
+
+            result = optimize(source)
+        else:
+            result = compile_graph(source, profile=profile)
         if _json(payload) != _json(result.to_dict()):
             raise ValueError("mapping fields do not match the deterministic compilation")
     except (ValueError, TypeError) as error:

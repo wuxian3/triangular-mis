@@ -92,10 +92,9 @@ IDs raise `ValueError`. Boundary occupancies must be integer 0/1, not booleans.
 python -m triangular_mis compile examples/triangle.json --out output/triangle
 ```
 
-Outputs: `graph.json` (the physical induced graph), `layout.json`, `layout.svg`,
-`logical-graph.json` (the intermediate odd paths and source conflicts), and
-`mapping.json` (source, placements, chains, geometry hashes and split offset).
-Atom IDs in the compiled SVG are available on hover.
+Outputs: `source.json` (the source graph) and `mapped.json` (the physical induced
+graph, axial atom coordinates, and the nested `mapping` decoding record).
+Compilation does not draw a figure.
 
 Default cells expose ports at `(0,6),(-6,0),(0,-6),(6,0)`, relative to centers
 `(14*j,-14*i)` for `i<j`. Every source pair appears once in canonical source order.
@@ -134,8 +133,8 @@ Additional solver metadata is ignored, including any claimed `optimal` flag.
 
 ```bash
 python -m triangular_mis solve examples/triangle.json --out output/source-solution.json
-python -m triangular_mis encode output/triangle/mapping.json output/source-solution.json --out output/physical-selection.json
-python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json --out output/recovered.json
+python -m triangular_mis encode output/triangle/mapped.json output/source-solution.json --out output/physical-selection.json
+python -m triangular_mis decode output/triangle/mapped.json output/physical-selection.json --out output/recovered.json
 ```
 
 The `encode` step uses a known source selection. For a selection returned by an
@@ -146,7 +145,7 @@ cardinality is guaranteed conditional on maximum cardinality of the physical inp
 ### Optional extraction trace
 
 ```bash
-python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json --trace --out output/recovered-with-trace.json
+python -m triangular_mis decode output/triangle/mapped.json output/physical-selection.json --trace --out output/recovered-with-trace.json
 ```
 
 The Python equivalent is `decode(compiled, physical, with_trace=True)`. Its
