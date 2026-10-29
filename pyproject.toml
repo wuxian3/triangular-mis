@@ -8,15 +8,16 @@ version = "0.1.0"
 description = "Independent infrastructure for unit-weight MIS on triangular lattices."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license = "Apache-2.0 AND (GPL-2.0-only OR GPL-3.0-only)"
+license-files = ["LICENSE", "NOTICE", "src/planarization/NOTICE", "src/planarization/native/LICENSE*.txt"]
 dependencies = []
 
 [project.optional-dependencies]
+planarization = ["networkx>=3.6", "numpy>=2.5", "scipy>=1.17", "ogdf-wheel==2025.10"]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1", "build>=1.2,<2"]
 
 [project.scripts]
-triangular-mis = "triangular_mis.cli:main"
+triangular-mis = "crossing_lattice.cli:main"
 
 [project.urls]
 Repository = "https://github.com/wuxian3/triangular-mis"
@@ -26,10 +27,12 @@ Issues = "https://github.com/wuxian3/triangular-mis/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-triangular_mis = ["data/*.json"]
+crossing_lattice = ["data/*.json"]
+planarization = ["NOTICE", "native/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = ["planarization", ".*", "build", "dist", "venv"]
 addopts = "-ra"
 
 [tool.ruff]
@@ -38,3 +41,8 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Retain the imported planarization code's existing lint scope during relocation.
+"src/planarization/**/*.py" = ["B"]
+"scripts/check_stage2_local.py" = ["B"]

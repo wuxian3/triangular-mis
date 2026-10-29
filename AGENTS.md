@@ -1,7 +1,7 @@
 # Agent Notes
 
 This is an independent personal research repository for unit-weight MIS on induced
-triangular-lattice graphs. Import the Python package as `triangular_mis`.
+triangular-lattice graphs. Import the Python package as `crossing_lattice`.
 
 ## Scope
 
@@ -36,7 +36,7 @@ python -m ruff check .
 python -m ruff format --check .
 python tools/certify_gadgets.py --out output/certification.json
 python -m build
-python -m triangular_mis demo --out output/demo
+python -m crossing_lattice demo --out output/demo
 ```
 
 On Windows use `.venv\Scripts\python` explicitly when activation is inconvenient.

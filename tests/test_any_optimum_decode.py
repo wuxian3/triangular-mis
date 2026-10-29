@@ -13,10 +13,10 @@ from pathlib import Path
 
 import pytest
 
-from triangular_mis import gadgets
-from triangular_mis.compiler import compilation_from_dict, compile_graph
-from triangular_mis.decode import decode
-from triangular_mis.graph import Graph
+from crossing_lattice import gadgets
+from crossing_lattice.compiler import compilation_from_dict, compile_graph
+from crossing_lattice.decode import decode
+from crossing_lattice.graph import Graph
 
 LEDGER = Path(__file__).parent / "data" / "any-optimum-fixtures.json"
 PINS = ("p1", "p2", "p3", "p4")
@@ -89,7 +89,7 @@ def core_partition(kind):
 
 @pytest.mark.parametrize("kind,expected_classes", [("X25", 16), ("CE9", 9)])
 def test_complete_core_partition_includes_all_interior_degeneracy(kind, expected_classes):
-    from triangular_mis.decode import _logical_witnesses
+    from crossing_lattice.decode import _logical_witnesses
 
     selections, raw, multiplicity, envelope, eligible = core_partition(kind)
     assert len(selections) == {"X25": 43196, "CE9": 52}[kind]

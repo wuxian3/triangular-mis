@@ -4,10 +4,10 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from triangular_mis.compiler import compile_graph
-from triangular_mis.decode import decode, encode
-from triangular_mis.gadgets import PINS, core, target
-from triangular_mis.graph import Graph
+from crossing_lattice.compiler import compile_graph
+from crossing_lattice.decode import decode, encode
+from crossing_lattice.gadgets import PINS, core, target
+from crossing_lattice.graph import Graph
 
 
 @pytest.mark.parametrize("profile", ["compact", "baseline"])

@@ -2,7 +2,7 @@ from itertools import combinations
 
 import pytest
 
-from triangular_mis.lattice import induced_graph, parse_layout, rotate, translate
+from crossing_lattice.lattice import induced_graph, parse_layout, rotate, translate
 
 
 def test_six_nearest_neighbors_and_second_shell():

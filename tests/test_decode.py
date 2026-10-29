@@ -5,24 +5,24 @@ from itertools import combinations
 
 import pytest
 
-from triangular_mis.graph import Graph
-from triangular_mis.solver import solve_mis
+from crossing_lattice.graph import Graph
+from crossing_lattice.solver import solve_mis
 
 
 def compile_source(nodes, edges=()):
-    from triangular_mis.compiler import compile_graph
+    from crossing_lattice.compiler import compile_graph
 
     return compile_graph(Graph(tuple(nodes), tuple(edges)))
 
 
 def api():
-    from triangular_mis.decode import decode, encode
+    from crossing_lattice.decode import decode, encode
 
     return encode, decode
 
 
 def test_decoded_result_reports_cardinality_without_asserting_optimality():
-    from triangular_mis.decode import DecodedSelection
+    from crossing_lattice.decode import DecodedSelection
 
     result = DecodedSelection(selected=("u",), physical_size=12, offset=11)
     assert result.size == 1
@@ -72,8 +72,8 @@ def test_all_independent_source_sets_through_four_vertices_round_trip():
 
 def test_decode_handles_equal_dominated_ce_boundary_in_a_global_optimum():
     """Lift a full-chain defect with a singleton CE pin of equal value to 0000."""
-    from triangular_mis.gadgets import core, offset, target
-    from triangular_mis.lattice import induced_graph
+    from crossing_lattice.gadgets import core, offset, target
+    from crossing_lattice.lattice import induced_graph
 
     _, decode = api()
     compilation = compile_source(("a", "b", "c"), (("a", "b"), ("a", "c"), ("b", "c")))
@@ -152,8 +152,8 @@ def test_decode_handles_equal_dominated_ce_boundary_in_a_global_optimum():
 
 def test_decode_accepts_a_defective_logical_chain_optimum_after_physical_lift():
     """A K2 logical optimum can occupy both first endpoints without selecting both lines."""
-    from triangular_mis.gadgets import core, offset, target
-    from triangular_mis.lattice import induced_graph
+    from crossing_lattice.gadgets import core, offset, target
+    from crossing_lattice.lattice import induced_graph
 
     _, decode = api()
     compilation = compile_source(("a", "b"), (("a", "b"),))
@@ -217,9 +217,9 @@ def test_decode_rejects_an_edge_and_a_strictly_deficient_selection():
 
 @pytest.mark.parametrize("kind", ["X25", "CE9"])
 def test_rewrite_witnesses_cover_every_optimum_eligible_boundary(kind):
-    from triangular_mis.decode import _logical_witnesses
-    from triangular_mis.gadgets import PINS, core, offset, target
-    from triangular_mis.lattice import induced_graph
+    from crossing_lattice.decode import _logical_witnesses
+    from crossing_lattice.gadgets import PINS, core, offset, target
+    from crossing_lattice.lattice import induced_graph
 
     physical = induced_graph(core(kind))
     values = [

@@ -82,9 +82,10 @@ chains, not from an extension heuristic:
 - `decode(..., with_trace=True)` and CLI `decode --trace` additionally record the
   actual local rewrites and per-chain occupancy decisions. Trace records are
   immutable and carry no independent global-optimality claim.
-- `compile INPUT --out DIR` writes physical graph/layout, SVG and a versioned
-  mapping record. `encode MAPPING SELECTION` and `decode MAPPING SELECTION` allow
-  the whole loop to run through the CLI. Existing commands keep their behavior.
+- `compile INPUT --out DIR` writes `source.json` and `mapped.json`; the latter
+  contains the physical graph, axial coordinates and versioned mapping record.
+  Compilation does not render a figure. `encode MAPPING SELECTION` and
+  `decode MAPPING SELECTION` accept this combined record or a standalone mapping.
 - Mapping records embed the source and deterministic mapping metadata. Loading
   recompiles and compares the record, rejecting tampering or an incompatible
   algorithm/data version.

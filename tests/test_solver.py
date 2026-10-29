@@ -2,8 +2,8 @@ from itertools import combinations, product
 
 import pytest
 
-from triangular_mis.graph import Graph
-from triangular_mis.solver import solve_mis
+from crossing_lattice.graph import Graph
+from crossing_lattice.solver import solve_mis
 
 
 def brute_force(graph, fixed=None):

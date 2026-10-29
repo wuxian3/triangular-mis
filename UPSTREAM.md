@@ -14,11 +14,11 @@ Paths below share the prefix `experiments/scheme_b_dual_species_mvp/`.
 
 | Source path and symbols | Adaptation target | Changes |
 | --- | --- | --- |
-| `mis_selector/m5_ab_mis_layout.py`: `_normalize_nodes`, `_normalize_edges`, `_stable_node_id` | `src/triangular_mis/graph.py` | Independent graph record; strict weights; empty graphs; canonical order; no M5 selector coupling |
-| `planar_boolean/triangular_cross_gadget.py`: `TRIANGULAR_DIRECTIONS`, `triangular_adjacency_edges` | `src/triangular_mis/lattice.py` | Six-neighbor lookup, input validation; no old gadget coordinates or A/B weights |
-| `planar_boolean/triangular_gadget_footprints.py`: `_rotate_axial` | `src/triangular_mis/lattice.py` | Integer turn-count API, standalone transforms |
-| `mis_selector/mis_selector_grid.py`: `_build_component_mwis_solver`, `_choose_mwis_branch_vertex`, `_selection_tie_key` | `src/triangular_mis/solver.py` | Integer cardinality, fixed-boundary validation and infeasibility; size limit; no selector-specific reductions |
-| `common/triangular_layout_svg.py`: `render_triangular_atom_layout_svg` | `src/triangular_mis/render.py` | XML/projection infrastructure; induced edges; neutral atoms; empty layouts; integer-origin normalization; XML text validation |
+| `mis_selector/m5_ab_mis_layout.py`: `_normalize_nodes`, `_normalize_edges`, `_stable_node_id` | `src/crossing_lattice/graph.py` | Independent graph record; strict weights; empty graphs; canonical order; no M5 selector coupling |
+| `planar_boolean/triangular_cross_gadget.py`: `TRIANGULAR_DIRECTIONS`, `triangular_adjacency_edges` | `src/crossing_lattice/lattice.py` | Six-neighbor lookup, input validation; no old gadget coordinates or A/B weights |
+| `planar_boolean/triangular_gadget_footprints.py`: `_rotate_axial` | `src/crossing_lattice/lattice.py` | Integer turn-count API, standalone transforms |
+| `mis_selector/mis_selector_grid.py`: `_build_component_mwis_solver`, `_choose_mwis_branch_vertex`, `_selection_tie_key` | `src/crossing_lattice/solver.py` | Integer cardinality, fixed-boundary validation and infeasibility; size limit; no selector-specific reductions |
+| `common/triangular_layout_svg.py`: `render_triangular_atom_layout_svg` | `src/crossing_lattice/render.py` | XML/projection infrastructure; induced edges; neutral atoms; empty layouts; integer-origin normalization; XML text validation |
 
 The new CLI, tests, documentation and tooling are written for this repository.
 No upstream fixtures are copied: paths and small graphs used by tests are
@@ -37,9 +37,9 @@ When a derived file changes, preserve its source attribution and update its targ
 hash in the manifest after review. This check detects unrecorded drift; it is not
 a substitute for source review or proof of legal ownership.
 
-The user-supplied draft is archived in `docs/references/unweighted_triangular.pdf`
-for private research continuity. Its SHA256 is in the manifest. It is reference
-material, not licensed as project code and not included in package distributions.
+The private reference manuscript is not included in the source tree or package
+distributions. Its SHA256 is retained in `docs/gadget-provenance.json`; neither
+installation nor verification requires the manuscript.
 Following the user's explicit authorization on 2026-09-09, Figure 5 and the
 user's new CROSS image were digitized and independently certified. These derived
 coordinates are labeled as such in `docs/gadget-provenance.json`; no missing

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from triangular_mis import gadgets
+from crossing_lattice import gadgets
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 
@@ -160,7 +160,7 @@ def test_cli_is_deterministic_outside_repository_without_production_solver(tmp_p
         "import sys\n"
         "class BlockSolver:\n"
         "    def find_spec(self, fullname, path=None, target=None):\n"
-        "        if fullname == 'triangular_mis.solver':\n"
+        "        if fullname == 'crossing_lattice.solver':\n"
         "            raise RuntimeError('production solver is forbidden')\n"
         "sys.meta_path.insert(0, BlockSolver())\n",
         encoding="utf-8",

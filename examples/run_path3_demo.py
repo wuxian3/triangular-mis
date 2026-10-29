@@ -16,11 +16,11 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 
 from _exact_oracle import edges_from_coordinates, maximum_independent_set  # noqa: E402
 
-from triangular_mis.compiler import compile_graph  # noqa: E402
-from triangular_mis.decode import decode  # noqa: E402
-from triangular_mis.graph import Graph  # noqa: E402
-from triangular_mis.lattice import layout_to_dict  # noqa: E402
-from triangular_mis.render import render_svg  # noqa: E402
+from crossing_lattice.compiler import compile_graph  # noqa: E402
+from crossing_lattice.decode import decode  # noqa: E402
+from crossing_lattice.graph import Graph  # noqa: E402
+from crossing_lattice.lattice import layout_to_dict  # noqa: E402
+from crossing_lattice.render import render_svg  # noqa: E402
 
 PAGE = """<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8">

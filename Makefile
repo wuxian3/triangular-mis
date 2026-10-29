@@ -25,4 +25,4 @@ build:
 	$(PYTHON) -m build
 
 demo:
-	$(PYTHON) -m triangular_mis demo --out output/demo
+	$(PYTHON) -m crossing_lattice demo --out output/demo

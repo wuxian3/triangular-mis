@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from _exact_oracle import edges_from_coordinates, maximum_independent_set  # noqa: E402
 from _gadget_geometry import PINS, canonical_geometry, geometry_certificate  # noqa: E402, F401
 
-from triangular_mis import gadgets  # noqa: E402
+from crossing_lattice import gadgets  # noqa: E402
 
 TARGET_NODES = (*PINS, "a", "b")
 TARGET_EDGES = (("p1", "a"), ("a", "p3"), ("p2", "b"), ("b", "p4"))

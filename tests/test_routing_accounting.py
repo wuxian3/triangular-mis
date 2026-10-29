@@ -13,11 +13,11 @@ from itertools import combinations, pairwise
 
 import pytest
 
+from crossing_lattice import compiler, gadgets
+from crossing_lattice.compiler import compilation_from_dict, compile_graph
+from crossing_lattice.graph import Graph
+from crossing_lattice.lattice import layout_to_dict
 from tools._exact_oracle import edges_from_coordinates, maximum_independent_set
-from triangular_mis import compiler, gadgets
-from triangular_mis.compiler import compilation_from_dict, compile_graph
-from triangular_mis.graph import Graph
-from triangular_mis.lattice import layout_to_dict
 
 CASES = (
     ("empty", (), ()),
@@ -165,7 +165,7 @@ def test_router_rejects_a_ledger_increased_by_one(profile):
         compilation_from_dict(payload)
 
 
-def test_p3_cli_emits_a_deterministic_coordinates_ledger_svg_package(tmp_path):
+def test_p3_cli_emits_two_deterministic_graph_records(tmp_path):
     source = tmp_path / "source.json"
     source.write_text(json.dumps(path3().to_dict()), encoding="utf-8")
     destinations = [tmp_path / "first", tmp_path / "second"]
@@ -174,7 +174,7 @@ def test_p3_cli_emits_a_deterministic_coordinates_ledger_svg_package(tmp_path):
             [
                 sys.executable,
                 "-m",
-                "triangular_mis",
+                "crossing_lattice",
                 "compile",
                 str(source),
                 "--out",
@@ -186,17 +186,11 @@ def test_p3_cli_emits_a_deterministic_coordinates_ledger_svg_package(tmp_path):
             check=False,
         )
         assert completed.returncode == 0, completed.stderr
-    expected_files = {
-        "graph.json",
-        "logical-graph.json",
-        "layout.json",
-        "mapping.json",
-        "layout.svg",
-    }
+    expected_files = {"source.json", "mapped.json"}
     for destination in destinations:
         assert {path.name for path in destination.iterdir()} == expected_files
     for name in expected_files:
         assert (destinations[0] / name).read_bytes() == (destinations[1] / name).read_bytes()
-    mapping = json.loads((destinations[0] / "mapping.json").read_text())
+    mapping = json.loads((destinations[0] / "mapped.json").read_text())["mapping"]
     assert mapping["physical_atoms"] == 118
     assert mapping["offset"] == 54 == mapping["chain_baseline"] + mapping["gadget_offset"]

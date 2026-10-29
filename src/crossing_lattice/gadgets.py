@@ -40,7 +40,7 @@ def _check_kind(kind: str) -> None:
 
 @cache
 def _data_bytes(profile: str) -> bytes:
-    return files("triangular_mis").joinpath("data", _PROFILE_RECORDS[profile][1]).read_bytes()
+    return files("crossing_lattice").joinpath("data", _PROFILE_RECORDS[profile][1]).read_bytes()
 
 
 @cache

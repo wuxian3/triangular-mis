@@ -20,3 +20,8 @@ tmp/
 .codex/
 .DS_Store
 Thumbs.db
+src/planarization/bin/
+
+/paper/
+/papers/
+/docs/references/*.pdf

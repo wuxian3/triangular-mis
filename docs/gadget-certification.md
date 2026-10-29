@@ -14,11 +14,8 @@ runtime measurements or machine-specific paths. The output directory is generate
 material and remains ignored by Git. Verification failure exits unsuccessfully
 before writing a new certificate.
 
-These are the user-approved, figure-derived X25 and CE9 constructions, with core
-offsets **7 and 1**. They replace the original issue's dependency on author-supplied
-37/9-site machine records and missing supplemental definitions. Neither original
-records nor resolution of the paper's CE raw/reduced labeling discrepancy is
-claimed. The source and adaptations are recorded in
+These are figure-derived X25 and CE9 constructions, with core offsets **7 and 1**.
+The source and adaptations are recorded in
 [gadget-provenance.json](gadget-provenance.json).
 
 ## Tensor definitions and independent computation
@@ -52,7 +49,7 @@ which reconstructs triangular adjacency from the integer quadratic distance
 `dq*dq + dq*dr + dr*dr == 1` and computes constrained MIS witnesses independently
 of the production solver. The tests calibrate all 16 fixed states of a five-cycle
 against explicit subset enumeration. A subprocess test blocks imports of
-`triangular_mis.solver`, runs the command outside the repository directory, and
+`crossing_lattice.solver`, runs the command outside the repository directory, and
 compares two certificate files byte for byte.
 
 ## Geometry scope and exact G1–G4 checks

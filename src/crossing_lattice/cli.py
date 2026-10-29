@@ -26,6 +26,23 @@ def _load(path: Path) -> object:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def _mapped_graph(result):
+    return result.graph.to_dict() | {
+        "atoms": layout_to_dict(result.coordinates)["atoms"],
+        "mapping": result.to_dict(),
+    }
+
+
+def _read_mapping(payload):
+    # Standalone mapping records from existing releases remain readable.
+    if isinstance(payload, dict) and "mapping" in payload:
+        result = compilation_from_dict(payload["mapping"])
+        if payload != _mapped_graph(result):
+            raise ValueError("mapped graph or coordinates disagree with the mapping")
+        return result
+    return compilation_from_dict(payload)
+
+
 def _selection(path: Path) -> list[str]:
     payload = _load(path)
     if (
@@ -55,6 +72,9 @@ def main(argv: list[str] | None = None) -> int:
     compile_cmd.add_argument("input", type=Path)
     compile_cmd.add_argument("--out", type=Path, required=True)
     compile_cmd.add_argument("--profile", choices=PROFILES, default=DEFAULT_PROFILE)
+    compile_cmd.add_argument(
+        "--optimize", action="store_true", help="reduce the compact crossing grid deterministically"
+    )
     for command in ("encode", "decode"):
         transform = commands.add_parser(command, help=f"{command} an independent-set selection")
         transform.add_argument("mapping", type=Path)
@@ -69,7 +89,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "solve":
-            graph = Graph.from_dict(_load(args.input))
+            payload = _load(args.input)
+            graph = (
+                _read_mapping(payload).graph
+                if isinstance(payload, dict) and "mapping" in payload
+                else Graph.from_dict(payload)
+            )
             solution = solve_mis(graph, max_vertices=args.max_vertices)
             text = _json_text(solution.to_dict())
             if args.out:
@@ -81,19 +106,24 @@ def main(argv: list[str] | None = None) -> int:
             _write(args.out, render_svg(coordinates))
             print(f"PASS render atoms={len(coordinates)}")
         elif args.command == "compile":
-            result = compile_graph(Graph.from_dict(_load(args.input)), profile=args.profile)
+            source = Graph.from_dict(_load(args.input))
+            if args.optimize:
+                if args.profile != DEFAULT_PROFILE:
+                    raise ValueError("--optimize requires the compact profile")
+                from .optimization import optimize
+
+                result = optimize(source)
+            else:
+                result = compile_graph(source, profile=args.profile)
             outputs = {
-                "graph.json": _json_text(result.graph.to_dict()),
-                "logical-graph.json": _json_text(result.logical_graph.to_dict()),
-                "layout.json": _json_text(layout_to_dict(result.coordinates)),
-                "mapping.json": _json_text(result.to_dict()),
-                "layout.svg": render_svg(result.coordinates, show_labels=False),
+                "source.json": _json_text(source.to_dict()),
+                "mapped.json": _json_text(_mapped_graph(result)),
             }
             for name, text in outputs.items():
                 _write(args.out / name, text)
             print(f"PASS compiled atoms={len(result.graph.nodes)} offset={result.offset}")
         elif args.command in ("encode", "decode"):
-            result = compilation_from_dict(_load(args.mapping))
+            result = _read_mapping(_load(args.mapping))
             selected = _selection(args.selection)
             if args.command == "encode":
                 physical = encode(result, selected)
