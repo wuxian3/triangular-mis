@@ -1,6 +1,6 @@
 import pytest
 
-from triangular_mis.graph import Graph
+from crossing_lattice.graph import Graph
 
 
 def payload(nodes=None, edges=None, **extra):

@@ -23,6 +23,7 @@ def main() -> None:
         venv = work / "venv"
         subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, env=env)
         interpreter = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        command = venv / ("Scripts/triangular-mis.exe" if os.name == "nt" else "bin/triangular-mis")
         subprocess.run(
             [
                 str(interpreter),
@@ -39,7 +40,7 @@ def main() -> None:
             env=env,
         )
         result = subprocess.run(
-            [str(interpreter), "-I", "-m", "triangular_mis", "demo", "--out", "demo"],
+            [str(command), "demo", "--out", "demo"],
             check=True,
             cwd=work,
             env=env,
@@ -52,17 +53,24 @@ def main() -> None:
         ElementTree.parse(work / "demo/layout.svg")
         # Exercise packaged cells and installed mapping commands outside the
         # checkout, without globally solving a graph larger than the default cap.
-        source = {"problem_kind": "mis", "graph": {"nodes": ["a", "b"], "edges": [["a", "b"]]}}
+        source = {
+            "problem_kind": "mis",
+            "graph": {"nodes": ["a", "b", "c"], "edges": [["a", "b"], ["b", "c"]]},
+        }
         (work / "source.json").write_text(json.dumps(source), encoding="utf-8")
-        (work / "chosen.json").write_text(json.dumps({"selected": ["a"]}), encoding="utf-8")
-        for profile, optimum in [("compact", 15), ("baseline", 67)]:
+        (work / "chosen.json").write_text(json.dumps({"selected": ["a", "c"]}), encoding="utf-8")
+        for profile, options, optimum, rewrites in [
+            ("compact", [], 56, 3),
+            ("baseline", ["--profile", "baseline"], 242, 3),
+            ("compact", ["--optimize"], 5, 0),
+        ]:
             for arguments in [
-                ["compile", "source.json", "--profile", profile, "--out", "compiled"],
-                ["encode", "compiled/mapping.json", "chosen.json", "--out", "physical.json"],
-                ["decode", "compiled/mapping.json", "physical.json", "--out", "recovered.json"],
+                ["compile", "source.json", *options, "--out", "compiled"],
+                ["encode", "compiled/mapped.json", "chosen.json", "--out", "physical.json"],
+                ["decode", "compiled/mapped.json", "physical.json", "--out", "recovered.json"],
             ]:
                 subprocess.run(
-                    [str(interpreter), "-I", "-m", "triangular_mis", *arguments],
+                    [str(interpreter), "-I", "-m", "crossing_lattice", *arguments],
                     check=True,
                     cwd=work,
                     env=env,
@@ -72,10 +80,10 @@ def main() -> None:
             physical = json.loads((work / "physical.json").read_text())
             recovered = json.loads((work / "recovered.json").read_text())
             if physical["size"] != optimum or recovered != {
-                "selected": ["a"],
-                "size": 1,
+                "selected": ["a", "c"],
+                "size": 2,
                 "physical_size": optimum,
-                "offset": optimum - 1,
+                "offset": optimum - 2,
             }:
                 raise SystemExit(f"FAIL installed {profile} compiler/decoder round trip")
             subprocess.run(
@@ -83,9 +91,9 @@ def main() -> None:
                     str(interpreter),
                     "-I",
                     "-m",
-                    "triangular_mis",
+                    "crossing_lattice",
                     "decode",
-                    "compiled/mapping.json",
+                    "compiled/mapped.json",
                     "physical.json",
                     "--trace",
                     "--out",
@@ -102,13 +110,18 @@ def main() -> None:
             if (
                 traced != recovered
                 or trace["profile"] != profile
-                or len(trace["rewrites"]) != 1
-                or trace["logical_size"] != optimum - 1
-                or [c["source"] for c in trace["chains"] if c["decoded_selected"]] != ["a"]
+                or len(trace["rewrites"]) != rewrites
+                or trace["logical_size"] != optimum - (9 if rewrites else 0)
+                or [c["source"] for c in trace["chains"] if c["decoded_selected"]] != ["a", "c"]
             ):
                 raise SystemExit(f"FAIL installed {profile} extraction trace")
         location = subprocess.check_output(
-            [str(interpreter), "-I", "-c", "import triangular_mis; print(triangular_mis.__file__)"],
+            [
+                str(interpreter),
+                "-I",
+                "-c",
+                "import crossing_lattice; print(crossing_lattice.__file__)",
+            ],
             cwd=work,
             env=env,
             text=True,
@@ -117,8 +130,8 @@ def main() -> None:
             raise SystemExit("FAIL package imported from outside isolated environment")
         print(result.stdout.strip())
         print("PASS wheel installation outside source tree; no runtime dependencies")
-        print("PASS installed compile/encode/decode and packaged cell data")
-        print("PASS installed optional extraction traces for both profiles")
+        print("PASS installed compact, baseline and optimized compile/encode/decode")
+        print("PASS installed optional extraction traces and console command")
 
 
 if __name__ == "__main__":

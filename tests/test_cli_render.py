@@ -5,7 +5,7 @@ from xml.etree import ElementTree
 
 import pytest
 
-from triangular_mis.render import render_svg
+from crossing_lattice.render import render_svg
 
 
 def test_svg_uses_induced_edges_and_escapes_labels():
@@ -25,7 +25,7 @@ def test_svg_uses_induced_edges_and_escapes_labels():
 
 def run_cli(*args):
     return subprocess.run(
-        [sys.executable, "-m", "triangular_mis", *map(str, args)],
+        [sys.executable, "-m", "crossing_lattice", *map(str, args)],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -109,20 +109,12 @@ def test_cli_compile_encode_decode_round_trip_and_mapping_guard(
     compiled = run_cli("compile", source, "--out", out, *profile_args)
     assert compiled.returncode == 0, compiled.stderr
     assert f"atoms={atoms}" in compiled.stdout and f"offset={offset}" in compiled.stdout
-    for filename in [
-        "graph.json",
-        "layout.json",
-        "logical-graph.json",
-        "mapping.json",
-        "layout.svg",
-    ]:
-        assert (out / filename).is_file()
-    ElementTree.parse(out / "layout.svg")
+    assert {p.name for p in out.iterdir()} == {"source.json", "mapped.json"}
     solved = run_cli("solve", source, "--out", tmp_path / "source-solution.json")
     assert solved.returncode == 0, solved.stderr
     encoded = run_cli(
         "encode",
-        out / "mapping.json",
+        out / "mapped.json",
         tmp_path / "source-solution.json",
         "--out",
         tmp_path / "physical.json",
@@ -130,15 +122,15 @@ def test_cli_compile_encode_decode_round_trip_and_mapping_guard(
     assert encoded.returncode == 0, encoded.stderr
     physical = json.loads((tmp_path / "physical.json").read_text())
     assert physical["size"] == alpha and "optimal" not in physical
-    decoded = run_cli("decode", out / "mapping.json", tmp_path / "physical.json")
+    decoded = run_cli("decode", out / "mapped.json", tmp_path / "physical.json")
     assert decoded.returncode == 0, decoded.stderr
     result = json.loads(decoded.stdout)
     assert result["selected"] == ["a", "c"] and result["size"] == 2
     assert "optimal" not in result
-    bad = json.loads((out / "mapping.json").read_text())
-    bad["offset"] += 1
-    (out / "mapping.json").write_text(json.dumps(bad))
-    rejected = run_cli("decode", out / "mapping.json", tmp_path / "physical.json")
+    bad = json.loads((out / "mapped.json").read_text())
+    bad["mapping"]["offset"] += 1
+    (out / "mapped.json").write_text(json.dumps(bad))
+    rejected = run_cli("decode", out / "mapped.json", tmp_path / "physical.json")
     assert rejected.returncode == 2 and "mapping" in rejected.stderr
     assert "Traceback" not in rejected.stderr
 
@@ -149,7 +141,7 @@ def test_cli_rejects_malformed_selection(tmp_path):
     invalid = tmp_path / "invalid.json"
     for payload in [{}, {"selected": "a"}, {"selected": [None]}, {"selected": [["a"]]}]:
         invalid.write_text(json.dumps(payload))
-        result = run_cli("encode", out / "mapping.json", invalid)
+        result = run_cli("encode", out / "mapped.json", invalid)
         assert result.returncode == 2 and "Traceback" not in result.stderr
 
 
@@ -160,11 +152,11 @@ def test_cli_decode_optional_trace_contains_actual_chain_counts(tmp_path):
     source = tmp_path / "chosen.json"
     source.write_text(json.dumps({"selected": ["a", "c"]}))
     physical = tmp_path / "physical.json"
-    encoded = run_cli("encode", out / "mapping.json", source, "--out", physical)
+    encoded = run_cli("encode", out / "mapped.json", source, "--out", physical)
     assert encoded.returncode == 0, encoded.stderr
-    plain = run_cli("decode", out / "mapping.json", physical)
+    plain = run_cli("decode", out / "mapped.json", physical)
     assert plain.returncode == 0, plain.stderr
-    traced = run_cli("decode", out / "mapping.json", physical, "--trace")
+    traced = run_cli("decode", out / "mapped.json", physical, "--trace")
     assert traced.returncode == 0, traced.stderr
     decoded = json.loads(traced.stdout)
     trace = decoded.pop("trace")

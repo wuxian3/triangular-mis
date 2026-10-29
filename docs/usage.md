@@ -1,7 +1,8 @@
 # Using Triangular MIS
 
-Run commands from the repository after `python -m pip install -e ".[dev]"`.
-The installed `triangular-mis` command is equivalent to `python -m triangular_mis`.
+Install with `python -m pip install .` from a source checkout.
+The installed `triangular-mis` command is equivalent to `python -m crossing_lattice`.
+Both work from any directory. Commands using `examples/` assume a source checkout.
 
 ## One-command visual demonstration
 
@@ -25,7 +26,7 @@ This example is deliberately bounded to Path-3, not a general large-graph solver
 ## Input graphs and exact solving
 
 ```bash
-python -m triangular_mis solve examples/path3.json
+python -m crossing_lattice solve examples/path3.json
 ```
 
 The JSON result has `size: 2`, `selected: ["a", "c"]`, and `optimal: true`.
@@ -43,7 +44,7 @@ All omitted weights are one. Optional `weights` mappings at the root or inside
 validated. Boolean, fractional, nonfinite, string and non-unit values are rejected.
 
 ```bash
-python -m triangular_mis solve examples/invalid-weight.json
+python -m crossing_lattice solve examples/invalid-weight.json
 ```
 
 This exits 2 with `FAIL: only unit weights (numeric 1) are supported`.
@@ -54,8 +55,8 @@ Search is exponential, and the limit is not a time guarantee.
 ## Lattice layouts
 
 ```bash
-python -m triangular_mis render examples/path3-lattice.json --out output/path.svg
-python -m triangular_mis demo --out output/demo
+python -m crossing_lattice render examples/path3-lattice.json --out output/path.svg
+python -m crossing_lattice demo --out output/demo
 ```
 
 Layouts contain an `atoms` array of `{id, q, r, weight?}` records and optional
@@ -71,8 +72,8 @@ Output commands overwrite their explicitly named result files when repeated.
 ## Python API
 
 ```python
-from triangular_mis.lattice import induced_graph, rotate, translate
-from triangular_mis.solver import solve_mis
+from crossing_lattice.lattice import induced_graph, rotate, translate
+from crossing_lattice.solver import solve_mis
 
 sites = {"a": (0, 0), "b": (1, 0), "c": (2, 0)}
 graph = induced_graph(sites)
@@ -89,13 +90,18 @@ IDs raise `ValueError`. Boundary occupancies must be integer 0/1, not booleans.
 ## Crossing-grid compilation
 
 ```bash
-python -m triangular_mis compile examples/triangle.json --out output/triangle
+python -m crossing_lattice compile examples/triangle.json --out output/triangle
 ```
 
-Outputs: `graph.json` (the physical induced graph), `layout.json`, `layout.svg`,
-`logical-graph.json` (the intermediate odd paths and source conflicts), and
-`mapping.json` (source, placements, chains, geometry hashes and split offset).
-Atom IDs in the compiled SVG are available on hover.
+Outputs: `source.json` (the source graph) and `mapped.json` (the physical induced
+graph, axial atom coordinates, and the nested `mapping` decoding record).
+Compilation does not draw a figure.
+
+Add `--optimize` to reduce a compact layout, or call
+`crossing_lattice.optimization.optimize(source)` in Python. Optimized records use
+`crossing-grid-optimized` and support the same solve, encode, and decode commands.
+Optimization is unavailable with `--profile baseline`. Existing standalone mapping
+records remain accepted by encode and decode.
 
 Default cells expose ports at `(0,6),(-6,0),(0,-6),(6,0)`, relative to centers
 `(14*j,-14*i)` for `i<j`. Every source pair appears once in canonical source order.
@@ -108,9 +114,9 @@ compact geometry has `43*X+33*E+11*n-24` atoms and offset
 chains. Empty/singleton graphs produce zero/one atom with zero offset.
 
 ```python
-from triangular_mis.compiler import compile_graph, compilation_from_dict
-from triangular_mis.decode import encode, decode
-from triangular_mis.graph import Graph
+from crossing_lattice.compiler import compile_graph, compilation_from_dict
+from crossing_lattice.decode import encode, decode
+from crossing_lattice.graph import Graph
 
 source = Graph(("a", "b", "c"), (("a", "b"), ("a", "c"), ("b", "c")))
 compiled = compile_graph(source)
@@ -133,9 +139,9 @@ The CLI selection format is an object with `selected`, an array of string IDs.
 Additional solver metadata is ignored, including any claimed `optimal` flag.
 
 ```bash
-python -m triangular_mis solve examples/triangle.json --out output/source-solution.json
-python -m triangular_mis encode output/triangle/mapping.json output/source-solution.json --out output/physical-selection.json
-python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json --out output/recovered.json
+python -m crossing_lattice solve examples/triangle.json --out output/source-solution.json
+python -m crossing_lattice encode output/triangle/mapped.json output/source-solution.json --out output/physical-selection.json
+python -m crossing_lattice decode output/triangle/mapped.json output/physical-selection.json --out output/recovered.json
 ```
 
 The `encode` step uses a known source selection. For a selection returned by an
@@ -146,7 +152,7 @@ cardinality is guaranteed conditional on maximum cardinality of the physical inp
 ### Optional extraction trace
 
 ```bash
-python -m triangular_mis decode output/triangle/mapping.json output/physical-selection.json --trace --out output/recovered-with-trace.json
+python -m crossing_lattice decode output/triangle/mapped.json output/physical-selection.json --trace --out output/recovered-with-trace.json
 ```
 
 The Python equivalent is `decode(compiled, physical, with_trace=True)`. Its

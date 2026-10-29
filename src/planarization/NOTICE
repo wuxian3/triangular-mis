@@ -1,0 +1,12 @@
+Planarization MIS placement
+Copyright 2026 Triangular MIS contributors.
+
+The Python implementation is licensed under Apache-2.0; see the root LICENSE.
+Its verify/ code is adapted from tools/ in triangular-mis.
+
+src/planarization/native/PlanRepLight.cpp is copied from OGDF 2025.10,
+https://github.com/ogdf/ogdf, and retains its original copyright header.
+It is licensed under GPL version 2 or 3; the original license and both
+license texts are included beside it. The native helpers link OGDF.
+The package license expression includes this separately licensed source;
+the Python crossing-lattice implementation remains Apache-2.0.

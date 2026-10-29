@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "data_file": "src/triangular_mis/data/cells.json",
+  "data_file": "src/crossing_lattice/data/cells.json",
   "data_sha256": "c644dc490b62c466ff9053a3aeb1bf1c617cc0fe933f2d2aaa369b65d5499a22",
   "authority": "User-authorized figure digitization and independent computation; not original author machine records.",
   "paper": {
-    "local_reference": "docs/references/unweighted_triangular.pdf",
     "figure": "5(b), page 9, CE9",
-    "sha256": "b78a9ae5683edd68f2a7e2d2a5b40d7aad46d54a1d26ae18c425edfb12fb89c5"
+    "sha256": "b78a9ae5683edd68f2a7e2d2a5b40d7aad46d54a1d26ae18c425edfb12fb89c5",
+    "description": "Private reference manuscript; source media is not required or distributed."
   },
   "image": {
     "description": "User-supplied 23-atom CROSS image, 2026-09-09",
@@ -78,14 +78,14 @@
   "profiles": {
     "baseline": {
       "algorithm": "crossing-grid-v1",
-      "data_file": "src/triangular_mis/data/cells.json",
+      "data_file": "src/crossing_lattice/data/cells.json",
       "data_sha256": "c644dc490b62c466ff9053a3aeb1bf1c617cc0fe933f2d2aaa369b65d5499a22",
       "L": 32,
       "pitch": 66
     },
     "compact": {
       "algorithm": "crossing-grid-v2",
-      "data_file": "src/triangular_mis/data/cells-compact.json",
+      "data_file": "src/crossing_lattice/data/cells-compact.json",
       "data_sha256": "34a835517b1006cbfbe8a456937c8b37906475465fddaaf1a276867ffb7dea86",
       "L": 6,
       "pitch": 14,

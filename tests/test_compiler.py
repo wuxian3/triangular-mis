@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from triangular_mis.compiler import compilation_from_dict, compile_graph
-from triangular_mis.graph import Graph
+from crossing_lattice.compiler import compilation_from_dict, compile_graph
+from crossing_lattice.graph import Graph
 
 
 @pytest.mark.parametrize("profile", ["compact", "baseline"])
@@ -100,7 +100,7 @@ def test_default_compacts_path3_without_changing_its_gadget_network():
 
 
 def test_saved_v1_mapping_and_physical_selection_remain_usable():
-    from triangular_mis.decode import decode, encode
+    from crossing_lattice.decode import decode, encode
 
     data = Path(__file__).parent / "data"
     payload = json.loads((data / "path3-baseline-mapping.json").read_text())

@@ -8,8 +8,8 @@ from itertools import product
 
 import pytest
 
-from triangular_mis.lattice import induced_graph
-from triangular_mis.solver import solve_mis
+from crossing_lattice.lattice import induced_graph
+from crossing_lattice.solver import solve_mis
 
 PINS = ("p1", "p2", "p3", "p4")
 PROFILES = ("compact", "baseline")
@@ -17,10 +17,10 @@ BASELINE_SHA256 = "c644dc490b62c466ff9053a3aeb1bf1c617cc0fe933f2d2aaa369b65d5499
 
 
 def catalog():
-    assert importlib.util.find_spec("triangular_mis.gadgets") is not None, (
+    assert importlib.util.find_spec("crossing_lattice.gadgets") is not None, (
         "the certified gadget catalog has not been implemented"
     )
-    return importlib.import_module("triangular_mis.gadgets")
+    return importlib.import_module("crossing_lattice.gadgets")
 
 
 def test_catalog_constants_and_profile_defaults():
@@ -43,7 +43,7 @@ def test_catalog_constants_and_profile_defaults():
 def test_packaged_data_hash_and_unchanged_legacy_bytes(profile):
     gadgets = catalog()
     filename = "cells.json" if profile == "baseline" else "cells-compact.json"
-    payload = files("triangular_mis").joinpath("data", filename).read_bytes()
+    payload = files("crossing_lattice").joinpath("data", filename).read_bytes()
     assert gadgets.data_hash(profile=profile) == hashlib.sha256(payload).hexdigest()
     if profile == "baseline":
         assert gadgets.data_hash(profile=profile) == BASELINE_SHA256
