@@ -5,13 +5,92 @@ compact neighborhood grid and empty-layout support. No external asset dependenci
 """
 
 from collections.abc import Iterable, Mapping
-from math import isfinite, sqrt
+from math import cos, isfinite, pi, sin, sqrt
 from xml.etree import ElementTree as ET
 
+from .graph import Graph
 from .lattice import RING, Coord, induced_graph, validate_coordinates
 
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
+
+
+def render_graph_svg(
+    graph: Graph,
+    *,
+    selected: Iterable[str] = (),
+    title: str = "Source graph",
+    show_labels: bool = True,
+) -> str:
+    """Draw an abstract graph on a circle, with its actual edges and selected IDs."""
+    for value in (title, *graph.nodes):
+        _validate_xml_text(value)
+    selected = tuple(selected)
+    if not graph.is_independent(selected):
+        raise ValueError("selected vertices must form an independent set of this graph")
+    chosen = set(selected)
+    points = {
+        v: (
+            200 + 140 * cos(2 * pi * i / len(graph.nodes)),
+            200 - 140 * sin(2 * pi * i / len(graph.nodes)),
+        )
+        for i, v in enumerate(graph.nodes)
+    }
+
+    def tag(name):
+        return f"{{{SVG_NS}}}{name}"
+
+    root = ET.Element(
+        tag("svg"), {"viewBox": "0 0 400 430", "role": "img", "aria-labelledby": "title"}
+    )
+    ET.SubElement(root, tag("title"), {"id": "title"}).text = title
+    ET.SubElement(root, tag("rect"), {"width": "100%", "height": "100%", "fill": "#fafaf8"})
+    for a, b in graph.edges:
+        (x1, y1), (x2, y2) = points[a], points[b]
+        ET.SubElement(
+            root,
+            tag("line"),
+            {
+                "class": "edge",
+                "x1": str(x1),
+                "y1": str(y1),
+                "x2": str(x2),
+                "y2": str(y2),
+                "stroke": "#6b7c87",
+                "stroke-width": "1.5",
+            },
+        )
+    for v, (x, y) in points.items():
+        node = ET.SubElement(
+            root,
+            tag("circle"),
+            {
+                "class": "atom selected" if v in chosen else "atom",
+                "cx": str(x),
+                "cy": str(y),
+                "r": "8",
+                "stroke": "#18354a",
+                "fill": "#168d76" if v in chosen else "#ffffff",
+            },
+        )
+        ET.SubElement(node, tag("title")).text = v
+        if show_labels:
+            ET.SubElement(
+                root,
+                tag("text"),
+                {
+                    "x": str(x + 10),
+                    "y": str(y - 10),
+                    "font-family": "sans-serif",
+                    "font-size": "13",
+                },
+            ).text = v
+    ET.SubElement(
+        root, tag("text"), {"x": "20", "y": "410", "font-family": "sans-serif", "font-size": "12"}
+    ).text = (
+        f"{len(graph.nodes)} vertices | {len(graph.edges)} edges | {len(chosen)} selected (green)"
+    )
+    return ET.tostring(root, encoding="unicode") + "\n"
 
 
 def _validate_xml_text(text: str) -> None:

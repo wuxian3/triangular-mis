@@ -73,7 +73,7 @@
     {
       "path": "src/crossing_lattice/render.py",
       "text": true,
-      "sha256": "d47daacde972666fe2d50c155edc9ced7bbbad260c27d5014a98f79bb2a44fa1"
+      "sha256": "70f8d5f693ff8fe7ada21cdeb512c0328747fb0dc1a9ce2832688445aa25c23d"
     },
     {
       "path": "src/crossing_lattice/solver.py",

@@ -9,7 +9,7 @@ from .decode import decode, encode
 from .gadgets import DEFAULT_PROFILE, PROFILES
 from .graph import Graph
 from .lattice import induced_graph, layout_to_dict, parse_layout
-from .render import render_svg
+from .render import render_graph_svg, render_svg
 from .solver import solve_mis
 
 
@@ -57,13 +57,17 @@ def _selection(path: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Unit-weight triangular MIS infrastructure")
     commands = parser.add_subparsers(dest="command", required=True)
-    solve = commands.add_parser("solve", help="exact MIS of a validated source graph")
+    solve = commands.add_parser("solve", help="exact MIS of a source or compiled graph")
     solve.add_argument("input", type=Path)
     solve.add_argument("--out", type=Path)
-    solve.add_argument("--max-vertices", type=int, default=80)
-    render = commands.add_parser("render", help="render a native integer lattice layout")
+    solve.add_argument("--solver", choices=("reference", "highs"), default="reference")
+    solve.add_argument("--max-vertices", type=int, help="reference solver cap (default: 80)")
+    solve.add_argument("--time-limit", type=float, help="HiGHS time limit in seconds (default: 30)")
+    render = commands.add_parser("render", help="render a source graph or physical layout")
     render.add_argument("input", type=Path)
     render.add_argument("--out", type=Path, required=True)
+    render.add_argument("--selection", type=Path, help="highlight IDs from a selection JSON file")
+    render.add_argument("--hide-labels", action="store_true", help="hide dense vertex labels")
     demo = commands.add_parser("demo", help="solve and draw a native three-site path")
     demo.add_argument("--out", type=Path, required=True)
     compile_cmd = commands.add_parser(
@@ -95,16 +99,43 @@ def main(argv: list[str] | None = None) -> int:
                 if isinstance(payload, dict) and "mapping" in payload
                 else Graph.from_dict(payload)
             )
-            solution = solve_mis(graph, max_vertices=args.max_vertices)
+            if args.solver == "highs":
+                if args.max_vertices is not None:
+                    raise ValueError("--max-vertices applies to the reference solver")
+                from .highs import solve_mis_highs
+
+                solution = solve_mis_highs(
+                    graph, time_limit=30 if args.time_limit is None else args.time_limit
+                )
+            else:
+                if args.time_limit is not None:
+                    raise ValueError("--time-limit requires --solver highs")
+                solution = solve_mis(
+                    graph, max_vertices=80 if args.max_vertices is None else args.max_vertices
+                )
             text = _json_text(solution.to_dict())
             if args.out:
                 _write(args.out, text)
             else:
                 print(text, end="")
         elif args.command == "render":
-            coordinates = parse_layout(_load(args.input))
-            _write(args.out, render_svg(coordinates))
-            print(f"PASS render atoms={len(coordinates)}")
+            payload = _load(args.input)
+            selected = _selection(args.selection) if args.selection else ()
+            options = {"selected": selected, "show_labels": not args.hide_labels}
+            if isinstance(payload, dict) and "mapping" in payload:
+                coordinates = _read_mapping(payload).coordinates
+                svg, count = render_svg(coordinates, **options), len(coordinates)
+                kind = "atoms"
+            elif isinstance(payload, dict) and "atoms" in payload:
+                coordinates = parse_layout(payload)
+                svg, count = render_svg(coordinates, **options), len(coordinates)
+                kind = "atoms"
+            else:
+                graph = Graph.from_dict(payload)
+                svg, count = render_graph_svg(graph, **options), len(graph.nodes)
+                kind = "vertices"
+            _write(args.out, svg)
+            print(f"PASS render {kind}={count}")
         elif args.command == "compile":
             source = Graph.from_dict(_load(args.input))
             if args.optimize:

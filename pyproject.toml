@@ -13,6 +13,7 @@ license-files = ["LICENSE", "NOTICE", "src/planarization/NOTICE", "src/planariza
 dependencies = []
 
 [project.optional-dependencies]
+solve = ["scipy>=1.11"]
 planarization = ["networkx>=3.6", "numpy>=2.5", "scipy>=1.17", "ogdf-wheel==2025.10"]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1", "build>=1.2,<2"]
 

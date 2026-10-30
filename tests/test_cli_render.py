@@ -65,6 +65,72 @@ def test_cli_demo_known_answer_and_json_solver(tmp_path):
     ElementTree.parse(svg)
 
 
+def test_cli_render_source_and_compilation_with_selection(tmp_path):
+    out = tmp_path / "compiled"
+    assert run_cli("compile", "examples/triangle.json", "--out", out).returncode == 0
+    chosen = tmp_path / "chosen.json"
+    chosen.write_text(json.dumps({"selected": ["a"]}))
+    physical = tmp_path / "physical.json"
+    assert run_cli("encode", out / "mapped.json", chosen, "--out", physical).returncode == 0
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    for source, selection, count in [
+        ("examples/triangle.json", chosen, 1),
+        (out / "mapped.json", physical, 52),
+    ]:
+        svg = tmp_path / "image.svg"
+        rendered = run_cli(
+            "render", source, "--selection", selection, "--hide-labels", "--out", svg
+        )
+        assert rendered.returncode == 0, rendered.stderr
+        root = ElementTree.parse(svg)
+        assert len(root.findall(".//s:circle[@class='atom selected']", ns)) == count
+    chosen.write_text(json.dumps({"selected": ["a", "b"]}))
+    assert (
+        run_cli(
+            "render",
+            "examples/triangle.json",
+            "--selection",
+            chosen,
+            "--out",
+            tmp_path / "invalid.svg",
+        ).returncode
+        == 2
+    )
+    assert not (tmp_path / "invalid.svg").exists()
+
+
+def test_cli_highs_solve_then_decode(tmp_path):
+    pytest.importorskip("scipy")
+    out = tmp_path / "compiled"
+    assert run_cli("compile", "examples/triangle.json", "--out", out).returncode == 0
+    solved = run_cli(
+        "solve",
+        out / "mapped.json",
+        "--solver",
+        "highs",
+        "--time-limit",
+        "10",
+        "--out",
+        tmp_path / "physical.json",
+    )
+    assert solved.returncode == 0, solved.stderr
+    answer = json.loads((tmp_path / "physical.json").read_text())
+    assert answer["size"] == answer["solver_result"]["upper_bound"] == 52
+    assert answer["optimal"] is True
+    decoded = run_cli("decode", out / "mapped.json", tmp_path / "physical.json")
+    assert decoded.returncode == 0, decoded.stderr
+    assert json.loads(decoded.stdout)["size"] == 1
+    invalid = tmp_path / "invalid.json"
+    for options in [
+        ("--time-limit", "0", "--solver", "highs"),
+        ("--time-limit", "1"),
+        ("--solver", "highs", "--max-vertices", "80"),
+    ]:
+        bad = run_cli("solve", "examples/triangle.json", *options, "--out", invalid)
+        assert bad.returncode == 2, bad.stderr
+        assert not invalid.exists()
+
+
 def test_cli_bad_weight_malformed_json_and_missing_file(tmp_path):
     path = tmp_path / "bad.json"
     path.write_text(

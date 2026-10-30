@@ -53,7 +53,9 @@ unweighted reverse-rewrite/copy-line counting. No Julia implementation code is
 copied, and no Julia or upstream checkout is required. `compiler.py`, `gadgets.py`
 and `decode.py` are independently implemented for the certified triangular cells.
 The adapted SVG renderer now optionally hides dense labels while retaining atom
-IDs as hover titles; the default rendering behavior is preserved.
+IDs as hover titles; the default rendering behavior is preserved. A new abstract-graph circle view
+uses declared graph edges; the CLI can render source graphs and validated mappings
+with a supplied selection.
 
 Compact L=6/pitch=14 cells retain the exact core coordinates and IDs from the
 baseline; their shorter induced arms and turn are independent constructions.
