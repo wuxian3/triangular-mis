@@ -57,6 +57,31 @@ The source graph example has an MIS of size 2: `a,c`. Exact solving is intended 
 small validation cases and defaults to an 80-vertex cap. Empty graphs and fixed
 boundary occupancies are supported by the Python API.
 
+## Reproduce the paper's mapping example
+
+This example regenerates both layouts in Figure 1 from its 10-vertex input graph.
+It checks every atom coordinate against the paper and independently solves each
+physical MIS with SciPy/HiGHS. Blue dots show a maximum independent set.
+
+![Figure 1 input graph and regenerated triangular-lattice layouts](docs/figures/paper-figure1.png)
+
+For the crossing-lattice result, after the base setup:
+
+```bash
+python -m pip install scipy matplotlib
+python examples/reproduce_figure1.py
+```
+
+After the [planarization setup](docs/planarization.md#setup), add
+`--planarization` to regenerate both layouts. The outputs are **510 atoms,
+MIS 245 = 4 + 241**, and **343 atoms, MIS 167 = 4 + 163**, respectively.
+Open `output/paper-figure1/input-output.png`; JSON coordinates, solver witnesses,
+and the crossing-lattice decoding trace are saved beside it. The source MIS is
+checked by exhaustive enumeration. Each physical solve has a 30-second limit
+and the script fails if optimality or the recorded coordinates are not verified.
+This reproduces graph compilation and classical verification. The annealing
+results require separate simulation code and data.
+
 ## Visual Path-3 demo
 
 Run the complete compile → physical MIS solve → decode example and open its
