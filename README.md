@@ -124,7 +124,8 @@ It confirms source MIS size 4, equal to the decoded result. All 510 compiled ato
 coordinates also match the recorded Figure 1 layout. These are expectations for
 this example; the tool accepts other input graphs without paper-specific checks.
 The example covers compilation and classical optimization. Annealing results
-require separate simulation code and data.
+can be replotted from the [archived exports and figure sources](reproduction/README.md).
+Recomputing the original simulations requires their separate program and settings.
 
 ## Placement implementations
 

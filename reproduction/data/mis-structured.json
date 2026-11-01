@@ -1,0 +1,219 @@
+{
+  "pred": "0.6.0",
+  "targets": {
+    "kings": "MIS/KingsSubgraph/One"
+  },
+  "ours_source": "original-runs/structured.json",
+  "rows": [
+    {
+      "family": "bipartite",
+      "n": 6,
+      "m": 9,
+      "kings": 50,
+      "stopped": [],
+      "lattice": 107,
+      "planarization": 93,
+      "ratio": 1.86
+    },
+    {
+      "family": "bipartite",
+      "n": 8,
+      "m": 16,
+      "kings": 95,
+      "stopped": [],
+      "lattice": 220,
+      "planarization": 275,
+      "ratio": 2.3157894736842106
+    },
+    {
+      "family": "bipartite",
+      "n": 12,
+      "m": 36,
+      "kings": 227,
+      "stopped": [],
+      "lattice": 560,
+      "planarization": 1770,
+      "ratio": 2.4669603524229076
+    },
+    {
+      "family": "bipartite",
+      "n": 16,
+      "m": 64,
+      "kings": 415,
+      "stopped": [],
+      "lattice": 1052,
+      "planarization": 3811,
+      "ratio": 2.5349397590361447
+    },
+    {
+      "family": "bipartite",
+      "n": 24,
+      "m": 144,
+      "kings": 959,
+      "stopped": [],
+      "lattice": 2492,
+      "planarization": 17367,
+      "ratio": 2.5985401459854014
+    },
+    {
+      "family": "bipartite",
+      "n": 32,
+      "m": 256,
+      "kings": 1727,
+      "stopped": [],
+      "lattice": 4540,
+      "planarization": 37770,
+      "ratio": 2.6288361320208455
+    },
+    {
+      "family": "hypercube",
+      "n": 16,
+      "m": 32,
+      "kings": 563,
+      "stopped": [],
+      "lattice": 1020,
+      "planarization": 938,
+      "ratio": 1.6660746003552398
+    },
+    {
+      "family": "hypercube",
+      "n": 32,
+      "m": 80,
+      "kings": 2129,
+      "stopped": [],
+      "lattice": 5605,
+      "planarization": 5420,
+      "ratio": 2.5457961484264913
+    },
+    {
+      "family": "hypercube",
+      "n": 64,
+      "m": 192,
+      "kings": 7842,
+      "stopped": [],
+      "lattice": 27130,
+      "planarization": 27077,
+      "ratio": 3.4528181586330016
+    },
+    {
+      "family": "hypercube",
+      "n": 128,
+      "m": 448,
+      "kings": 28823,
+      "stopped": [],
+      "lattice": 110113,
+      "planarization": 128861,
+      "ratio": 3.8203171078652467
+    },
+    {
+      "family": "named",
+      "n": 10,
+      "m": 15,
+      "kings": 219,
+      "stopped": [],
+      "lattice": 397,
+      "planarization": 208,
+      "ratio": 0.9497716894977168
+    },
+    {
+      "family": "named",
+      "n": 14,
+      "m": 21,
+      "kings": 344,
+      "stopped": [],
+      "lattice": 616,
+      "planarization": 409,
+      "ratio": 1.188953488372093
+    },
+    {
+      "family": "named",
+      "n": 16,
+      "m": 24,
+      "kings": 398,
+      "stopped": [],
+      "lattice": 617,
+      "planarization": 501,
+      "ratio": 1.2587939698492463
+    },
+    {
+      "family": "named",
+      "n": 18,
+      "m": 27,
+      "kings": 521,
+      "stopped": [],
+      "lattice": 871,
+      "planarization": 546,
+      "ratio": 1.0479846449136276
+    },
+    {
+      "family": "named",
+      "n": 20,
+      "m": 30,
+      "kings": 602,
+      "stopped": [],
+      "lattice": 1000,
+      "planarization": 648,
+      "ratio": 1.0764119601328903
+    },
+    {
+      "family": "named",
+      "n": 24,
+      "m": 36,
+      "kings": 936,
+      "stopped": [],
+      "lattice": 1674,
+      "planarization": 1035,
+      "ratio": 1.1057692307692308
+    },
+    {
+      "family": "named",
+      "n": 30,
+      "m": 45,
+      "kings": 1212,
+      "stopped": [],
+      "lattice": 2927,
+      "planarization": 1894,
+      "ratio": 1.5627062706270627
+    },
+    {
+      "family": "torus",
+      "n": 25,
+      "m": 50,
+      "kings": 1225,
+      "stopped": [],
+      "lattice": 2429,
+      "planarization": 1610,
+      "ratio": 1.3142857142857143
+    },
+    {
+      "family": "torus",
+      "n": 36,
+      "m": 72,
+      "kings": 2156,
+      "stopped": [],
+      "lattice": 4031,
+      "planarization": 2408,
+      "ratio": 1.1168831168831168
+    },
+    {
+      "family": "torus",
+      "n": 64,
+      "m": 128,
+      "kings": 4925,
+      "stopped": [],
+      "lattice": 11810,
+      "planarization": 5460,
+      "ratio": 1.1086294416243654
+    },
+    {
+      "family": "torus",
+      "n": 100,
+      "m": 200,
+      "kings": 9657,
+      "stopped": [],
+      "lattice": 25776,
+      "planarization": 9342,
+      "ratio": 0.967381174277726
+    }
+  ]
+}

@@ -6,6 +6,8 @@ recursive-include tests *.py *.json
 exclude docs/references/*.pdf
 recursive-include scripts *.sh *.py
 recursive-include benchmarks *.py
+recursive-include reproduction *.md *.json *.typ *.py
+include reproduction/Makefile
 prune paper
 prune papers
 prune src/planarization/bin

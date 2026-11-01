@@ -1,0 +1,4095 @@
+{
+  "pred": "0.6.0",
+  "targets": {
+    "kings": "MIS/KingsSubgraph/One"
+  },
+  "ours_sources": [
+    "original-runs/scaling-lattice.json",
+    "original-runs/ours.json"
+  ],
+  "ratio": {
+    "cubic": [
+      {
+        "n": 10,
+        "graphs": 10,
+        "smaller": 9,
+        "median": 0.7450532724505328,
+        "low": 0.6231884057971014,
+        "high": 1.183431952662722
+      },
+      {
+        "n": 16,
+        "graphs": 10,
+        "smaller": 8,
+        "median": 0.7795678334223601,
+        "low": 0.5427509293680297,
+        "high": 1.236024844720497
+      },
+      {
+        "n": 26,
+        "graphs": 10,
+        "smaller": 2,
+        "median": 1.2046833349511301,
+        "low": 0.7042925278219396,
+        "high": 1.7011494252873562
+      },
+      {
+        "n": 40,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 1.3050136619872836,
+        "low": 1.0753138075313808,
+        "high": 2.0080971659919027
+      },
+      {
+        "n": 64,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 1.503186285054603,
+        "low": 1.1434120107559007,
+        "high": 2.1801994301994303
+      },
+      {
+        "n": 100,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 1.9109832284044823,
+        "low": 1.41051930758988,
+        "high": 2.425396355015558
+      },
+      {
+        "n": 158,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 1.795982765855244,
+        "low": 1.5099491826363802,
+        "high": 2.2103361507194013
+      }
+    ],
+    "gnp30": [
+      {
+        "n": 10,
+        "graphs": 10,
+        "smaller": 5,
+        "median": 0.9606988485707021,
+        "low": 0.6885245901639344,
+        "high": 1.783132530120482
+      },
+      {
+        "n": 16,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 2.2534618506493507,
+        "low": 1.161904761904762,
+        "high": 2.909547738693467
+      },
+      {
+        "n": 25,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 2.986844481816992,
+        "low": 2.7236533957845435,
+        "high": 3.2082172701949863
+      },
+      {
+        "n": 40,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 3.3818262655996074,
+        "low": 3.2057241230901656,
+        "high": 3.536107441655658
+      },
+      {
+        "n": 63,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 3.7044539988606786,
+        "low": 3.588222004669026,
+        "high": 3.76307025017427
+      },
+      {
+        "n": 100,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 3.822933916302003,
+        "low": 3.756690600522193,
+        "high": 3.8939147959469294
+      },
+      {
+        "n": 158,
+        "graphs": 10,
+        "smaller": 0,
+        "median": 3.912661550569113,
+        "low": 3.8518132469194413,
+        "high": 3.946624423720607
+      }
+    ]
+  },
+  "atoms": {
+    "cubic": [
+      {
+        "n": 10,
+        "ours": {
+          "median": 754.0,
+          "low": 607,
+          "high": 891
+        },
+        "kings": {
+          "median": 151.0,
+          "low": 128,
+          "high": 189
+        }
+      },
+      {
+        "n": 16,
+        "ours": {
+          "median": 1457.5,
+          "low": 1276,
+          "high": 1746
+        },
+        "kings": {
+          "median": 305.5,
+          "low": 233,
+          "high": 349
+        }
+      },
+      {
+        "n": 26,
+        "ours": {
+          "median": 3465.5,
+          "low": 2925,
+          "high": 4060
+        },
+        "kings": {
+          "median": 684.5,
+          "low": 522,
+          "high": 796
+        }
+      },
+      {
+        "n": 40,
+        "ours": {
+          "median": 5968.5,
+          "low": 4931,
+          "high": 7502
+        },
+        "kings": {
+          "median": 1353.0,
+          "low": 1007,
+          "high": 1482
+        }
+      },
+      {
+        "n": 64,
+        "ours": {
+          "median": 14105.0,
+          "low": 11912,
+          "high": 16095
+        },
+        "kings": {
+          "median": 3097.5,
+          "low": 2391,
+          "high": 3664
+        }
+      },
+      {
+        "n": 100,
+        "ours": {
+          "median": 29628.5,
+          "low": 26213,
+          "high": 33520
+        },
+        "kings": {
+          "median": 6596.5,
+          "low": 6283,
+          "high": 7997
+        }
+      },
+      {
+        "n": 158,
+        "ours": {
+          "median": 65671.5,
+          "low": 58979,
+          "high": 78960
+        },
+        "kings": {
+          "median": 16070.5,
+          "low": 15325,
+          "high": 17802
+        }
+      },
+      {
+        "n": 252,
+        "ours": {
+          "median": 160130.0,
+          "low": 141613,
+          "high": 167214
+        },
+        "kings": {
+          "median": 41122.5,
+          "low": 37604,
+          "high": 45263
+        }
+      },
+      {
+        "n": 398,
+        "ours": {
+          "median": 375816.5,
+          "low": 354626,
+          "high": 402039
+        },
+        "kings": {
+          "median": 99856.0,
+          "low": 95090,
+          "high": 108198
+        }
+      },
+      {
+        "n": 632,
+        "ours": {
+          "median": 884890.0,
+          "low": 850978,
+          "high": 943964
+        },
+        "kings": {
+          "median": 256520.5,
+          "low": 234529,
+          "high": 269967
+        }
+      },
+      {
+        "n": 1000,
+        "ours": {
+          "median": 2144549.5,
+          "low": 2042109,
+          "high": 2277092
+        },
+        "kings": {
+          "median": 628114.5,
+          "low": 601607,
+          "high": 644529
+        }
+      }
+    ],
+    "gnp30": [
+      {
+        "n": 10,
+        "ours": {
+          "median": 540.5,
+          "low": 156,
+          "high": 804
+        },
+        "kings": {
+          "median": 124.5,
+          "low": 29,
+          "high": 180
+        }
+      },
+      {
+        "n": 16,
+        "ours": {
+          "median": 2104.5,
+          "low": 1239,
+          "high": 2718
+        },
+        "kings": {
+          "median": 484.5,
+          "low": 315,
+          "high": 572
+        }
+      },
+      {
+        "n": 25,
+        "ours": {
+          "median": 6789.0,
+          "low": 5739,
+          "high": 8049
+        },
+        "kings": {
+          "median": 1444.0,
+          "low": 1281,
+          "high": 1733
+        }
+      },
+      {
+        "n": 40,
+        "ours": {
+          "median": 22443.5,
+          "low": 21701,
+          "high": 23613
+        },
+        "kings": {
+          "median": 4655.0,
+          "low": 4480,
+          "high": 4923
+        }
+      },
+      {
+        "n": 63,
+        "ours": {
+          "median": 63758.0,
+          "low": 61460,
+          "high": 64870
+        },
+        "kings": {
+          "median": 13069.0,
+          "low": 12731,
+          "high": 13397
+        }
+      },
+      {
+        "n": 100,
+        "ours": {
+          "median": 175862.5,
+          "low": 174845,
+          "high": 178900
+        },
+        "kings": {
+          "median": 36154.5,
+          "low": 35726,
+          "high": 36768
+        }
+      },
+      {
+        "n": 158,
+        "ours": {
+          "median": 463548.0,
+          "low": 462109,
+          "high": 465770
+        },
+        "kings": {
+          "median": 95376.0,
+          "low": 94791,
+          "high": 96898
+        }
+      },
+      {
+        "n": 251,
+        "ours": {
+          "median": 1205668.5,
+          "low": 1203229,
+          "high": 1206979
+        },
+        "kings": {
+          "median": 249722.0,
+          "low": 249279,
+          "high": 250477
+        }
+      },
+      {
+        "n": 398,
+        "ours": {
+          "median": 3084386.5,
+          "low": 3082028,
+          "high": 3086861
+        },
+        "kings": {
+          "median": 642631.5,
+          "low": 641227,
+          "high": 642997
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 0,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 136,
+        "seconds": 0.011,
+        "optimized_atoms": 136,
+        "optimized_seconds": 0.0,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 607,
+        "planarization": 90,
+        "lattice": 290
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 1,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 132,
+        "seconds": 0.011,
+        "optimized_atoms": 128,
+        "optimized_seconds": 0.0,
+        "contractions": 2
+      },
+      "ours": {
+        "lattice-baseline": 620,
+        "planarization": 88,
+        "lattice": 257
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 2,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 184,
+        "seconds": 0.011,
+        "optimized_atoms": 160,
+        "optimized_seconds": 0.0,
+        "contractions": 12
+      },
+      "ours": {
+        "lattice-baseline": 849,
+        "planarization": 113,
+        "lattice": 324
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 3,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 164,
+        "seconds": 0.011,
+        "optimized_atoms": 146,
+        "optimized_seconds": 0.0,
+        "contractions": 9
+      },
+      "ours": {
+        "lattice-baseline": 737,
+        "planarization": 139,
+        "lattice": 250
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 4,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 171,
+        "seconds": 0.012,
+        "optimized_atoms": 171,
+        "optimized_seconds": 0.0,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 891,
+        "planarization": 153,
+        "lattice": 263
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 5,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 185,
+        "seconds": 0.012,
+        "optimized_atoms": 169,
+        "optimized_seconds": 0.0,
+        "contractions": 8
+      },
+      "ours": {
+        "lattice-baseline": 848,
+        "planarization": 200,
+        "lattice": 282
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 6,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 138,
+        "seconds": 0.011,
+        "optimized_atoms": 138,
+        "optimized_seconds": 0.0,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 650,
+        "planarization": 86,
+        "lattice": 257
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 7,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 146,
+        "seconds": 0.011,
+        "optimized_atoms": 146,
+        "optimized_seconds": 0.0,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 745,
+        "planarization": 104,
+        "lattice": 247
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 8,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 162,
+        "seconds": 0.011,
+        "optimized_atoms": 156,
+        "optimized_seconds": 0.0,
+        "contractions": 3
+      },
+      "ours": {
+        "lattice-baseline": 763,
+        "planarization": 145,
+        "lattice": 351
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 10,
+      "seed": 9,
+      "n_actual": 10,
+      "m": 15,
+      "kings": {
+        "atoms": 197,
+        "seconds": 0.011,
+        "optimized_atoms": 189,
+        "optimized_seconds": 0.0,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 862,
+        "planarization": 147,
+        "lattice": 329
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 0,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 325,
+        "seconds": 0.013,
+        "optimized_atoms": 317,
+        "optimized_seconds": 0.001,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 1647,
+        "planarization": 237,
+        "lattice": 646
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 1,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 295,
+        "seconds": 0.013,
+        "optimized_atoms": 277,
+        "optimized_seconds": 0.001,
+        "contractions": 9
+      },
+      "ours": {
+        "lattice-baseline": 1458,
+        "planarization": 207,
+        "lattice": 535
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 2,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 359,
+        "seconds": 0.013,
+        "optimized_atoms": 349,
+        "optimized_seconds": 0.001,
+        "contractions": 5
+      },
+      "ours": {
+        "lattice-baseline": 1508,
+        "planarization": 299,
+        "lattice": 734
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 3,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 358,
+        "seconds": 0.013,
+        "optimized_atoms": 330,
+        "optimized_seconds": 0.001,
+        "contractions": 14
+      },
+      "ours": {
+        "lattice-baseline": 1675,
+        "planarization": 316,
+        "lattice": 731
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 4,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 268,
+        "seconds": 0.012,
+        "optimized_atoms": 250,
+        "optimized_seconds": 0.0,
+        "contractions": 9
+      },
+      "ours": {
+        "lattice-baseline": 1451,
+        "planarization": 290,
+        "lattice": 626
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 5,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 321,
+        "seconds": 0.013,
+        "optimized_atoms": 313,
+        "optimized_seconds": 0.0,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 1449,
+        "planarization": 254,
+        "lattice": 500
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 6,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 277,
+        "seconds": 0.012,
+        "optimized_atoms": 269,
+        "optimized_seconds": 0.001,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 1746,
+        "planarization": 146,
+        "lattice": 499
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 7,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 330,
+        "seconds": 0.012,
+        "optimized_atoms": 322,
+        "optimized_seconds": 0.001,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 1388,
+        "planarization": 398,
+        "lattice": 525
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 8,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 249,
+        "seconds": 0.012,
+        "optimized_atoms": 233,
+        "optimized_seconds": 0.0,
+        "contractions": 8
+      },
+      "ours": {
+        "lattice-baseline": 1276,
+        "planarization": 136,
+        "lattice": 510
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 16,
+      "seed": 9,
+      "n_actual": 16,
+      "m": 24,
+      "kings": {
+        "atoms": 306,
+        "seconds": 0.012,
+        "optimized_atoms": 298,
+        "optimized_seconds": 0.001,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 1457,
+        "planarization": 189,
+        "lattice": 643
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 0,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 826,
+        "seconds": 0.021,
+        "optimized_atoms": 796,
+        "optimized_seconds": 0.001,
+        "contractions": 15
+      },
+      "ours": {
+        "lattice-baseline": 3388,
+        "planarization": 961,
+        "lattice": 1511
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 1,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 747,
+        "seconds": 0.022,
+        "optimized_atoms": 699,
+        "optimized_seconds": 0.001,
+        "contractions": 24
+      },
+      "ours": {
+        "lattice-baseline": 3543,
+        "planarization": 626,
+        "lattice": 1653
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 2,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 655,
+        "seconds": 0.016,
+        "optimized_atoms": 629,
+        "optimized_seconds": 0.001,
+        "contractions": 13
+      },
+      "ours": {
+        "lattice-baseline": 3937,
+        "planarization": 443,
+        "lattice": 1687
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 3,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 716,
+        "seconds": 0.024,
+        "optimized_atoms": 696,
+        "optimized_seconds": 0.001,
+        "contractions": 10
+      },
+      "ours": {
+        "lattice-baseline": 3623,
+        "planarization": 944,
+        "lattice": 1364
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 4,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 709,
+        "seconds": 0.015,
+        "optimized_atoms": 699,
+        "optimized_seconds": 0.001,
+        "contractions": 5
+      },
+      "ours": {
+        "lattice-baseline": 3053,
+        "planarization": 967,
+        "lattice": 1432
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 5,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 611,
+        "seconds": 0.018,
+        "optimized_atoms": 587,
+        "optimized_seconds": 0.001,
+        "contractions": 12
+      },
+      "ours": {
+        "lattice-baseline": 3039,
+        "planarization": 598,
+        "lattice": 1372
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 6,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 681,
+        "seconds": 0.022,
+        "optimized_atoms": 645,
+        "optimized_seconds": 0.001,
+        "contractions": 18
+      },
+      "ours": {
+        "lattice-baseline": 4060,
+        "planarization": 754,
+        "lattice": 1535
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 7,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 685,
+        "seconds": 0.023,
+        "optimized_atoms": 673,
+        "optimized_seconds": 0.001,
+        "contractions": 6
+      },
+      "ours": {
+        "lattice-baseline": 3364,
+        "planarization": 809,
+        "lattice": 1665
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 8,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 787,
+        "seconds": 0.021,
+        "optimized_atoms": 765,
+        "optimized_seconds": 0.001,
+        "contractions": 11
+      },
+      "ours": {
+        "lattice-baseline": 3585,
+        "planarization": 951,
+        "lattice": 1782
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 26,
+      "seed": 9,
+      "n_actual": 26,
+      "m": 39,
+      "kings": {
+        "atoms": 546,
+        "seconds": 0.014,
+        "optimized_atoms": 522,
+        "optimized_seconds": 0.001,
+        "contractions": 12
+      },
+      "ours": {
+        "lattice-baseline": 2925,
+        "planarization": 888,
+        "lattice": 1330
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 0,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1546,
+        "seconds": 0.02,
+        "optimized_atoms": 1482,
+        "optimized_seconds": 0.006,
+        "contractions": 32
+      },
+      "ours": {
+        "lattice-baseline": 6078,
+        "planarization": 3230,
+        "lattice": 2976
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 1,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1372,
+        "seconds": 0.02,
+        "optimized_atoms": 1324,
+        "optimized_seconds": 0.002,
+        "contractions": 24
+      },
+      "ours": {
+        "lattice-baseline": 5939,
+        "planarization": 1498,
+        "lattice": 2982
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 2,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1019,
+        "seconds": 0.019,
+        "optimized_atoms": 1007,
+        "optimized_seconds": 0.001,
+        "contractions": 6
+      },
+      "ours": {
+        "lattice-baseline": 5998,
+        "planarization": 1262,
+        "lattice": 2318
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 3,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1413,
+        "seconds": 0.02,
+        "optimized_atoms": 1399,
+        "optimized_seconds": 0.002,
+        "contractions": 7
+      },
+      "ours": {
+        "lattice-baseline": 6236,
+        "planarization": 1979,
+        "lattice": 3317
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 4,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1134,
+        "seconds": 0.02,
+        "optimized_atoms": 1108,
+        "optimized_seconds": 0.001,
+        "contractions": 13
+      },
+      "ours": {
+        "lattice-baseline": 4931,
+        "planarization": 1456,
+        "lattice": 2712
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 5,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1516,
+        "seconds": 0.021,
+        "optimized_atoms": 1464,
+        "optimized_seconds": 0.002,
+        "contractions": 26
+      },
+      "ours": {
+        "lattice-baseline": 5688,
+        "planarization": 2306,
+        "lattice": 2992
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 6,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1363,
+        "seconds": 0.02,
+        "optimized_atoms": 1313,
+        "optimized_seconds": 0.002,
+        "contractions": 25
+      },
+      "ours": {
+        "lattice-baseline": 5726,
+        "planarization": 1575,
+        "lattice": 3053
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 7,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1502,
+        "seconds": 0.021,
+        "optimized_atoms": 1434,
+        "optimized_seconds": 0.002,
+        "contractions": 34
+      },
+      "ours": {
+        "lattice-baseline": 6401,
+        "planarization": 1542,
+        "lattice": 3488
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 8,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1287,
+        "seconds": 0.019,
+        "optimized_atoms": 1243,
+        "optimized_seconds": 0.002,
+        "contractions": 22
+      },
+      "ours": {
+        "lattice-baseline": 5720,
+        "planarization": 2412,
+        "lattice": 2314
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 40,
+      "seed": 9,
+      "n_actual": 40,
+      "m": 60,
+      "kings": {
+        "atoms": 1452,
+        "seconds": 0.023,
+        "optimized_atoms": 1382,
+        "optimized_seconds": 0.002,
+        "contractions": 35
+      },
+      "ours": {
+        "lattice-baseline": 7502,
+        "planarization": 1791,
+        "lattice": 3720
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 0,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 3441,
+        "seconds": 0.036,
+        "optimized_atoms": 3347,
+        "optimized_seconds": 0.004,
+        "contractions": 47
+      },
+      "ours": {
+        "lattice-baseline": 14374,
+        "planarization": 3827,
+        "lattice": 7578
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 1,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 2866,
+        "seconds": 0.032,
+        "optimized_atoms": 2808,
+        "optimized_seconds": 0.004,
+        "contractions": 29
+      },
+      "ours": {
+        "lattice-baseline": 13640,
+        "planarization": 6122,
+        "lattice": 6552
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 2,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 2900,
+        "seconds": 0.032,
+        "optimized_atoms": 2778,
+        "optimized_seconds": 0.004,
+        "contractions": 61
+      },
+      "ours": {
+        "lattice-baseline": 15350,
+        "planarization": 3204,
+        "lattice": 6676
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 3,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 3309,
+        "seconds": 0.034,
+        "optimized_atoms": 3213,
+        "optimized_seconds": 0.004,
+        "contractions": 48
+      },
+      "ours": {
+        "lattice-baseline": 16095,
+        "planarization": 4408,
+        "lattice": 8009
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 4,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 2483,
+        "seconds": 0.031,
+        "optimized_atoms": 2391,
+        "optimized_seconds": 0.004,
+        "contractions": 46
+      },
+      "ours": {
+        "lattice-baseline": 13836,
+        "planarization": 4905,
+        "lattice": 6346
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 5,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 3794,
+        "seconds": 0.037,
+        "optimized_atoms": 3664,
+        "optimized_seconds": 0.005,
+        "contractions": 65
+      },
+      "ours": {
+        "lattice-baseline": 15740,
+        "planarization": 5538,
+        "lattice": 8630
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 6,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 3079,
+        "seconds": 0.032,
+        "optimized_atoms": 3045,
+        "optimized_seconds": 0.004,
+        "contractions": 17
+      },
+      "ours": {
+        "lattice-baseline": 11912,
+        "planarization": 4552,
+        "lattice": 6561
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 7,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 3350,
+        "seconds": 0.034,
+        "optimized_atoms": 3150,
+        "optimized_seconds": 0.005,
+        "contractions": 100
+      },
+      "ours": {
+        "lattice-baseline": 14766,
+        "planarization": 6850,
+        "lattice": 7438
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 8,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 3474,
+        "seconds": 0.034,
+        "optimized_atoms": 3376,
+        "optimized_seconds": 0.007,
+        "contractions": 49
+      },
+      "ours": {
+        "lattice-baseline": 13693,
+        "planarization": 5017,
+        "lattice": 6842
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 64,
+      "seed": 9,
+      "n_actual": 64,
+      "m": 96,
+      "kings": {
+        "atoms": 2830,
+        "seconds": 0.032,
+        "optimized_atoms": 2798,
+        "optimized_seconds": 0.004,
+        "contractions": 16
+      },
+      "ours": {
+        "lattice-baseline": 12889,
+        "planarization": 5371,
+        "lattice": 7790
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 0,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 6670,
+        "seconds": 0.062,
+        "optimized_atoms": 6444,
+        "optimized_seconds": 0.009,
+        "contractions": 113
+      },
+      "ours": {
+        "lattice-baseline": 26511,
+        "planarization": 10428,
+        "lattice": 15463
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 1,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 6459,
+        "seconds": 0.062,
+        "optimized_atoms": 6283,
+        "optimized_seconds": 0.009,
+        "contractions": 88
+      },
+      "ours": {
+        "lattice-baseline": 33520,
+        "planarization": 14853,
+        "lattice": 19234
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 2,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 7776,
+        "seconds": 0.065,
+        "optimized_atoms": 7510,
+        "optimized_seconds": 0.014,
+        "contractions": 133
+      },
+      "ours": {
+        "lattice-baseline": 29216,
+        "planarization": 10593,
+        "lattice": 15996
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 3,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 6517,
+        "seconds": 0.062,
+        "optimized_atoms": 6351,
+        "optimized_seconds": 0.009,
+        "contractions": 83
+      },
+      "ours": {
+        "lattice-baseline": 30491,
+        "planarization": 12916,
+        "lattice": 17789
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 4,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 8109,
+        "seconds": 0.066,
+        "optimized_atoms": 7997,
+        "optimized_seconds": 0.01,
+        "contractions": 56
+      },
+      "ours": {
+        "lattice-baseline": 29403,
+        "planarization": 12452,
+        "lattice": 19252
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 5,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 7613,
+        "seconds": 0.063,
+        "optimized_atoms": 7521,
+        "optimized_seconds": 0.013,
+        "contractions": 46
+      },
+      "ours": {
+        "lattice-baseline": 31554,
+        "planarization": 11060,
+        "lattice": 15829
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 6,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 6471,
+        "seconds": 0.06,
+        "optimized_atoms": 6349,
+        "optimized_seconds": 0.009,
+        "contractions": 61
+      },
+      "ours": {
+        "lattice-baseline": 30152,
+        "planarization": 12472,
+        "lattice": 19160
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 7,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 6562,
+        "seconds": 0.061,
+        "optimized_atoms": 6302,
+        "optimized_seconds": 0.009,
+        "contractions": 130
+      },
+      "ours": {
+        "lattice-baseline": 26213,
+        "planarization": 18037,
+        "lattice": 14965
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 8,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 7391,
+        "seconds": 0.064,
+        "optimized_atoms": 7147,
+        "optimized_seconds": 0.01,
+        "contractions": 122
+      },
+      "ours": {
+        "lattice-baseline": 28888,
+        "planarization": 13276,
+        "lattice": 17806
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 100,
+      "seed": 9,
+      "n_actual": 100,
+      "m": 150,
+      "kings": {
+        "atoms": 6929,
+        "seconds": 0.063,
+        "optimized_atoms": 6749,
+        "optimized_seconds": 0.009,
+        "contractions": 90
+      },
+      "ours": {
+        "lattice-baseline": 29854,
+        "planarization": 16369,
+        "lattice": 17773
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 0,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 18155,
+        "seconds": 0.146,
+        "optimized_atoms": 17551,
+        "optimized_seconds": 0.027,
+        "contractions": 302
+      },
+      "ours": {
+        "lattice-baseline": 65895,
+        "planarization": 31595,
+        "lattice": 40633
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 1,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 16763,
+        "seconds": 0.14,
+        "optimized_atoms": 16333,
+        "optimized_seconds": 0.027,
+        "contractions": 215
+      },
+      "ours": {
+        "lattice-baseline": 58979,
+        "planarization": 24662,
+        "lattice": 36193
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 2,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 18388,
+        "seconds": 0.144,
+        "optimized_atoms": 17802,
+        "optimized_seconds": 0.029,
+        "contractions": 293
+      },
+      "ours": {
+        "lattice-baseline": 78960,
+        "planarization": 30498,
+        "lattice": 45074
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 3,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 16712,
+        "seconds": 0.141,
+        "optimized_atoms": 16052,
+        "optimized_seconds": 0.026,
+        "contractions": 330
+      },
+      "ours": {
+        "lattice-baseline": 65448,
+        "planarization": 34175,
+        "lattice": 45695
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 4,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 16701,
+        "seconds": 0.14,
+        "optimized_atoms": 16089,
+        "optimized_seconds": 0.027,
+        "contractions": 306
+      },
+      "ours": {
+        "lattice-baseline": 66202,
+        "planarization": 28828,
+        "lattice": 37271
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 5,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 16731,
+        "seconds": 0.145,
+        "optimized_atoms": 16137,
+        "optimized_seconds": 0.021,
+        "contractions": 297
+      },
+      "ours": {
+        "lattice-baseline": 64499,
+        "planarization": 26886,
+        "lattice": 39353
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 6,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 15831,
+        "seconds": 0.138,
+        "optimized_atoms": 15325,
+        "optimized_seconds": 0.02,
+        "contractions": 253
+      },
+      "ours": {
+        "lattice-baseline": 70840,
+        "planarization": 27944,
+        "lattice": 40573
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 7,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 16713,
+        "seconds": 0.147,
+        "optimized_atoms": 15953,
+        "optimized_seconds": 0.027,
+        "contractions": 380
+      },
+      "ours": {
+        "lattice-baseline": 71391,
+        "planarization": 28147,
+        "lattice": 43683
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 8,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 16158,
+        "seconds": 0.141,
+        "optimized_atoms": 15416,
+        "optimized_seconds": 0.024,
+        "contractions": 371
+      },
+      "ours": {
+        "lattice-baseline": 62453,
+        "planarization": 31266,
+        "lattice": 39174
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 158,
+      "seed": 9,
+      "n_actual": 158,
+      "m": 237,
+      "kings": {
+        "atoms": 15951,
+        "seconds": 0.135,
+        "optimized_atoms": 15499,
+        "optimized_seconds": 0.024,
+        "contractions": 226
+      },
+      "ours": {
+        "lattice-baseline": 62644,
+        "planarization": 34258,
+        "lattice": 40790
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 0,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 41433,
+        "seconds": 0.346,
+        "optimized_atoms": 39755,
+        "optimized_seconds": 0.056,
+        "contractions": 839
+      },
+      "ours": {
+        "lattice-baseline": 141613,
+        "planarization": 92882
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 1,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 39281,
+        "seconds": 0.336,
+        "optimized_atoms": 38055,
+        "optimized_seconds": 0.068,
+        "contractions": 613
+      },
+      "ours": {
+        "lattice-baseline": 154314,
+        "planarization": 73946
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 2,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 42489,
+        "seconds": 0.364,
+        "optimized_atoms": 41177,
+        "optimized_seconds": 0.056,
+        "contractions": 656
+      },
+      "ours": {
+        "lattice-baseline": 157092,
+        "planarization": 80926
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 3,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 45674,
+        "seconds": 0.397,
+        "optimized_atoms": 43866,
+        "optimized_seconds": 0.058,
+        "contractions": 904
+      },
+      "ours": {
+        "lattice-baseline": 161369,
+        "planarization": 78191
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 4,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 42220,
+        "seconds": 0.36,
+        "optimized_atoms": 40500,
+        "optimized_seconds": 0.061,
+        "contractions": 860
+      },
+      "ours": {
+        "lattice-baseline": 161527,
+        "planarization": 77757
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 5,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 42950,
+        "seconds": 0.349,
+        "optimized_atoms": 41068,
+        "optimized_seconds": 0.062,
+        "contractions": 941
+      },
+      "ours": {
+        "lattice-baseline": 158967,
+        "planarization": 89756
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 6,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 47203,
+        "seconds": 0.367,
+        "optimized_atoms": 45263,
+        "optimized_seconds": 0.061,
+        "contractions": 970
+      },
+      "ours": {
+        "lattice-baseline": 167214,
+        "planarization": 71669
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 7,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 45346,
+        "seconds": 0.362,
+        "optimized_atoms": 43520,
+        "optimized_seconds": 0.061,
+        "contractions": 913
+      },
+      "ours": {
+        "lattice-baseline": 142794,
+        "planarization": 94414
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 8,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 46213,
+        "seconds": 0.396,
+        "optimized_atoms": 44611,
+        "optimized_seconds": 0.06,
+        "contractions": 801
+      },
+      "ours": {
+        "lattice-baseline": 161293,
+        "planarization": 81655
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 252,
+      "seed": 9,
+      "n_actual": 252,
+      "m": 378,
+      "kings": {
+        "atoms": 39042,
+        "seconds": 0.443,
+        "optimized_atoms": 37604,
+        "optimized_seconds": 0.057,
+        "contractions": 719
+      },
+      "ours": {
+        "lattice-baseline": 167110,
+        "planarization": 90991
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 0,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 104404,
+        "seconds": 0.942,
+        "optimized_atoms": 98934,
+        "optimized_seconds": 0.138,
+        "contractions": 2735
+      },
+      "ours": {
+        "lattice-baseline": 354626,
+        "planarization": 233050
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 1,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 106897,
+        "seconds": 0.915,
+        "optimized_atoms": 102031,
+        "optimized_seconds": 0.178,
+        "contractions": 2433
+      },
+      "ours": {
+        "lattice-baseline": 394779,
+        "planarization": 203164
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 2,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 112990,
+        "seconds": 0.949,
+        "optimized_atoms": 108198,
+        "optimized_seconds": 0.147,
+        "contractions": 2396
+      },
+      "ours": {
+        "lattice-baseline": 402039,
+        "planarization": 217895
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 3,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 104256,
+        "seconds": 0.938,
+        "optimized_atoms": 99946,
+        "optimized_seconds": 0.135,
+        "contractions": 2155
+      },
+      "ours": {
+        "lattice-baseline": 378740,
+        "planarization": 191797
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 4,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 110823,
+        "seconds": 0.986,
+        "optimized_atoms": 105441,
+        "optimized_seconds": 0.139,
+        "contractions": 2691
+      },
+      "ours": {
+        "lattice-baseline": 374249,
+        "planarization": 191194
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 5,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 99360,
+        "seconds": 0.913,
+        "optimized_atoms": 95090,
+        "optimized_seconds": 0.131,
+        "contractions": 2135
+      },
+      "ours": {
+        "lattice-baseline": 377384,
+        "planarization": 213040
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 6,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 109897,
+        "seconds": 0.965,
+        "optimized_atoms": 106357,
+        "optimized_seconds": 0.139,
+        "contractions": 1770
+      },
+      "ours": {
+        "lattice-baseline": 363430,
+        "planarization": 211427
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 7,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 104332,
+        "seconds": 0.951,
+        "optimized_atoms": 99766,
+        "optimized_seconds": 0.138,
+        "contractions": 2283
+      },
+      "ours": {
+        "lattice-baseline": 400298,
+        "planarization": 254911
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 8,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 98160,
+        "seconds": 0.928,
+        "optimized_atoms": 95198,
+        "optimized_seconds": 0.124,
+        "contractions": 1481
+      },
+      "ours": {
+        "lattice-baseline": 362802,
+        "planarization": 223688
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 398,
+      "seed": 9,
+      "n_actual": 398,
+      "m": 597,
+      "kings": {
+        "atoms": 101605,
+        "seconds": 0.92,
+        "optimized_atoms": 97701,
+        "optimized_seconds": 0.131,
+        "contractions": 1952
+      },
+      "ours": {
+        "lattice-baseline": 366724,
+        "planarization": 221367
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 0,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 263550,
+        "seconds": 2.647,
+        "optimized_atoms": 252392,
+        "optimized_seconds": 0.436,
+        "contractions": 5579
+      },
+      "ours": {
+        "lattice-baseline": 936434,
+        "planarization": 650911
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 1,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 257246,
+        "seconds": 2.611,
+        "optimized_atoms": 246342,
+        "optimized_seconds": 0.434,
+        "contractions": 5452
+      },
+      "ours": {
+        "lattice-baseline": 850978,
+        "planarization": 591786
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 2,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 273806,
+        "seconds": 2.729,
+        "optimized_atoms": 262382,
+        "optimized_seconds": 0.469,
+        "contractions": 5712
+      },
+      "ours": {
+        "lattice-baseline": 859328,
+        "planarization": 649886
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 3,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 282059,
+        "seconds": 2.697,
+        "optimized_atoms": 269967,
+        "optimized_seconds": 0.564,
+        "contractions": 6046
+      },
+      "ours": {
+        "lattice-baseline": 864523,
+        "planarization": 569325
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 4,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 269117,
+        "seconds": 2.747,
+        "optimized_atoms": 256899,
+        "optimized_seconds": 0.456,
+        "contractions": 6109
+      },
+      "ours": {
+        "lattice-baseline": 943964,
+        "planarization": 573736
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 5,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 273302,
+        "seconds": 2.737,
+        "optimized_atoms": 263110,
+        "optimized_seconds": 0.458,
+        "contractions": 5096
+      },
+      "ours": {
+        "lattice-baseline": 919812,
+        "planarization": 718905
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 6,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 253511,
+        "seconds": 2.665,
+        "optimized_atoms": 242129,
+        "optimized_seconds": 0.412,
+        "contractions": 5691
+      },
+      "ours": {
+        "lattice-baseline": 900720,
+        "planarization": 542812
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 7,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 266114,
+        "seconds": 2.703,
+        "optimized_atoms": 256142,
+        "optimized_seconds": 0.467,
+        "contractions": 4986
+      },
+      "ours": {
+        "lattice-baseline": 875413,
+        "planarization": 667585
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 8,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 243215,
+        "seconds": 2.559,
+        "optimized_atoms": 234529,
+        "optimized_seconds": 0.399,
+        "contractions": 4343
+      },
+      "ours": {
+        "lattice-baseline": 894367,
+        "planarization": 553274
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 632,
+      "seed": 9,
+      "n_actual": 632,
+      "m": 948,
+      "kings": {
+        "atoms": 275936,
+        "seconds": 2.729,
+        "optimized_atoms": 263944,
+        "optimized_seconds": 0.48,
+        "contractions": 5996
+      },
+      "ours": {
+        "lattice-baseline": 871698,
+        "planarization": 746998
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 0,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 644421,
+        "seconds": 7.571,
+        "optimized_atoms": 617517,
+        "optimized_seconds": 1.485,
+        "contractions": 13452
+      },
+      "ours": {
+        "lattice-baseline": 2277092
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 1,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 631709,
+        "seconds": 7.709,
+        "optimized_atoms": 601607,
+        "optimized_seconds": 1.5,
+        "contractions": 15051
+      },
+      "ours": {
+        "lattice-baseline": 2228291
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 2,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 673737,
+        "seconds": 7.708,
+        "optimized_atoms": 644529,
+        "optimized_seconds": 1.615,
+        "contractions": 14604
+      },
+      "ours": {
+        "lattice-baseline": 2238694
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 3,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 652388,
+        "seconds": 7.745,
+        "optimized_atoms": 626154,
+        "optimized_seconds": 1.529,
+        "contractions": 13117
+      },
+      "ours": {
+        "lattice-baseline": 2200397
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 4,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 646831,
+        "seconds": 7.78,
+        "optimized_atoms": 620695,
+        "optimized_seconds": 1.561,
+        "contractions": 13068
+      },
+      "ours": {
+        "lattice-baseline": 2115437
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 5,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 667439,
+        "seconds": 8.005,
+        "optimized_atoms": 638799,
+        "optimized_seconds": 1.655,
+        "contractions": 14320
+      },
+      "ours": {
+        "lattice-baseline": 2126736
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 6,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 661184,
+        "seconds": 7.76,
+        "optimized_atoms": 636018,
+        "optimized_seconds": 1.585,
+        "contractions": 12583
+      },
+      "ours": {
+        "lattice-baseline": 2119319
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 7,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 666046,
+        "seconds": 8.129,
+        "optimized_atoms": 640736,
+        "optimized_seconds": 1.663,
+        "contractions": 12655
+      },
+      "ours": {
+        "lattice-baseline": 2162363
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 8,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 653087,
+        "seconds": 7.901,
+        "optimized_atoms": 630075,
+        "optimized_seconds": 1.604,
+        "contractions": 11506
+      },
+      "ours": {
+        "lattice-baseline": 2042109
+      }
+    },
+    {
+      "family": "cubic",
+      "n": 1000,
+      "seed": 9,
+      "n_actual": 1000,
+      "m": 1500,
+      "kings": {
+        "atoms": 637166,
+        "seconds": 7.758,
+        "optimized_atoms": 607758,
+        "optimized_seconds": 1.636,
+        "contractions": 14704
+      },
+      "ours": {
+        "lattice-baseline": 2122660
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 0,
+      "n_actual": 5,
+      "m": 5,
+      "kings": {
+        "atoms": 29,
+        "seconds": 0.009,
+        "optimized_atoms": 29,
+        "optimized_seconds": 0.0,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 156,
+        "lattice": 41,
+        "planarization": 25
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 1,
+      "n_actual": 10,
+      "m": 18,
+      "kings": {
+        "atoms": 169,
+        "seconds": 0.013,
+        "optimized_atoms": 161,
+        "optimized_seconds": 0.001,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 634,
+        "lattice": 316,
+        "planarization": 170
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 2,
+      "n_actual": 10,
+      "m": 10,
+      "kings": {
+        "atoms": 81,
+        "seconds": 0.01,
+        "optimized_atoms": 61,
+        "optimized_seconds": 0.0,
+        "contractions": 10
+      },
+      "ours": {
+        "lattice-baseline": 268,
+        "lattice": 100,
+        "planarization": 42
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 3,
+      "n_actual": 9,
+      "m": 11,
+      "kings": {
+        "atoms": 94,
+        "seconds": 0.01,
+        "optimized_atoms": 74,
+        "optimized_seconds": 0.0,
+        "contractions": 10
+      },
+      "ours": {
+        "lattice-baseline": 429,
+        "lattice": 152,
+        "planarization": 61
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 4,
+      "n_actual": 10,
+      "m": 14,
+      "kings": {
+        "atoms": 97,
+        "seconds": 0.011,
+        "optimized_atoms": 93,
+        "optimized_seconds": 0.0,
+        "contractions": 2
+      },
+      "ours": {
+        "lattice-baseline": 447,
+        "lattice": 193,
+        "planarization": 106
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 5,
+      "n_actual": 10,
+      "m": 17,
+      "kings": {
+        "atoms": 166,
+        "seconds": 0.01,
+        "optimized_atoms": 166,
+        "optimized_seconds": 0.0,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 675,
+        "lattice": 320,
+        "planarization": 296
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 6,
+      "n_actual": 9,
+      "m": 11,
+      "kings": {
+        "atoms": 71,
+        "seconds": 0.01,
+        "optimized_atoms": 59,
+        "optimized_seconds": 0.0,
+        "contractions": 6
+      },
+      "ours": {
+        "lattice-baseline": 264,
+        "lattice": 136,
+        "planarization": 51
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 7,
+      "n_actual": 10,
+      "m": 18,
+      "kings": {
+        "atoms": 188,
+        "seconds": 0.01,
+        "optimized_atoms": 180,
+        "optimized_seconds": 0.001,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 764,
+        "lattice": 405,
+        "planarization": 205
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 8,
+      "n_actual": 10,
+      "m": 17,
+      "kings": {
+        "atoms": 171,
+        "seconds": 0.01,
+        "optimized_atoms": 171,
+        "optimized_seconds": 0.0,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 804,
+        "lattice": 343,
+        "planarization": 148
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 10,
+      "seed": 9,
+      "n_actual": 10,
+      "m": 17,
+      "kings": {
+        "atoms": 164,
+        "seconds": 0.011,
+        "optimized_atoms": 156,
+        "optimized_seconds": 0.001,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 675,
+        "lattice": 298,
+        "planarization": 170
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 0,
+      "n_actual": 16,
+      "m": 25,
+      "kings": {
+        "atoms": 325,
+        "seconds": 0.013,
+        "optimized_atoms": 315,
+        "optimized_seconds": 0.001,
+        "contractions": 5
+      },
+      "ours": {
+        "lattice-baseline": 1239,
+        "lattice": 554,
+        "planarization": 366
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 1,
+      "n_actual": 16,
+      "m": 32,
+      "kings": {
+        "atoms": 477,
+        "seconds": 0.015,
+        "optimized_atoms": 467,
+        "optimized_seconds": 0.002,
+        "contractions": 5
+      },
+      "ours": {
+        "lattice-baseline": 1549,
+        "lattice": 863,
+        "planarization": 1241
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 2,
+      "n_actual": 16,
+      "m": 34,
+      "kings": {
+        "atoms": 518,
+        "seconds": 0.014,
+        "optimized_atoms": 502,
+        "optimized_seconds": 0.001,
+        "contractions": 8
+      },
+      "ours": {
+        "lattice-baseline": 2333,
+        "lattice": 1055,
+        "planarization": 1321
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 3,
+      "n_actual": 15,
+      "m": 29,
+      "kings": {
+        "atoms": 461,
+        "seconds": 0.013,
+        "optimized_atoms": 447,
+        "optimized_seconds": 0.001,
+        "contractions": 7
+      },
+      "ours": {
+        "lattice-baseline": 1751,
+        "lattice": 973,
+        "planarization": 993
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 4,
+      "n_actual": 16,
+      "m": 44,
+      "kings": {
+        "atoms": 596,
+        "seconds": 0.013,
+        "optimized_atoms": 572,
+        "optimized_seconds": 0.002,
+        "contractions": 12
+      },
+      "ours": {
+        "lattice-baseline": 2576,
+        "lattice": 1436,
+        "planarization": 1974
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 5,
+      "n_actual": 16,
+      "m": 39,
+      "kings": {
+        "atoms": 508,
+        "seconds": 0.012,
+        "optimized_atoms": 508,
+        "optimized_seconds": 0.001,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 2217,
+        "lattice": 1411,
+        "planarization": 1665
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 6,
+      "n_actual": 16,
+      "m": 30,
+      "kings": {
+        "atoms": 478,
+        "seconds": 0.012,
+        "optimized_atoms": 448,
+        "optimized_seconds": 0.001,
+        "contractions": 15
+      },
+      "ours": {
+        "lattice-baseline": 1992,
+        "lattice": 1162,
+        "planarization": 983
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 7,
+      "n_actual": 16,
+      "m": 39,
+      "kings": {
+        "atoms": 450,
+        "seconds": 0.013,
+        "optimized_atoms": 398,
+        "optimized_seconds": 0.001,
+        "contractions": 26
+      },
+      "ours": {
+        "lattice-baseline": 1961,
+        "lattice": 1158,
+        "planarization": 1176
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 8,
+      "n_actual": 16,
+      "m": 44,
+      "kings": {
+        "atoms": 568,
+        "seconds": 0.013,
+        "optimized_atoms": 550,
+        "optimized_seconds": 0.002,
+        "contractions": 9
+      },
+      "ours": {
+        "lattice-baseline": 2718,
+        "lattice": 1272,
+        "planarization": 2658
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 16,
+      "seed": 9,
+      "n_actual": 16,
+      "m": 42,
+      "kings": {
+        "atoms": 527,
+        "seconds": 0.013,
+        "optimized_atoms": 527,
+        "optimized_seconds": 0.001,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 2469,
+        "lattice": 1299,
+        "planarization": 2070
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 0,
+      "n_actual": 25,
+      "m": 81,
+      "kings": {
+        "atoms": 1419,
+        "seconds": 0.036,
+        "optimized_atoms": 1281,
+        "optimized_seconds": 0.003,
+        "contractions": 69
+      },
+      "ours": {
+        "lattice-baseline": 5739,
+        "lattice": 3489,
+        "planarization": 6256
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 1,
+      "n_actual": 25,
+      "m": 97,
+      "kings": {
+        "atoms": 1741,
+        "seconds": 0.035,
+        "optimized_atoms": 1733,
+        "optimized_seconds": 0.003,
+        "contractions": 4
+      },
+      "ours": {
+        "lattice-baseline": 8049,
+        "lattice": 5232,
+        "planarization": 9523
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 2,
+      "n_actual": 25,
+      "m": 92,
+      "kings": {
+        "atoms": 1437,
+        "seconds": 0.021,
+        "optimized_atoms": 1419,
+        "optimized_seconds": 0.002,
+        "contractions": 9
+      },
+      "ours": {
+        "lattice-baseline": 6639,
+        "lattice": 4136,
+        "planarization": 7099
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 3,
+      "n_actual": 25,
+      "m": 78,
+      "kings": {
+        "atoms": 1415,
+        "seconds": 0.021,
+        "optimized_atoms": 1345,
+        "optimized_seconds": 0.002,
+        "contractions": 35
+      },
+      "ours": {
+        "lattice-baseline": 6730,
+        "lattice": 3974,
+        "planarization": 7188
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 4,
+      "n_actual": 25,
+      "m": 94,
+      "kings": {
+        "atoms": 1418,
+        "seconds": 0.065,
+        "optimized_atoms": 1388,
+        "optimized_seconds": 0.002,
+        "contractions": 15
+      },
+      "ours": {
+        "lattice-baseline": 6393,
+        "lattice": 4405,
+        "planarization": 8340
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 5,
+      "n_actual": 25,
+      "m": 85,
+      "kings": {
+        "atoms": 1576,
+        "seconds": 0.033,
+        "optimized_atoms": 1558,
+        "optimized_seconds": 0.002,
+        "contractions": 9
+      },
+      "ours": {
+        "lattice-baseline": 6912,
+        "lattice": 4376,
+        "planarization": 6587
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 6,
+      "n_actual": 25,
+      "m": 89,
+      "kings": {
+        "atoms": 1442,
+        "seconds": 0.021,
+        "optimized_atoms": 1436,
+        "optimized_seconds": 0.002,
+        "contractions": 3
+      },
+      "ours": {
+        "lattice-baseline": 6809,
+        "lattice": 4607,
+        "planarization": 9788
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 7,
+      "n_actual": 25,
+      "m": 98,
+      "kings": {
+        "atoms": 1553,
+        "seconds": 0.028,
+        "optimized_atoms": 1537,
+        "optimized_seconds": 0.002,
+        "contractions": 8
+      },
+      "ours": {
+        "lattice-baseline": 6941,
+        "lattice": 4899,
+        "planarization": 9486
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 8,
+      "n_actual": 25,
+      "m": 86,
+      "kings": {
+        "atoms": 1482,
+        "seconds": 0.041,
+        "optimized_atoms": 1452,
+        "optimized_seconds": 0.002,
+        "contractions": 15
+      },
+      "ours": {
+        "lattice-baseline": 6769,
+        "lattice": 4278,
+        "planarization": 7074
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 25,
+      "seed": 9,
+      "n_actual": 25,
+      "m": 99,
+      "kings": {
+        "atoms": 1700,
+        "seconds": 0.023,
+        "optimized_atoms": 1674,
+        "optimized_seconds": 0.002,
+        "contractions": 13
+      },
+      "ours": {
+        "lattice-baseline": 7957,
+        "lattice": 5185,
+        "planarization": 8370
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 0,
+      "n_actual": 40,
+      "m": 230,
+      "kings": {
+        "atoms": 4681,
+        "seconds": 0.032,
+        "optimized_atoms": 4641,
+        "optimized_seconds": 0.005,
+        "contractions": 20
+      },
+      "ours": {
+        "lattice-baseline": 22509,
+        "lattice": 15691,
+        "planarization": 36318
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 1,
+      "n_actual": 40,
+      "m": 228,
+      "kings": {
+        "atoms": 4610,
+        "seconds": 0.034,
+        "optimized_atoms": 4480,
+        "optimized_seconds": 0.006,
+        "contractions": 65
+      },
+      "ours": {
+        "lattice-baseline": 22142,
+        "lattice": 15782,
+        "planarization": 39092
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 2,
+      "n_actual": 40,
+      "m": 226,
+      "kings": {
+        "atoms": 4860,
+        "seconds": 0.035,
+        "optimized_atoms": 4788,
+        "optimized_seconds": 0.005,
+        "contractions": 36
+      },
+      "ours": {
+        "lattice-baseline": 22485,
+        "lattice": 15875,
+        "planarization": 38213
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 3,
+      "n_actual": 40,
+      "m": 230,
+      "kings": {
+        "atoms": 4709,
+        "seconds": 0.033,
+        "optimized_atoms": 4659,
+        "optimized_seconds": 0.005,
+        "contractions": 25
+      },
+      "ours": {
+        "lattice-baseline": 23613,
+        "lattice": 15760,
+        "planarization": 42370
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 4,
+      "n_actual": 40,
+      "m": 241,
+      "kings": {
+        "atoms": 4562,
+        "seconds": 0.031,
+        "optimized_atoms": 4542,
+        "optimized_seconds": 0.004,
+        "contractions": 10
+      },
+      "ours": {
+        "lattice-baseline": 22402,
+        "lattice": 16061,
+        "planarization": 45883
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 5,
+      "n_actual": 40,
+      "m": 242,
+      "kings": {
+        "atoms": 4882,
+        "seconds": 0.041,
+        "optimized_atoms": 4852,
+        "optimized_seconds": 0.005,
+        "contractions": 15
+      },
+      "ours": {
+        "lattice-baseline": 21959,
+        "lattice": 16145,
+        "planarization": 43443
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 6,
+      "n_actual": 40,
+      "m": 238,
+      "kings": {
+        "atoms": 4651,
+        "seconds": 0.031,
+        "optimized_atoms": 4651,
+        "optimized_seconds": 0.003,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 22160,
+        "lattice": 16325,
+        "planarization": 43076
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 7,
+      "n_actual": 40,
+      "m": 264,
+      "kings": {
+        "atoms": 4923,
+        "seconds": 0.033,
+        "optimized_atoms": 4923,
+        "optimized_seconds": 0.003,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 23422,
+        "lattice": 17243,
+        "planarization": 50162
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 8,
+      "n_actual": 40,
+      "m": 208,
+      "kings": {
+        "atoms": 4755,
+        "seconds": 0.034,
+        "optimized_atoms": 4647,
+        "optimized_seconds": 0.005,
+        "contractions": 54
+      },
+      "ours": {
+        "lattice-baseline": 21701,
+        "lattice": 14897,
+        "planarization": 28747
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 40,
+      "seed": 9,
+      "n_actual": 40,
+      "m": 256,
+      "kings": {
+        "atoms": 4772,
+        "seconds": 0.038,
+        "optimized_atoms": 4772,
+        "optimized_seconds": 0.003,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 22639,
+        "lattice": 16100,
+        "planarization": 45522
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 0,
+      "n_actual": 63,
+      "m": 564,
+      "kings": {
+        "atoms": 13279,
+        "seconds": 0.071,
+        "optimized_atoms": 13279,
+        "optimized_seconds": 0.008,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 62809,
+        "lattice": 47648,
+        "planarization": 165611
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 1,
+      "n_actual": 63,
+      "m": 570,
+      "kings": {
+        "atoms": 12731,
+        "seconds": 0.07,
+        "optimized_atoms": 12731,
+        "optimized_seconds": 0.008,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 61510,
+        "lattice": 46429,
+        "planarization": 189664
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 2,
+      "n_actual": 63,
+      "m": 579,
+      "kings": {
+        "atoms": 13308,
+        "seconds": 0.069,
+        "optimized_atoms": 13288,
+        "optimized_seconds": 0.012,
+        "contractions": 10
+      },
+      "ours": {
+        "lattice-baseline": 63659,
+        "lattice": 48403,
+        "planarization": 167035
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 3,
+      "n_actual": 63,
+      "m": 588,
+      "kings": {
+        "atoms": 13455,
+        "seconds": 0.074,
+        "optimized_atoms": 13317,
+        "optimized_seconds": 0.013,
+        "contractions": 69
+      },
+      "ours": {
+        "lattice-baseline": 64199,
+        "lattice": 49537,
+        "planarization": 193200
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 4,
+      "n_actual": 63,
+      "m": 574,
+      "kings": {
+        "atoms": 13102,
+        "seconds": 0.07,
+        "optimized_atoms": 13038,
+        "optimized_seconds": 0.012,
+        "contractions": 32
+      },
+      "ours": {
+        "lattice-baseline": 63857,
+        "lattice": 48425,
+        "planarization": 174429
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 5,
+      "n_actual": 63,
+      "m": 604,
+      "kings": {
+        "atoms": 12911,
+        "seconds": 0.069,
+        "optimized_atoms": 12911,
+        "optimized_seconds": 0.008,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 62364,
+        "lattice": 48585,
+        "planarization": 184258
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 6,
+      "n_actual": 63,
+      "m": 615,
+      "kings": {
+        "atoms": 13100,
+        "seconds": 0.07,
+        "optimized_atoms": 13100,
+        "optimized_seconds": 0.012,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 64870,
+        "lattice": 49007,
+        "planarization": 184464
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 7,
+      "n_actual": 63,
+      "m": 638,
+      "kings": {
+        "atoms": 13431,
+        "seconds": 0.073,
+        "optimized_atoms": 13397,
+        "optimized_seconds": 0.013,
+        "contractions": 17
+      },
+      "ours": {
+        "lattice-baseline": 64353,
+        "lattice": 49139,
+        "planarization": 171598
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 8,
+      "n_actual": 63,
+      "m": 591,
+      "kings": {
+        "atoms": 13026,
+        "seconds": 0.07,
+        "optimized_atoms": 13026,
+        "optimized_seconds": 0.012,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 63893,
+        "lattice": 48660,
+        "planarization": 221604
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 63,
+      "seed": 9,
+      "n_actual": 63,
+      "m": 578,
+      "kings": {
+        "atoms": 12864,
+        "seconds": 0.067,
+        "optimized_atoms": 12836,
+        "optimized_seconds": 0.012,
+        "contractions": 14
+      },
+      "ours": {
+        "lattice-baseline": 61460,
+        "lattice": 47426,
+        "planarization": 164753
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 0,
+      "n_actual": 100,
+      "m": 1434,
+      "kings": {
+        "atoms": 36856,
+        "seconds": 0.186,
+        "optimized_atoms": 36768,
+        "optimized_seconds": 0.04,
+        "contractions": 44
+      },
+      "ours": {
+        "lattice-baseline": 174845,
+        "lattice": 138126,
+        "planarization": 724639
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 1,
+      "n_actual": 100,
+      "m": 1486,
+      "kings": {
+        "atoms": 36217,
+        "seconds": 0.177,
+        "optimized_atoms": 36217,
+        "optimized_seconds": 0.028,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 175853,
+        "lattice": 139429,
+        "planarization": 922274
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 2,
+      "n_actual": 100,
+      "m": 1479,
+      "kings": {
+        "atoms": 36289,
+        "seconds": 0.18,
+        "optimized_atoms": 36267,
+        "optimized_seconds": 0.038,
+        "contractions": 11
+      },
+      "ours": {
+        "lattice-baseline": 177206,
+        "lattice": 138517,
+        "planarization": 904504
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 3,
+      "n_actual": 100,
+      "m": 1487,
+      "kings": {
+        "atoms": 35726,
+        "seconds": 0.177,
+        "optimized_atoms": 35726,
+        "optimized_seconds": 0.027,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 178900,
+        "lattice": 139114,
+        "planarization": 771497
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 4,
+      "n_actual": 100,
+      "m": 1456,
+      "kings": {
+        "atoms": 36095,
+        "seconds": 0.178,
+        "optimized_atoms": 36095,
+        "optimized_seconds": 0.04,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 176612,
+        "lattice": 139184,
+        "planarization": 966308
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 5,
+      "n_actual": 100,
+      "m": 1487,
+      "kings": {
+        "atoms": 36299,
+        "seconds": 0.203,
+        "optimized_atoms": 36207,
+        "optimized_seconds": 0.042,
+        "contractions": 46
+      },
+      "ours": {
+        "lattice-baseline": 175465,
+        "lattice": 137742,
+        "planarization": 847859
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 6,
+      "n_actual": 100,
+      "m": 1466,
+      "kings": {
+        "atoms": 36136,
+        "seconds": 0.181,
+        "optimized_atoms": 36102,
+        "optimized_seconds": 0.039,
+        "contractions": 17
+      },
+      "ours": {
+        "lattice-baseline": 175872,
+        "lattice": 137857,
+        "planarization": 654161
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 7,
+      "n_actual": 100,
+      "m": 1563,
+      "kings": {
+        "atoms": 36243,
+        "seconds": 0.179,
+        "optimized_atoms": 36231,
+        "optimized_seconds": 0.039,
+        "contractions": 6
+      },
+      "ours": {
+        "lattice-baseline": 177376,
+        "lattice": 139379
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 8,
+      "n_actual": 100,
+      "m": 1477,
+      "kings": {
+        "atoms": 35991,
+        "seconds": 0.219,
+        "optimized_atoms": 35919,
+        "optimized_seconds": 0.054,
+        "contractions": 36
+      },
+      "ours": {
+        "lattice-baseline": 175543,
+        "lattice": 137154,
+        "planarization": 837611
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 100,
+      "seed": 9,
+      "n_actual": 100,
+      "m": 1482,
+      "kings": {
+        "atoms": 35776,
+        "seconds": 0.204,
+        "optimized_atoms": 35758,
+        "optimized_seconds": 0.047,
+        "contractions": 9
+      },
+      "ours": {
+        "lattice-baseline": 175285,
+        "lattice": 136828,
+        "planarization": 766179
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 0,
+      "n_actual": 158,
+      "m": 3688,
+      "kings": {
+        "atoms": 95920,
+        "seconds": 0.534,
+        "optimized_atoms": 95872,
+        "optimized_seconds": 0.116,
+        "contractions": 24
+      },
+      "ours": {
+        "lattice-baseline": 465770,
+        "lattice": 373812
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 1,
+      "n_actual": 158,
+      "m": 3737,
+      "kings": {
+        "atoms": 95363,
+        "seconds": 0.542,
+        "optimized_atoms": 95329,
+        "optimized_seconds": 0.117,
+        "contractions": 17
+      },
+      "ours": {
+        "lattice-baseline": 463594,
+        "lattice": 372883
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 2,
+      "n_actual": 158,
+      "m": 3734,
+      "kings": {
+        "atoms": 95208,
+        "seconds": 0.505,
+        "optimized_atoms": 95208,
+        "optimized_seconds": 0.101,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 462775,
+        "lattice": 371253
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 3,
+      "n_actual": 158,
+      "m": 3674,
+      "kings": {
+        "atoms": 95552,
+        "seconds": 0.519,
+        "optimized_atoms": 95552,
+        "optimized_seconds": 0.074,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 462567,
+        "lattice": 373970
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 4,
+      "n_actual": 158,
+      "m": 3688,
+      "kings": {
+        "atoms": 95759,
+        "seconds": 0.488,
+        "optimized_atoms": 95687,
+        "optimized_seconds": 0.106,
+        "contractions": 36
+      },
+      "ours": {
+        "lattice-baseline": 463412,
+        "lattice": 375152
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 5,
+      "n_actual": 158,
+      "m": 3714,
+      "kings": {
+        "atoms": 95032,
+        "seconds": 0.547,
+        "optimized_atoms": 95006,
+        "optimized_seconds": 0.112,
+        "contractions": 13
+      },
+      "ours": {
+        "lattice-baseline": 464642,
+        "lattice": 374953
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 6,
+      "n_actual": 158,
+      "m": 3709,
+      "kings": {
+        "atoms": 95423,
+        "seconds": 0.482,
+        "optimized_atoms": 95423,
+        "optimized_seconds": 0.076,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 464227,
+        "lattice": 371764
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 7,
+      "n_actual": 158,
+      "m": 3772,
+      "kings": {
+        "atoms": 94791,
+        "seconds": 0.482,
+        "optimized_atoms": 94791,
+        "optimized_seconds": 0.079,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 462109,
+        "lattice": 372226
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 8,
+      "n_actual": 158,
+      "m": 3764,
+      "kings": {
+        "atoms": 95232,
+        "seconds": 0.481,
+        "optimized_atoms": 95232,
+        "optimized_seconds": 0.072,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 463502,
+        "lattice": 374305
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 158,
+      "seed": 9,
+      "n_actual": 158,
+      "m": 3770,
+      "kings": {
+        "atoms": 96926,
+        "seconds": 0.507,
+        "optimized_atoms": 96898,
+        "optimized_seconds": 0.108,
+        "contractions": 14
+      },
+      "ours": {
+        "lattice-baseline": 464073,
+        "lattice": 373233
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 0,
+      "n_actual": 251,
+      "m": 9355,
+      "kings": {
+        "atoms": 249452,
+        "seconds": 1.32,
+        "optimized_atoms": 249452,
+        "optimized_seconds": 0.239,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1203415
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 1,
+      "n_actual": 251,
+      "m": 9403,
+      "kings": {
+        "atoms": 249832,
+        "seconds": 1.324,
+        "optimized_atoms": 249802,
+        "optimized_seconds": 0.352,
+        "contractions": 15
+      },
+      "ours": {
+        "lattice-baseline": 1206979
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 2,
+      "n_actual": 251,
+      "m": 9482,
+      "kings": {
+        "atoms": 250499,
+        "seconds": 1.289,
+        "optimized_atoms": 250477,
+        "optimized_seconds": 0.404,
+        "contractions": 11
+      },
+      "ours": {
+        "lattice-baseline": 1206239
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 3,
+      "n_actual": 251,
+      "m": 9357,
+      "kings": {
+        "atoms": 249610,
+        "seconds": 1.297,
+        "optimized_atoms": 249610,
+        "optimized_seconds": 0.241,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1203229
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 4,
+      "n_actual": 251,
+      "m": 9461,
+      "kings": {
+        "atoms": 249384,
+        "seconds": 1.315,
+        "optimized_atoms": 249384,
+        "optimized_seconds": 0.243,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1206022
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 5,
+      "n_actual": 251,
+      "m": 9370,
+      "kings": {
+        "atoms": 249642,
+        "seconds": 1.307,
+        "optimized_atoms": 249642,
+        "optimized_seconds": 0.252,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1205147
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 6,
+      "n_actual": 251,
+      "m": 9390,
+      "kings": {
+        "atoms": 249862,
+        "seconds": 1.303,
+        "optimized_atoms": 249862,
+        "optimized_seconds": 0.238,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1205764
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 7,
+      "n_actual": 251,
+      "m": 9488,
+      "kings": {
+        "atoms": 249279,
+        "seconds": 1.325,
+        "optimized_atoms": 249279,
+        "optimized_seconds": 0.265,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1205573
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 8,
+      "n_actual": 251,
+      "m": 9508,
+      "kings": {
+        "atoms": 249916,
+        "seconds": 1.345,
+        "optimized_atoms": 249916,
+        "optimized_seconds": 0.318,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1205799
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 251,
+      "seed": 9,
+      "n_actual": 251,
+      "m": 9407,
+      "kings": {
+        "atoms": 250023,
+        "seconds": 1.378,
+        "optimized_atoms": 250023,
+        "optimized_seconds": 0.307,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 1203590
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 0,
+      "n_actual": 398,
+      "m": 23846,
+      "kings": {
+        "atoms": 643069,
+        "seconds": 3.594,
+        "optimized_atoms": 642997,
+        "optimized_seconds": 1.493,
+        "contractions": 36
+      },
+      "ours": {
+        "lattice-baseline": 3084219
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 1,
+      "n_actual": 398,
+      "m": 23626,
+      "kings": {
+        "atoms": 642661,
+        "seconds": 3.548,
+        "optimized_atoms": 642661,
+        "optimized_seconds": 1.144,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3085292
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 2,
+      "n_actual": 398,
+      "m": 23698,
+      "kings": {
+        "atoms": 641227,
+        "seconds": 3.568,
+        "optimized_atoms": 641227,
+        "optimized_seconds": 0.946,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3084937
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 3,
+      "n_actual": 398,
+      "m": 23700,
+      "kings": {
+        "atoms": 642602,
+        "seconds": 3.436,
+        "optimized_atoms": 642602,
+        "optimized_seconds": 0.948,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3083298
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 4,
+      "n_actual": 398,
+      "m": 23772,
+      "kings": {
+        "atoms": 642684,
+        "seconds": 3.395,
+        "optimized_atoms": 642684,
+        "optimized_seconds": 0.947,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3084554
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 5,
+      "n_actual": 398,
+      "m": 23600,
+      "kings": {
+        "atoms": 642924,
+        "seconds": 3.367,
+        "optimized_atoms": 642924,
+        "optimized_seconds": 0.979,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3086861
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 6,
+      "n_actual": 398,
+      "m": 23645,
+      "kings": {
+        "atoms": 642934,
+        "seconds": 3.427,
+        "optimized_atoms": 642934,
+        "optimized_seconds": 0.951,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3083123
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 7,
+      "n_actual": 398,
+      "m": 23726,
+      "kings": {
+        "atoms": 642063,
+        "seconds": 3.352,
+        "optimized_atoms": 642063,
+        "optimized_seconds": 0.981,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3082028
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 8,
+      "n_actual": 398,
+      "m": 23902,
+      "kings": {
+        "atoms": 642166,
+        "seconds": 3.443,
+        "optimized_atoms": 642166,
+        "optimized_seconds": 0.945,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3084698
+      }
+    },
+    {
+      "family": "gnp30",
+      "n": 398,
+      "seed": 9,
+      "n_actual": 398,
+      "m": 23712,
+      "kings": {
+        "atoms": 642256,
+        "seconds": 3.482,
+        "optimized_atoms": 642256,
+        "optimized_seconds": 0.97,
+        "contractions": 0
+      },
+      "ours": {
+        "lattice-baseline": 3083372
+      }
+    }
+  ]
+}

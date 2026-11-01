@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-01",
+  "source": "Author-supplied manuscript data/ and typst/ snapshot; manuscript not bundled",
+  "paper_source_commit": "04109ef1a7530d7e6179336e4393b1b3a37cf5c8",
+  "scope": "Replot exported results and recompute reported summaries; no benchmark or quantum-dynamics reruns",
+  "toolchain": {
+    "typst": "0.15.1",
+    "typst_packages": {
+      "cetz": "0.4.2"
+    },
+    "fonts": [
+      "Times New Roman",
+      "STIX Two Math"
+    ]
+  },
+  "files": [
+    {
+      "path": "data/mis-baselines.json",
+      "sha256": "33fe473a3166c020cc20917c6b44042257d03af602b2fd0ec99a0b851cb386a0",
+      "original_sha256": "35dfd24d591c9bf73f5dd052cfa0cf75bc143715bbdb3becfa12a072f161b892",
+      "normalizations": [
+        {
+          "field": "/ours_sources/0",
+          "replacement": "original-runs/scaling-lattice.json"
+        },
+        {
+          "field": "/ours_sources/1",
+          "replacement": "original-runs/ours.json"
+        }
+      ]
+    },
+    {
+      "path": "data/mis-figure-plane.json",
+      "sha256": "1f9f302821e0ba492601f8dcfed7edac5fddbed0a197acd872a54dea8ee2f363",
+      "original_sha256": "33ad1b13c89e8f92ec2c0ff138796c974a58c37698a52c77824d7ec6db12717e",
+      "normalizations": []
+    },
+    {
+      "path": "data/mis-figures.json",
+      "sha256": "86dd430ba8ab142e4ef848f08a08e3001397cc883241a75406c0f59e9cee7b6c",
+      "original_sha256": "86dd430ba8ab142e4ef848f08a08e3001397cc883241a75406c0f59e9cee7b6c",
+      "normalizations": []
+    },
+    {
+      "path": "data/mis-large-graphs.json",
+      "sha256": "5b5e45511f6ce4393e9e2216d338ee960c402c3a0b893a4ecc617a77794a5a32",
+      "original_sha256": "337fdd682e8c23ee2ba64a14580228b302f7008b0384b661ca3c2cf621699993",
+      "normalizations": []
+    },
+    {
+      "path": "data/mis-large.json",
+      "sha256": "dfc463277f68edeff9861ef2fa7cdc3d47c721a47365cb19b115fdb5988241b2",
+      "original_sha256": "ad0b5fa8964a2c0033a605093e6181d4445e0ce5c01492e622c3bc45928be616",
+      "normalizations": []
+    },
+    {
+      "path": "data/mis-runtime.json",
+      "sha256": "b2eca04cf6810994f06e40d1db6e608c0fdc75ac8fd8880c23aec1031da3f4cb",
+      "original_sha256": "a0745b3bad97b44d924fd85666fa93ea711e3e20a01190c4ea78c3614a5cf14f",
+      "normalizations": [
+        {
+          "field": "/sources/0",
+          "replacement": "original-runs/scaling-lattice.json"
+        },
+        {
+          "field": "/sources/1",
+          "replacement": "original-runs/ours.json"
+        }
+      ]
+    },
+    {
+      "path": "data/mis-structured.json",
+      "sha256": "43b04fa8e6bb5c0d4ebb5b4730d9ff3ab12180e420f0945fad2633247b9bcc83",
+      "original_sha256": "3eddc1b4552f70e1b316d6629a40ad87a84190c24c09c35adc95a836573f7add",
+      "normalizations": [
+        {
+          "field": "/ours_source",
+          "replacement": "original-runs/structured.json"
+        }
+      ]
+    },
+    {
+      "path": "typst/mis-draw.typ",
+      "sha256": "0486ea26d7095b554cc4f87ed1cdfc2d742af0ef053f755082c61b9d822de57b",
+      "original_sha256": "0486ea26d7095b554cc4f87ed1cdfc2d742af0ef053f755082c61b9d822de57b",
+      "normalizations": []
+    },
+    {
+      "path": "typst/plot-style.typ",
+      "sha256": "fbf3d41defea8a11dbc9f510d46cc7b46d0dd8d156e00f003e0a70023fae4bdc",
+      "original_sha256": "fbf3d41defea8a11dbc9f510d46cc7b46d0dd8d156e00f003e0a70023fae4bdc",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-blocks.typ",
+      "sha256": "5bf292e0952071c04d502eeb93ae8b285cefa8032236d4705623c5ba3d93b7f3",
+      "original_sha256": "5bf292e0952071c04d502eeb93ae8b285cefa8032236d4705623c5ba3d93b7f3",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-compact.typ",
+      "sha256": "9aca1fe4d66f552d0a1e862bea94b398799325fd9bfb374588bdd9183f2d6b77",
+      "original_sha256": "9aca1fe4d66f552d0a1e862bea94b398799325fd9bfb374588bdd9183f2d6b77",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-contacts.typ",
+      "sha256": "c243c5fba73c7eb121e66a8cb371ea861bc9fc50b215bfd4030ac48d8b5dd53b",
+      "original_sha256": "c243c5fba73c7eb121e66a8cb371ea861bc9fc50b215bfd4030ac48d8b5dd53b",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-flow.typ",
+      "sha256": "56f48c03591eb1bc712f355034eb63e10bf4a442aef0b48f5fbf9b7aebe9e2ab",
+      "original_sha256": "56f48c03591eb1bc712f355034eb63e10bf4a442aef0b48f5fbf9b7aebe9e2ab",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-gadgets.typ",
+      "sha256": "79d5726863d2cf726d00a772b45ca3fce5484c1bcfff117f659d20725545bfb1",
+      "original_sha256": "79d5726863d2cf726d00a772b45ca3fce5484c1bcfff117f659d20725545bfb1",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-grid.typ",
+      "sha256": "0f1e6c70724638382863f4836e872d7308f11cf0f79a981bc08db81f5a71e306",
+      "original_sha256": "0f1e6c70724638382863f4836e872d7308f11cf0f79a981bc08db81f5a71e306",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-large-dyn.typ",
+      "sha256": "eb154b7c31c21b27179b7c6a7bcb6c3cc4ed9ec832e11ba4bd4740642c786813",
+      "original_sha256": "eb154b7c31c21b27179b7c6a7bcb6c3cc4ed9ec832e11ba4bd4740642c786813",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-large-graphs.typ",
+      "sha256": "d1ccbcd38952de208940088b89b0513cb6409295775241a8f4efed9eebf451b8",
+      "original_sha256": "d1ccbcd38952de208940088b89b0513cb6409295775241a8f4efed9eebf451b8",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-lattice.typ",
+      "sha256": "cebaa06ccc930d3ebe34b9af943da2adf09619afac186c4219e469b99bd4785c",
+      "original_sha256": "cebaa06ccc930d3ebe34b9af943da2adf09619afac186c4219e469b99bd4785c",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-ops.typ",
+      "sha256": "b2ef39b1f50cc589d182468f535b23cd52afa2d2644e60107ae3da95713d5f83",
+      "original_sha256": "b2ef39b1f50cc589d182468f535b23cd52afa2d2644e60107ae3da95713d5f83",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-planar.typ",
+      "sha256": "ba9cf322e1f48fa62a5ab3f7ea2d8df49c29ba88d25e5a53850bfef809e9631a",
+      "original_sha256": "ba9cf322e1f48fa62a5ab3f7ea2d8df49c29ba88d25e5a53850bfef809e9631a",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-sat-region.typ",
+      "sha256": "86e5ff1217f8080e454093b8d335dd94c22763316902b394829c96e74e1bf98d",
+      "original_sha256": "86e5ff1217f8080e454093b8d335dd94c22763316902b394829c96e74e1bf98d",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-scaling.typ",
+      "sha256": "4ce6d7e160babdc2b967aa888264ea30af3bbdee1a0d8269b38460ce53204f9c",
+      "original_sha256": "4ce6d7e160babdc2b967aa888264ea30af3bbdee1a0d8269b38460ce53204f9c",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-schedule.typ",
+      "sha256": "7e38c3d9be5599b3437ff6f3091ff5befefab7ed4403a1ec2b628adb59130568",
+      "original_sha256": "7e38c3d9be5599b3437ff6f3091ff5befefab7ed4403a1ec2b628adb59130568",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-stage1.typ",
+      "sha256": "a6d2934ef1cf130f31f3a3e93d6e794b8640d32c94455c941feff0778e7283ab",
+      "original_sha256": "a6d2934ef1cf130f31f3a3e93d6e794b8640d32c94455c941feff0778e7283ab",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-tensor.typ",
+      "sha256": "2e63aa673038b547f2b52a683071b91269d8886c1c5b31216563e18c0616125a",
+      "original_sha256": "2e63aa673038b547f2b52a683071b91269d8886c1c5b31216563e18c0616125a",
+      "normalizations": []
+    },
+    {
+      "path": "typst/tcad-figure-tree.typ",
+      "sha256": "400dd570b286f4a1991f10c8a61e0439d4e84ed4f1744d202b6c24bb23f36a2e",
+      "original_sha256": "400dd570b286f4a1991f10c8a61e0439d4e84ed4f1744d202b6c24bb23f36a2e",
+      "normalizations": []
+    }
+  ],
+  "reported_checks": {
+    "example": {
+      "source_vertices": 10,
+      "source_mis": 4,
+      "crossing_atoms": 510,
+      "planarization_atoms": 343
+    },
+    "scaling": {
+      "range": [
+        40,
+        632
+      ],
+      "construction": {
+        "quadratic_rounded": 2.03,
+        "linear_rounded": 123
+      },
+      "planarization": {
+        "quadratic_rounded": 1.73,
+        "linear_rounded": -117
+      }
+    },
+    "dynamics": {
+      "source_graphs": 4,
+      "curves": 16,
+      "times_us": [
+        0.4,
+        0.8,
+        1.6,
+        3.2
+      ],
+      "paired_conditions": 32,
+      "geometric_mean_violation_reduction_rounded": {
+        "1.0": 5.9,
+        "2.0": 12.6
+      }
+    }
+  },
+  "not_included": [
+    "Original per-run benchmark archives and generation/aggregation scripts referenced by the exports",
+    "Raw crossing-count records or fitting script for K approximately 0.0133 n^1.99",
+    "Original MPS/TDVP simulation implementation and full numerical configuration",
+    "Integration time step and compared bond dimensions for chi_check",
+    "Unpublished Liu manuscript and private paper PDF"
+  ],
+  "provenance_note": "Only absolute workstation path strings were replaced by reference-only original-runs basenames. Those original run files are not included or required for plotting. Numerical values and array order are preserved. Original source-file hashes are recorded above."
+}

@@ -1,0 +1,1174 @@
+{
+  "sources": [
+    "original-runs/scaling-lattice.json",
+    "original-runs/ours.json"
+  ],
+  "methods": {
+    "construction": {
+      "cubic": {
+        "points": [
+          {
+            "n": 10,
+            "graphs": 10,
+            "atoms": {
+              "median": 754.0,
+              "low": 607.0,
+              "high": 891.0
+            },
+            "seconds": {
+              "median": 0.011082083510700613,
+              "low": 0.008594958984758705,
+              "high": 0.013112957996781915
+            }
+          },
+          {
+            "n": 16,
+            "graphs": 10,
+            "atoms": {
+              "median": 1457.5,
+              "low": 1276.0,
+              "high": 1746.0
+            },
+            "seconds": {
+              "median": 0.019713374989805743,
+              "low": 0.015781000023707747,
+              "high": 0.023715499963145703
+            }
+          },
+          {
+            "n": 26,
+            "graphs": 10,
+            "atoms": {
+              "median": 3465.5,
+              "low": 2925.0,
+              "high": 4060.0
+            },
+            "seconds": {
+              "median": 0.04307752096792683,
+              "low": 0.03617058298550546,
+              "high": 0.056113541999366134
+            }
+          },
+          {
+            "n": 40,
+            "graphs": 10,
+            "atoms": {
+              "median": 5968.5,
+              "low": 4931.0,
+              "high": 7502.0
+            },
+            "seconds": {
+              "median": 0.08372629148652777,
+              "low": 0.07136558298952878,
+              "high": 0.10056541598169133
+            }
+          },
+          {
+            "n": 64,
+            "graphs": 10,
+            "atoms": {
+              "median": 14105.0,
+              "low": 11912.0,
+              "high": 16095.0
+            },
+            "seconds": {
+              "median": 0.19772975001251325,
+              "low": 0.16183908301172778,
+              "high": 0.227841374988202
+            }
+          },
+          {
+            "n": 100,
+            "graphs": 10,
+            "atoms": {
+              "median": 29628.5,
+              "low": 26213.0,
+              "high": 33520.0
+            },
+            "seconds": {
+              "median": 0.4345845835050568,
+              "low": 0.38757666695164517,
+              "high": 0.4914993339916691
+            }
+          },
+          {
+            "n": 158,
+            "graphs": 10,
+            "atoms": {
+              "median": 65671.5,
+              "low": 58979.0,
+              "high": 78960.0
+            },
+            "seconds": {
+              "median": 1.0537648539757356,
+              "low": 0.9599602909875102,
+              "high": 1.374257875024341
+            }
+          },
+          {
+            "n": 252,
+            "graphs": 10,
+            "atoms": {
+              "median": 160130.0,
+              "low": 141613.0,
+              "high": 167214.0
+            },
+            "seconds": {
+              "median": 3.17882479148102,
+              "low": 2.793590707995463,
+              "high": 3.363134709012229
+            }
+          },
+          {
+            "n": 398,
+            "graphs": 10,
+            "atoms": {
+              "median": 375816.5,
+              "low": 354626.0,
+              "high": 402039.0
+            },
+            "seconds": {
+              "median": 9.46540670801187,
+              "low": 8.694220790988766,
+              "high": 10.853846375015564
+            }
+          },
+          {
+            "n": 632,
+            "graphs": 10,
+            "atoms": {
+              "median": 884890.0,
+              "low": 850978.0,
+              "high": 943964.0
+            },
+            "seconds": {
+              "median": 25.500287354021566,
+              "low": 24.423115999961738,
+              "high": 26.848564582993276
+            }
+          },
+          {
+            "n": 1000,
+            "graphs": 10,
+            "atoms": {
+              "median": 2144549.5,
+              "low": 2042109.0,
+              "high": 2277092.0
+            },
+            "seconds": {
+              "median": 74.54668020849931,
+              "low": 69.07778245798545,
+              "high": 77.99195208400488
+            }
+          }
+        ],
+        "fit": {
+          "a": 2.0185071553065477,
+          "b": 126.33042034483248,
+          "n_min": 40
+        },
+        "time_slope": 2.2399419584891627,
+        "slope_sizes": [
+          398,
+          632,
+          1000
+        ]
+      },
+      "gnp30": {
+        "points": [
+          {
+            "n": 10,
+            "graphs": 10,
+            "atoms": {
+              "median": 540.5,
+              "low": 156.0,
+              "high": 804.0
+            },
+            "seconds": {
+              "median": 0.010108500049682334,
+              "low": 0.0031965000089257956,
+              "high": 0.014736375014763325
+            }
+          },
+          {
+            "n": 16,
+            "graphs": 10,
+            "atoms": {
+              "median": 2104.5,
+              "low": 1239.0,
+              "high": 2718.0
+            },
+            "seconds": {
+              "median": 0.031076125509571284,
+              "low": 0.018515000003390014,
+              "high": 0.036374166957102716
+            }
+          },
+          {
+            "n": 25,
+            "graphs": 10,
+            "atoms": {
+              "median": 6789.0,
+              "low": 5739.0,
+              "high": 8049.0
+            },
+            "seconds": {
+              "median": 0.0975737915141508,
+              "low": 0.08664829202461988,
+              "high": 0.1332160829915665
+            }
+          },
+          {
+            "n": 40,
+            "graphs": 10,
+            "atoms": {
+              "median": 22443.5,
+              "low": 21701.0,
+              "high": 23613.0
+            },
+            "seconds": {
+              "median": 0.34636206249706447,
+              "low": 0.3331668750033714,
+              "high": 0.3935582499834709
+            }
+          },
+          {
+            "n": 63,
+            "graphs": 10,
+            "atoms": {
+              "median": 63758.0,
+              "low": 61460.0,
+              "high": 64870.0
+            },
+            "seconds": {
+              "median": 1.1278415000124369,
+              "low": 1.0688064580317587,
+              "high": 1.1344851669855416
+            }
+          },
+          {
+            "n": 100,
+            "graphs": 10,
+            "atoms": {
+              "median": 175862.5,
+              "low": 174845.0,
+              "high": 178900.0
+            },
+            "seconds": {
+              "median": 3.843715688039083,
+              "low": 3.72874424996553,
+              "high": 4.530940292053856
+            }
+          },
+          {
+            "n": 158,
+            "graphs": 10,
+            "atoms": {
+              "median": 463548.0,
+              "low": 462109.0,
+              "high": 465770.0
+            },
+            "seconds": {
+              "median": 11.898993103968678,
+              "low": 11.72448712500045,
+              "high": 12.167872416961472
+            }
+          },
+          {
+            "n": 251,
+            "graphs": 10,
+            "atoms": {
+              "median": 1205668.5,
+              "low": 1203229.0,
+              "high": 1206979.0
+            },
+            "seconds": {
+              "median": 36.33845593701699,
+              "low": 35.863282625039574,
+              "high": 37.56115725002019
+            }
+          },
+          {
+            "n": 398,
+            "graphs": 10,
+            "atoms": {
+              "median": 3084386.5,
+              "low": 3082028.0,
+              "high": 3086861.0
+            },
+            "seconds": {
+              "median": 94.64766004148987,
+              "low": 93.07176579203224,
+              "high": 96.43569816701347
+            }
+          }
+        ],
+        "fit": {
+          "a": 20.076156776826515,
+          "b": -239.690787722908,
+          "n_min": 40
+        },
+        "time_slope": 2.2447319947396767,
+        "slope_sizes": [
+          158,
+          251,
+          398
+        ]
+      }
+    },
+    "optimized": {
+      "cubic": {
+        "points": [
+          {
+            "n": 10,
+            "graphs": 10,
+            "atoms": {
+              "median": 272.5,
+              "low": 247.0,
+              "high": 351.0
+            },
+            "seconds": {
+              "median": 0.07430077099706978,
+              "low": 0.05991924996487796,
+              "high": 0.09352179220877588
+            }
+          },
+          {
+            "n": 16,
+            "graphs": 10,
+            "atoms": {
+              "median": 580.5,
+              "low": 499.0,
+              "high": 734.0
+            },
+            "seconds": {
+              "median": 0.2902898129541427,
+              "low": 0.2271141659002751,
+              "high": 0.3122797498945147
+            }
+          },
+          {
+            "n": 26,
+            "graphs": 10,
+            "atoms": {
+              "median": 1523.0,
+              "low": 1330.0,
+              "high": 1782.0
+            },
+            "seconds": {
+              "median": 1.0798588956240565,
+              "low": 0.8952859579585493,
+              "high": 1.2014630420599133
+            }
+          },
+          {
+            "n": 40,
+            "graphs": 10,
+            "atoms": {
+              "median": 2987.0,
+              "low": 2314.0,
+              "high": 3720.0
+            },
+            "seconds": {
+              "median": 3.596598646021448,
+              "low": 2.562000500038266,
+              "high": 4.071043291827664
+            }
+          },
+          {
+            "n": 64,
+            "graphs": 10,
+            "atoms": {
+              "median": 7140.0,
+              "low": 6346.0,
+              "high": 8630.0
+            },
+            "seconds": {
+              "median": 14.113079729489982,
+              "low": 13.373585083056241,
+              "high": 16.367354416055605
+            }
+          },
+          {
+            "n": 100,
+            "graphs": 10,
+            "atoms": {
+              "median": 17781.0,
+              "low": 14965.0,
+              "high": 19252.0
+            },
+            "seconds": {
+              "median": 58.622345895390026,
+              "low": 52.857806167099625,
+              "high": 63.42283545900136
+            }
+          },
+          {
+            "n": 158,
+            "graphs": 10,
+            "atoms": {
+              "median": 40603.0,
+              "low": 36193.0,
+              "high": 45695.0
+            },
+            "seconds": {
+              "median": 262.79496374947485,
+              "low": 233.60656791599467,
+              "high": 293.7930727500934
+            }
+          }
+        ],
+        "fit": {
+          "a": 1.4937569841154976,
+          "b": 22.061818507785784,
+          "n_min": 40
+        },
+        "time_slope": 3.2360281086569236,
+        "slope_sizes": [
+          64,
+          100,
+          158
+        ]
+      },
+      "gnp30": {
+        "points": [
+          {
+            "n": 10,
+            "graphs": 10,
+            "atoms": {
+              "median": 245.5,
+              "low": 41.0,
+              "high": 405.0
+            },
+            "seconds": {
+              "median": 0.06992102053482085,
+              "low": 0.006259458139538765,
+              "high": 0.11947187501937151
+            }
+          },
+          {
+            "n": 16,
+            "graphs": 10,
+            "atoms": {
+              "median": 1160.0,
+              "low": 554.0,
+              "high": 1436.0
+            },
+            "seconds": {
+              "median": 0.44572481245268136,
+              "low": 0.2717951249796897,
+              "high": 0.5193947500083596
+            }
+          },
+          {
+            "n": 25,
+            "graphs": 10,
+            "atoms": {
+              "median": 4390.5,
+              "low": 3489.0,
+              "high": 5232.0
+            },
+            "seconds": {
+              "median": 2.538294646074064,
+              "low": 1.9138092920184135,
+              "high": 3.292866166913882
+            }
+          },
+          {
+            "n": 40,
+            "graphs": 10,
+            "atoms": {
+              "median": 15968.0,
+              "low": 14897.0,
+              "high": 17243.0
+            },
+            "seconds": {
+              "median": 16.30232079187408,
+              "low": 15.04822445800528,
+              "high": 18.245940083870664
+            }
+          },
+          {
+            "n": 63,
+            "graphs": 10,
+            "atoms": {
+              "median": 48505.0,
+              "low": 46429.0,
+              "high": 49537.0
+            },
+            "seconds": {
+              "median": 89.77785445807967,
+              "low": 82.62908845883794,
+              "high": 95.75737879099324
+            }
+          },
+          {
+            "n": 100,
+            "graphs": 10,
+            "atoms": {
+              "median": 138321.5,
+              "low": 136828.0,
+              "high": 139429.0
+            },
+            "seconds": {
+              "median": 491.90131587488577,
+              "low": 480.4558217090089,
+              "high": 516.5179542920087
+            }
+          },
+          {
+            "n": 158,
+            "graphs": 10,
+            "atoms": {
+              "median": 373522.5,
+              "low": 371253.0,
+              "high": 375152.0
+            },
+            "seconds": {
+              "median": 2519.12959054159,
+              "low": 2459.088393292157,
+              "high": 2617.9522094170097
+            }
+          }
+        ],
+        "fit": {
+          "a": 16.781627795840564,
+          "b": -288.66808661851985,
+          "n_min": 40
+        },
+        "time_slope": 3.626491889760743,
+        "slope_sizes": [
+          63,
+          100,
+          158
+        ]
+      }
+    },
+    "planarization": {
+      "cubic": {
+        "points": [
+          {
+            "n": 10,
+            "graphs": 10,
+            "atoms": {
+              "median": 126.0,
+              "low": 86.0,
+              "high": 200.0
+            },
+            "seconds": {
+              "median": 0.061101228988263756,
+              "low": 0.04385087499395013,
+              "high": 0.08702620799886063
+            }
+          },
+          {
+            "n": 16,
+            "graphs": 10,
+            "atoms": {
+              "median": 245.5,
+              "low": 136.0,
+              "high": 398.0
+            },
+            "seconds": {
+              "median": 0.09036908397683874,
+              "low": 0.06480441603343934,
+              "high": 0.16558991698548198
+            }
+          },
+          {
+            "n": 26,
+            "graphs": 10,
+            "atoms": {
+              "median": 848.5,
+              "low": 443.0,
+              "high": 967.0
+            },
+            "seconds": {
+              "median": 0.2135106670029927,
+              "low": 0.14496912504546344,
+              "high": 0.29116933298064396
+            }
+          },
+          {
+            "n": 40,
+            "graphs": 10,
+            "atoms": {
+              "median": 1683.0,
+              "low": 1262.0,
+              "high": 3230.0
+            },
+            "seconds": {
+              "median": 0.4173390624928288,
+              "low": 0.26271054201060906,
+              "high": 0.6276297909789719
+            }
+          },
+          {
+            "n": 64,
+            "graphs": 10,
+            "atoms": {
+              "median": 4961.0,
+              "low": 3204.0,
+              "high": 6850.0
+            },
+            "seconds": {
+              "median": 1.1755535209958907,
+              "low": 0.6325132499914616,
+              "high": 1.8861603750265203
+            }
+          },
+          {
+            "n": 100,
+            "graphs": 10,
+            "atoms": {
+              "median": 12694.0,
+              "low": 10428.0,
+              "high": 18037.0
+            },
+            "seconds": {
+              "median": 2.523867375566624,
+              "low": 2.03187745786272,
+              "high": 5.1168702081777155
+            }
+          },
+          {
+            "n": 158,
+            "graphs": 10,
+            "atoms": {
+              "median": 29663.0,
+              "low": 24662.0,
+              "high": 34258.0
+            },
+            "seconds": {
+              "median": 6.983953479473712,
+              "low": 5.9085102080134675,
+              "high": 8.845041624968871
+            }
+          },
+          {
+            "n": 252,
+            "graphs": 10,
+            "atoms": {
+              "median": 81290.5,
+              "low": 71669.0,
+              "high": 94414.0
+            },
+            "seconds": {
+              "median": 23.87921070799348,
+              "low": 18.649720832996536,
+              "high": 60.0346520410385
+            }
+          },
+          {
+            "n": 398,
+            "graphs": 10,
+            "atoms": {
+              "median": 215467.5,
+              "low": 191194.0,
+              "high": 254911.0
+            },
+            "seconds": {
+              "median": 90.28833435400156,
+              "low": 72.16026029200293,
+              "high": 969.4235311669763
+            }
+          },
+          {
+            "n": 632,
+            "graphs": 10,
+            "atoms": {
+              "median": 620836.0,
+              "low": 542812.0,
+              "high": 746998.0
+            },
+            "seconds": {
+              "median": 354.7270610000123,
+              "low": 298.9817269999767,
+              "high": 834.335196375032
+            }
+          }
+        ],
+        "fit": {
+          "a": 1.7288575626107878,
+          "b": -116.69247650051247,
+          "n_min": 40
+        },
+        "time_slope": 2.934748204408695,
+        "slope_sizes": [
+          252,
+          398,
+          632
+        ]
+      },
+      "gnp30": {
+        "points": [
+          {
+            "n": 10,
+            "graphs": 10,
+            "atoms": {
+              "median": 127.0,
+              "low": 25.0,
+              "high": 296.0
+            },
+            "seconds": {
+              "median": 0.06732768786605448,
+              "low": 0.0242552082054317,
+              "high": 0.12449929094873369
+            }
+          },
+          {
+            "n": 16,
+            "graphs": 10,
+            "atoms": {
+              "median": 1281.0,
+              "low": 366.0,
+              "high": 2658.0
+            },
+            "seconds": {
+              "median": 0.27786166698206216,
+              "low": 0.10543770901858807,
+              "high": 0.5882387498859316
+            }
+          },
+          {
+            "n": 25,
+            "graphs": 10,
+            "atoms": {
+              "median": 7764.0,
+              "low": 6256.0,
+              "high": 9788.0
+            },
+            "seconds": {
+              "median": 2.176516646053642,
+              "low": 1.527536999899894,
+              "high": 3.030019207857549
+            }
+          },
+          {
+            "n": 40,
+            "graphs": 10,
+            "atoms": {
+              "median": 42723.0,
+              "low": 28747.0,
+              "high": 50162.0
+            },
+            "seconds": {
+              "median": 16.726941458531655,
+              "low": 14.153017125092447,
+              "high": 23.215697000036016
+            }
+          },
+          {
+            "n": 63,
+            "graphs": 10,
+            "atoms": {
+              "median": 179343.5,
+              "low": 164753.0,
+              "high": 221604.0
+            },
+            "seconds": {
+              "median": 137.66536325006746,
+              "low": 122.36115450016223,
+              "high": 166.63939858297817
+            }
+          },
+          {
+            "n": 100,
+            "graphs": 9,
+            "atoms": {
+              "median": 837611.0,
+              "low": 654161.0,
+              "high": 966308.0
+            },
+            "seconds": {
+              "median": 1293.4441819591448,
+              "low": 1097.898054084042,
+              "high": 1387.4506810409948
+            }
+          }
+        ],
+        "fit": {
+          "a": 133.53204402593403,
+          "b": -5054.834694337888,
+          "n_min": 40
+        },
+        "time_slope": 4.745560927668399,
+        "slope_sizes": [
+          40,
+          63,
+          100
+        ]
+      }
+    }
+  },
+  "pareto_n": 100,
+  "pareto": {
+    "cubic": [
+      {
+        "method": "construction",
+        "seed": 0,
+        "atoms": 26511,
+        "seconds": 0.3954234169796109
+      },
+      {
+        "method": "construction",
+        "seed": 1,
+        "atoms": 33520,
+        "seconds": 0.4914993339916691
+      },
+      {
+        "method": "construction",
+        "seed": 2,
+        "atoms": 29216,
+        "seconds": 0.42535350000252947
+      },
+      {
+        "method": "construction",
+        "seed": 3,
+        "atoms": 30491,
+        "seconds": 0.44150516705121845
+      },
+      {
+        "method": "construction",
+        "seed": 4,
+        "atoms": 29403,
+        "seconds": 0.4266409589909017
+      },
+      {
+        "method": "construction",
+        "seed": 5,
+        "atoms": 31554,
+        "seconds": 0.4553268330055289
+      },
+      {
+        "method": "construction",
+        "seed": 6,
+        "atoms": 30152,
+        "seconds": 0.45067558297887444
+      },
+      {
+        "method": "construction",
+        "seed": 7,
+        "atoms": 26213,
+        "seconds": 0.38757666695164517
+      },
+      {
+        "method": "construction",
+        "seed": 8,
+        "atoms": 28888,
+        "seconds": 0.43352058401796967
+      },
+      {
+        "method": "construction",
+        "seed": 9,
+        "atoms": 29854,
+        "seconds": 0.43564858299214393
+      },
+      {
+        "method": "optimized",
+        "seed": 0,
+        "atoms": 15463,
+        "seconds": 52.857806167099625
+      },
+      {
+        "method": "optimized",
+        "seed": 1,
+        "atoms": 19234,
+        "seconds": 63.42283545900136
+      },
+      {
+        "method": "optimized",
+        "seed": 2,
+        "atoms": 15996,
+        "seconds": 56.49813220882788
+      },
+      {
+        "method": "optimized",
+        "seed": 3,
+        "atoms": 17789,
+        "seconds": 60.31486399983987
+      },
+      {
+        "method": "optimized",
+        "seed": 4,
+        "atoms": 19252,
+        "seconds": 59.7173412500415
+      },
+      {
+        "method": "optimized",
+        "seed": 5,
+        "atoms": 15829,
+        "seconds": 57.70355058321729
+      },
+      {
+        "method": "optimized",
+        "seed": 6,
+        "atoms": 19160,
+        "seconds": 60.864767415914685
+      },
+      {
+        "method": "optimized",
+        "seed": 7,
+        "atoms": 14965,
+        "seconds": 53.4080577918794
+      },
+      {
+        "method": "optimized",
+        "seed": 8,
+        "atoms": 17806,
+        "seconds": 58.73932924983092
+      },
+      {
+        "method": "optimized",
+        "seed": 9,
+        "atoms": 17773,
+        "seconds": 58.505362540949136
+      },
+      {
+        "method": "planarization",
+        "seed": 1,
+        "atoms": 14853,
+        "seconds": 2.4002580419182777
+      },
+      {
+        "method": "planarization",
+        "seed": 0,
+        "atoms": 10428,
+        "seconds": 3.6947571670170873
+      },
+      {
+        "method": "planarization",
+        "seed": 2,
+        "atoms": 10593,
+        "seconds": 2.1895089999306947
+      },
+      {
+        "method": "planarization",
+        "seed": 3,
+        "atoms": 12916,
+        "seconds": 2.03187745786272
+      },
+      {
+        "method": "planarization",
+        "seed": 4,
+        "atoms": 12452,
+        "seconds": 2.521605584071949
+      },
+      {
+        "method": "planarization",
+        "seed": 5,
+        "atoms": 11060,
+        "seconds": 2.1145089589990675
+      },
+      {
+        "method": "planarization",
+        "seed": 6,
+        "atoms": 12472,
+        "seconds": 3.8762877921108156
+      },
+      {
+        "method": "planarization",
+        "seed": 7,
+        "atoms": 18037,
+        "seconds": 5.1168702081777155
+      },
+      {
+        "method": "planarization",
+        "seed": 8,
+        "atoms": 13276,
+        "seconds": 2.59225287521258
+      },
+      {
+        "method": "planarization",
+        "seed": 9,
+        "atoms": 16369,
+        "seconds": 2.526129167061299
+      }
+    ],
+    "gnp30": [
+      {
+        "method": "construction",
+        "seed": 0,
+        "atoms": 174845,
+        "seconds": 3.7640329580171965
+      },
+      {
+        "method": "construction",
+        "seed": 1,
+        "atoms": 175853,
+        "seconds": 3.811736417002976
+      },
+      {
+        "method": "construction",
+        "seed": 2,
+        "atoms": 177206,
+        "seconds": 4.460890709015075
+      },
+      {
+        "method": "construction",
+        "seed": 3,
+        "atoms": 178900,
+        "seconds": 4.530940292053856
+      },
+      {
+        "method": "construction",
+        "seed": 4,
+        "atoms": 176612,
+        "seconds": 3.8342446670285426
+      },
+      {
+        "method": "construction",
+        "seed": 5,
+        "atoms": 175465,
+        "seconds": 3.8531867090496235
+      },
+      {
+        "method": "construction",
+        "seed": 6,
+        "atoms": 175872,
+        "seconds": 4.347296207968611
+      },
+      {
+        "method": "construction",
+        "seed": 7,
+        "atoms": 177376,
+        "seconds": 4.446614207990933
+      },
+      {
+        "method": "construction",
+        "seed": 8,
+        "atoms": 175543,
+        "seconds": 3.72874424996553
+      },
+      {
+        "method": "construction",
+        "seed": 9,
+        "atoms": 175285,
+        "seconds": 3.8078923750435933
+      },
+      {
+        "method": "optimized",
+        "seed": 0,
+        "atoms": 138126,
+        "seconds": 495.1296174589079
+      },
+      {
+        "method": "optimized",
+        "seed": 1,
+        "atoms": 139429,
+        "seconds": 501.97271191701293
+      },
+      {
+        "method": "optimized",
+        "seed": 3,
+        "atoms": 139114,
+        "seconds": 507.6246894171927
+      },
+      {
+        "method": "optimized",
+        "seed": 2,
+        "atoms": 138517,
+        "seconds": 516.5179542920087
+      },
+      {
+        "method": "optimized",
+        "seed": 5,
+        "atoms": 137742,
+        "seconds": 481.9161179577932
+      },
+      {
+        "method": "optimized",
+        "seed": 4,
+        "atoms": 139184,
+        "seconds": 489.807389582973
+      },
+      {
+        "method": "optimized",
+        "seed": 7,
+        "atoms": 139379,
+        "seconds": 480.4558217090089
+      },
+      {
+        "method": "optimized",
+        "seed": 6,
+        "atoms": 137857,
+        "seconds": 493.2490270829294
+      },
+      {
+        "method": "optimized",
+        "seed": 9,
+        "atoms": 136828,
+        "seconds": 483.61708262516186
+      },
+      {
+        "method": "optimized",
+        "seed": 8,
+        "atoms": 137154,
+        "seconds": 490.55360466684215
+      },
+      {
+        "method": "planarization",
+        "seed": 0,
+        "atoms": 724639,
+        "seconds": 1251.0997210000642
+      },
+      {
+        "method": "planarization",
+        "seed": 1,
+        "atoms": 922274,
+        "seconds": 1377.7335641251411
+      },
+      {
+        "method": "planarization",
+        "seed": 2,
+        "atoms": 904504,
+        "seconds": 1247.3779043329414
+      },
+      {
+        "method": "planarization",
+        "seed": 3,
+        "atoms": 771497,
+        "seconds": 1097.898054084042
+      },
+      {
+        "method": "planarization",
+        "seed": 5,
+        "atoms": 847859,
+        "seconds": 1314.2341923750937
+      },
+      {
+        "method": "planarization",
+        "seed": 4,
+        "atoms": 966308,
+        "seconds": 1387.4506810409948
+      },
+      {
+        "method": "planarization",
+        "seed": 6,
+        "atoms": 654161,
+        "seconds": 1293.4441819591448
+      },
+      {
+        "method": "planarization",
+        "seed": 8,
+        "atoms": 837611,
+        "seconds": 1306.059217874892
+      },
+      {
+        "method": "planarization",
+        "seed": 9,
+        "atoms": 766179,
+        "seconds": 1227.1907551251352
+      }
+    ]
+  },
+  "not_certified": [
+    {
+      "method": "planarization",
+      "family": "gnp30",
+      "n": 100,
+      "seed": 7,
+      "status": "cap"
+    }
+  ]
+}
